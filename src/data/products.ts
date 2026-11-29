@@ -279,7 +279,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     },
     keyBenefits: [
       "Slow-Roasted, Never Fried",
-      "Rich in Plant Protein & Fibre",
+      "Source of Plant Protein & Fibre",
       "Zero Palm Oil & 0g Trans Fat",
       "Authentic Peri Peri Spices",
     ],

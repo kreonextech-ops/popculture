@@ -972,12 +972,12 @@ export default function ProductDetailPage() {
                   <td className="p-3.5 sm:p-4 text-gray-600">~6g</td>
                 </tr>
                 <tr>
-                  <td className="p-3.5 sm:p-4 font-bold text-[#25100E]">Guilt Factor</td>
+                  <td className="p-3.5 sm:p-4 font-bold text-[#25100E]">Oil Used</td>
                   <td className="p-3.5 sm:p-4 font-black text-emerald-700 bg-emerald-50/50">
-                    0% Guilt Free
+                    Rice Bran &amp; Olive Oil
                   </td>
-                  <td className="p-3.5 sm:p-4 text-red-700">Heavy & Greasy</td>
-                  <td className="p-3.5 sm:p-4 text-amber-700">High Butter Bloat</td>
+                  <td className="p-3.5 sm:p-4 text-red-700">Palm / Refined Oil</td>
+                  <td className="p-3.5 sm:p-4 text-amber-700">Butter / Palm Oil</td>
                 </tr>
               </tbody>
             </table>
