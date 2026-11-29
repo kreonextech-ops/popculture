@@ -481,9 +481,17 @@ export default function AdminPage() {
     );
   }
 
-  const filteredOrders = (data?.orders || []).filter((o) => {
+  const completedOrders = (data?.orders || []).filter(
+    (o) => o.status.toUpperCase() === "SUCCESS"
+  );
+
+  const filteredOrders = completedOrders.filter((o) => {
+    const payType = (o.payment_type || "").toUpperCase();
+    const isCod = payType.includes("COD");
     const matchesStatus =
-      orderStatusFilter === "ALL" || o.status.toUpperCase() === orderStatusFilter;
+      orderStatusFilter === "ALL" ||
+      (orderStatusFilter === "COD" && isCod) ||
+      (orderStatusFilter === "PREPAID" && !isCod);
     const q = orderSearch.trim().toLowerCase();
     const matchesQuery =
       !q ||
@@ -659,9 +667,8 @@ export default function AdminPage() {
                 label: `Customers (${data?.users?.length || data?.stats.totalUsers || 0})`,
                 icon: Users,
               },
-              { id: "orders", label: `Orders (${data?.orders.length || 0})`, icon: ShoppingCart },
+              { id: "orders", label: `Orders (${completedOrders.length})`, icon: ShoppingCart },
               { id: "catalog", label: `Catalog (${data?.products.length || 0})`, icon: Package },
-              { id: "coupons", label: `Coupons (${data?.coupons?.length || 0})`, icon: Tag },
               { id: "shiprocket", label: "Settings & Logs", icon: Settings },
             ] as const
           ).map((t) => {
@@ -921,107 +928,56 @@ export default function AdminPage() {
               </div>
             </div>
 
-            {/* Recent Orders + Webhook Activity */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div className="p-6 rounded-3xl bg-white border-2 border-[#522C28]/15 shadow-sm">
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="font-display text-xl uppercase text-[#25100E]">
-                    Recent Orders
-                  </h3>
-                  <button
-                    onClick={() => setTab("orders")}
-                    className="text-xs font-black text-[#D73B3A] hover:underline cursor-pointer"
-                  >
-                    View All →
-                  </button>
-                </div>
-                {data.orders.length === 0 ? (
-                  <p className="text-xs font-medium text-[#522C28]/60 py-6 text-center">
-                    No orders placed yet. Test adding a pouch to cart and checking out!
-                  </p>
-                ) : (
-                  <div className="space-y-2.5">
-                    {data.orders.slice(0, 5).map((o) => (
-                      <div
-                        key={o.order_id}
-                        className="p-3 rounded-2xl bg-[#FFF8EE] border border-[#522C28]/10 flex items-center justify-between text-xs"
-                      >
-                        <div>
-                          <p className="font-black text-[#25100E]">
-                            #{o.order_id}{" "}
-                            {o.isDemo && (
-                              <span className="ml-1 px-1.5 py-0.5 rounded bg-amber-200 text-[9px]">
-                                SANDBOX
-                              </span>
-                            )}
-                          </p>
-                          <p className="text-[11px] text-[#522C28]/70 font-semibold">
-                            {o.phone || "Guest"} • {o.payment_type || "Checkout"}
-                          </p>
-                        </div>
-                        <div className="text-right">
-                          <p className="font-black text-[#25100E]">
-                            ₹{o.total_amount_payable ?? o.subtotal_price ?? 0}
-                          </p>
-                          <span
-                            className={`inline-block px-2 py-0.5 rounded-full text-[9px] font-black uppercase ${
-                              o.status === "SUCCESS"
-                                ? "bg-emerald-100 text-emerald-800"
-                                : o.status === "FAILED"
-                                ? "bg-red-100 text-red-800"
-                                : "bg-amber-100 text-amber-800"
-                            }`}
-                          >
-                            {o.status}
-                          </span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
+            {/* Recent Completed Orders */}
+            <div className="p-6 rounded-3xl bg-white border-2 border-[#522C28]/15 shadow-sm">
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="font-display text-xl uppercase text-[#25100E]">
+                  Recent Completed Orders (COD &amp; Paid)
+                </h3>
+                <button
+                  onClick={() => setTab("orders")}
+                  className="text-xs font-black text-[#D73B3A] hover:underline cursor-pointer"
+                >
+                  View All →
+                </button>
               </div>
-
-              <div className="p-6 rounded-3xl bg-white border-2 border-[#522C28]/15 shadow-sm">
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="font-display text-xl uppercase text-[#25100E]">
-                    Recent Webhook & Sync Logs
-                  </h3>
-                  <button
-                    onClick={() => setTab("shiprocket")}
-                    className="text-xs font-black text-[#D73B3A] hover:underline cursor-pointer"
-                  >
-                    Full Logs →
-                  </button>
-                </div>
-                {data.webhookLogs.length === 0 ? (
-                  <p className="text-xs font-medium text-[#522C28]/60 py-6 text-center">
-                    No webhook traffic logged yet.
-                  </p>
-                ) : (
-                  <div className="space-y-2.5">
-                    {data.webhookLogs.slice(0, 5).map((l) => (
-                      <div
-                        key={l.id}
-                        className="p-3 rounded-2xl bg-[#FFF8EE] border border-[#522C28]/10 text-xs flex items-start justify-between gap-2"
-                      >
-                        <div>
-                          <span className="font-black text-[#25100E]">{l.event}</span>
-                          <p className="text-[11px] text-[#522C28]/80 font-medium mt-0.5">
-                            {l.summary}
-                          </p>
-                        </div>
-                        <span
-                          className={`px-2 py-0.5 rounded-full text-[9px] font-black ${
-                            l.ok ? "bg-emerald-100 text-emerald-800" : "bg-red-100 text-red-800"
-                          }`}
-                        >
-                          {l.httpStatus || "ERR"}
+              {completedOrders.length === 0 ? (
+                <p className="text-xs font-medium text-[#522C28]/60 py-6 text-center">
+                  No completed orders yet. Confirmed COD and Paid orders will appear here.
+                </p>
+              ) : (
+                <div className="space-y-2.5">
+                  {completedOrders.slice(0, 6).map((o) => (
+                    <div
+                      key={o.order_id}
+                      className="p-3 rounded-2xl bg-[#FFF8EE] border border-[#522C28]/10 flex items-center justify-between text-xs"
+                    >
+                      <div>
+                        <p className="font-black text-[#25100E]">
+                          #{o.order_id}{" "}
+                          {o.isDemo && (
+                            <span className="ml-1 px-1.5 py-0.5 rounded bg-amber-200 text-[9px]">
+                              SANDBOX
+                            </span>
+                          )}
+                        </p>
+                        <p className="text-[11px] text-[#522C28]/70 font-semibold">
+                          {o.phone || o.email || "Customer"} •{" "}
+                          {(o.payment_type || "").toUpperCase().includes("COD") ? "COD" : "Paid"}
+                        </p>
+                      </div>
+                      <div className="text-right">
+                        <p className="font-black text-[#25100E]">
+                          ₹{o.total_amount_payable ?? o.subtotal_price ?? 0}
+                        </p>
+                        <span className="inline-block px-2 py-0.5 rounded-full text-[9px] font-black uppercase bg-emerald-100 text-emerald-800">
+                          {o.status}
                         </span>
                       </div>
-                    ))}
-                  </div>
-                )}
-              </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         )}
@@ -1171,9 +1127,6 @@ export default function AdminPage() {
                             <p className="font-mono font-black text-[#25100E]">
                               {u.gameHighScore || 0}m
                             </p>
-                            <p className="text-[10px] text-[#3CA837] font-bold">
-                              {u.loyaltyPoints || 0} pts
-                            </p>
                           </td>
 
                           <td className="py-3 px-4 text-right">
@@ -1212,7 +1165,7 @@ export default function AdminPage() {
                     className="w-full pl-9 pr-4 py-2 rounded-full bg-white border border-[#522C28]/20 text-xs font-bold"
                   />
                 </div>
-                {(["ALL", "SUCCESS", "INITIATED", "FAILED"] as const).map((st) => (
+                {(["ALL", "PREPAID", "COD"] as const).map((st) => (
                   <button
                     key={st}
                     onClick={() => setOrderStatusFilter(st)}
@@ -2189,11 +2142,16 @@ export default function AdminPage() {
 
               <div className="p-3.5 rounded-2xl bg-white border border-[#522C28]/10 space-y-1">
                 <p className="text-[10px] font-black uppercase text-[#D73B3A]">
-                  Delivery Address & Loyalty
+                  Delivery Address
                 </p>
                 {selectedCustomer.savedAddress ? (
                   <p className="font-semibold text-[#522C28]">
-                    {selectedCustomer.savedAddress.line1}
+                    {[
+                      selectedCustomer.savedAddress.line1,
+                      selectedCustomer.savedAddress.line2,
+                    ]
+                      .filter(Boolean)
+                      .join(", ")}
                     <br />
                     {[
                       selectedCustomer.savedAddress.city,
@@ -2206,9 +2164,6 @@ export default function AdminPage() {
                 ) : (
                   <p className="text-[#522C28]/50 italic">No saved address yet</p>
                 )}
-                <p className="text-[11px] font-black text-[#D73B3A] pt-1">
-                  Wallet: {selectedCustomer.loyaltyPoints || 0} Crunch Points
-                </p>
               </div>
             </div>
 
