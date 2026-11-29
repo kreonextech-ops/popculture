@@ -5,7 +5,11 @@ import { getSupabaseAdmin, getSupabaseAnon, isSupabaseConfigured } from "./supab
 
 export const USER_COOKIE_NAME = "pc_user_session";
 
-const DEFAULT_ADMIN_EMAILS = ["amitsz3675@gmail.com"];
+const DEFAULT_ADMIN_EMAILS = [
+  "amitsz3675@gmail.com",
+  "priyaanksinhal@gmail.com",
+  "nikhilraj96933@gmail.com",
+];
 
 export function isAdminEmail(email?: string | null): boolean {
   if (!email) return false;
