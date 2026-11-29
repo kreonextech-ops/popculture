@@ -1,5 +1,5 @@
 import { getSupabaseAdmin, isSupabaseConfigured } from "./supabase";
-import { readStore, type StoreCoupon, type StoreGameRun, type StoreOrder } from "./store";
+import { readStore, type StoreCoupon, type StoreData, type StoreGameRun, type StoreOrder, type StoreUser } from "./store";
 
 const UUID_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -323,6 +323,90 @@ export async function syncProfilePointsToSupabase(
         updated_at: new Date().toISOString(),
       })
       .eq("id", userId);
+  } catch {
+    // Non-fatal
+  }
+}
+
+function extractSavedAddressFromOrder(
+  order: StoreOrder
+): StoreUser["savedAddress"] | null {
+  const raw = (order.shipping_address || order.billing_address) as
+    | Record<string, unknown>
+    | null
+    | undefined;
+  if (!raw || typeof raw !== "object") return null;
+
+  const str = (keys: string[]) => {
+    for (const k of keys) {
+      const val = raw[k];
+      if (typeof val === "string" && val.trim()) return val.trim();
+      if (typeof val === "number" && !Number.isNaN(val)) return String(val);
+    }
+    return undefined;
+  };
+
+  const line1 = str(["line1", "address", "address_line_1", "address1", "street"]);
+  const line2 = str(["line2", "address_line_2", "address2", "landmark"]);
+  const city = str(["city", "town"]);
+  const state = str(["state", "province"]);
+  const pincode = str(["pincode", "pin_code", "postal_code", "zip", "zip_code"]);
+
+  if (!line1 && !line2 && !city && !state && !pincode) return null;
+  return { line1, line2, city, state, pincode };
+}
+
+/**
+ * Saves phone number and shipping address captured from Shiprocket Fastrr checkout
+ * onto the customer's local profile and Supabase `profiles` row.
+ */
+export async function syncCustomerProfileFromOrder(
+  store: StoreData,
+  order: StoreOrder
+): Promise<void> {
+  const addrRecord = (order.shipping_address || order.billing_address) as
+    | Record<string, unknown>
+    | null
+    | undefined;
+  const rawPhone =
+    order.phone ||
+    (typeof addrRecord?.phone === "string" ? addrRecord.phone : undefined);
+  const phone = typeof rawPhone === "string" ? rawPhone.trim() : "";
+  const savedAddress = extractSavedAddressFromOrder(order);
+
+  if (!phone && !savedAddress) return;
+
+  const now = new Date().toISOString();
+  const targetEmail = (order.email || "").trim().toLowerCase();
+
+  const uIdx = store.users.findIndex(
+    (u) =>
+      (order.user_id && u.id === order.user_id) ||
+      (targetEmail && u.email.toLowerCase() === targetEmail)
+  );
+
+  if (uIdx !== -1) {
+    if (phone) store.users[uIdx].phone = phone;
+    if (savedAddress) store.users[uIdx].savedAddress = savedAddress;
+    store.users[uIdx].updatedAt = now;
+  }
+
+  if (!isSupabaseConfigured()) return;
+  const sbAdmin = getSupabaseAdmin();
+  if (!sbAdmin) return;
+
+  const profilePatch: Record<string, unknown> = { updated_at: now };
+  if (phone) profilePatch.phone = phone;
+  if (savedAddress) profilePatch.saved_address = savedAddress;
+
+  const targetId = uIdx !== -1 ? store.users[uIdx].id : order.user_id;
+
+  try {
+    if (targetId && isUuid(targetId)) {
+      await sbAdmin.from("profiles").update(profilePatch).eq("id", targetId);
+    } else if (targetEmail) {
+      await sbAdmin.from("profiles").update(profilePatch).ilike("email", targetEmail);
+    }
   } catch {
     // Non-fatal
   }

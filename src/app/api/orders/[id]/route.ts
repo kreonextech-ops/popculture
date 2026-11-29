@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { readStore, writeStore, appendWebhookLog } from "@/lib/store";
 import { callShiprocketApi } from "@/lib/shiprocket";
 import { sendOrderConfirmationEmails } from "@/lib/email";
-import { getOrderFromSupabase, syncOrderToSupabase } from "@/lib/supabaseOrders";
+import { getOrderFromSupabase, syncCustomerProfileFromOrder, syncOrderToSupabase } from "@/lib/supabaseOrders";
 
 export const dynamic = "force-dynamic";
 
@@ -61,6 +61,7 @@ export async function GET(
         ok: true,
         summary: `Synced order ${id} -> ${order.status}`,
       });
+      await syncCustomerProfileFromOrder(store, order);
       writeStore(store);
       await syncOrderToSupabase(order);
       if (String(order.status).toUpperCase() === "SUCCESS") {

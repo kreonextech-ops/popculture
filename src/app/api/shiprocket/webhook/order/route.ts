@@ -9,6 +9,7 @@ import { verifyHmacBase64 } from "@/lib/shiprocket";
 import { sendOrderConfirmationEmails } from "@/lib/email";
 import {
   getOrderFromSupabase,
+  syncCustomerProfileFromOrder,
   syncOrderToSupabase,
   syncProfilePointsToSupabase,
 } from "@/lib/supabaseOrders";
@@ -183,33 +184,8 @@ export async function POST(req: Request) {
     summary: `Order ${orderId} updated -> status: ${nextStatus}, payment: ${merged.payment_type || "N/A"}, total: ₹${merged.total_amount_payable ?? 0}`,
   });
 
-  // Auto-sync customer phone number from Shiprocket checkout to user profile & admin panel
-  if (merged.phone) {
-    const targetUid = merged.user_id;
-    const uIdx = store.users.findIndex(
-      (u) =>
-        (targetUid && u.id === targetUid) ||
-        (merged.email && u.email.toLowerCase() === merged.email.toLowerCase())
-    );
-    if (uIdx !== -1) {
-      if (!store.users[uIdx].phone || store.users[uIdx].phone !== merged.phone) {
-        store.users[uIdx].phone = merged.phone;
-        store.users[uIdx].updatedAt = now;
-        const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
-          store.users[uIdx].id
-        );
-        if (isSupabaseConfigured() && isUuid) {
-          const sbAdmin = getSupabaseAdmin();
-          if (sbAdmin) {
-            void sbAdmin
-              .from("profiles")
-              .update({ phone: merged.phone })
-              .eq("id", store.users[uIdx].id);
-          }
-        }
-      }
-    }
-  }
+  // Auto-sync customer phone number & shipping address from Shiprocket checkout to user profile
+  await syncCustomerProfileFromOrder(store, merged);
 
   writeStore(store);
   await syncOrderToSupabase(merged);
