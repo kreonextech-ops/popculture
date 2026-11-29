@@ -1220,9 +1220,6 @@ export default function BiteJoyPage() {
                 <div className="mt-3">
                   <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-[#522C28]/60">
                     <span>DISCOVERY • 4 PACKS</span>
-                    <span className="text-[#E53925] font-bold flex items-center gap-1">
-                      <Star className="w-3 h-3 fill-[#E53925]" /> 4.9
-                    </span>
                   </div>
                   <h3 className="font-display text-sm sm:text-base font-black uppercase text-[#25100E] leading-snug mt-1 group-hover:text-[#E53925] transition-colors">
                     ALL 4 FLAVOURS BOX
@@ -1286,15 +1283,12 @@ export default function BiteJoyPage() {
                 <div className="mt-3">
                   <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-[#522C28]/60">
                     <span>BESTSELLER • 6 PACKS</span>
-                    <span className="text-[#E53925] font-bold flex items-center gap-1">
-                      <Star className="w-3 h-3 fill-[#E53925]" /> 5.0
-                    </span>
                   </div>
                   <h3 className="font-display text-sm sm:text-base font-black uppercase text-[#25100E] leading-snug mt-1 group-hover:text-[#E53925] transition-colors">
                     BESTSELLER CRUNCH BUNDLE
                   </h3>
                   <p className="text-[11px] text-[#522C28]/70 mt-0.5 line-clamp-1">
-                    2× Peri Peri + 2× Cheese + 2× Cream &amp; Onion
+                    2× Cheddar Cheese + 2× Peri Peri + 1× Cream &amp; Onion + 1× Pink Salt
                   </p>
                 </div>
               </Link>
@@ -1352,9 +1346,6 @@ export default function BiteJoyPage() {
                 <div className="mt-3">
                   <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-[#522C28]/60">
                     <span>PARTY FIESTA • 8 PACKS</span>
-                    <span className="text-[#E53925] font-bold flex items-center gap-1">
-                      <Star className="w-3 h-3 fill-[#E53925]" /> 4.9
-                    </span>
                   </div>
                   <h3 className="font-display text-sm sm:text-base font-black uppercase text-[#25100E] leading-snug mt-1 group-hover:text-[#E53925] transition-colors">
                     CHEESE &amp; SPICE FIESTA
@@ -1418,9 +1409,6 @@ export default function BiteJoyPage() {
                 <div className="mt-3">
                   <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-[#522C28]/60">
                     <span>MEGA STASH • 12 PACKS</span>
-                    <span className="text-[#E53925] font-bold flex items-center gap-1">
-                      <Star className="w-3 h-3 fill-[#E53925]" /> 4.9
-                    </span>
                   </div>
                   <h3 className="font-display text-sm sm:text-base font-black uppercase text-[#25100E] leading-snug mt-1 group-hover:text-[#E53925] transition-colors">
                     MEGA CRUNCH PARTY STASH
@@ -1462,15 +1450,15 @@ export default function BiteJoyPage() {
               </div>
             </div>
 
-            {/* Card 5: Build Your Own Bag (Interactive Custom Bag CTA) */}
+            {/* Card 5: Build Your Own Box (Interactive Custom Box CTA) */}
             <Link
-              href="/build-a-bag"
+              href="/build-a-box"
               className="w-[78vw] max-w-[260px] shrink-0 snap-center lg:w-auto lg:max-w-none bg-gradient-to-b from-[#FFFDF9] to-[#FFF3DC] border-2 border-dashed border-[#F79E1B]/70 hover:border-[#E53925] rounded-2xl p-3 sm:p-3 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-[0_4px_16px_rgba(247,158,27,0.12)] hover:shadow-[0_12px_28px_rgba(247,158,27,0.22)] group cursor-pointer relative"
             >
               {/* Teaser Frame */}
               <div className="bg-[#FFF5E5] rounded-xl overflow-hidden h-40 sm:h-44 flex items-center justify-center p-3 relative border border-[#F79E1B]/30 group-hover:bg-[#FFF0D9] transition-colors">
                 <span className="absolute top-2 left-2 z-30 px-2 py-0.5 rounded-md bg-[#FFCD3C] text-[#25100E] text-[9px] font-black uppercase tracking-wider shadow-sm">
-                  CUSTOM BAG
+                  CUSTOM BOX
                 </span>
 
                 {/* Dynamic 3-Pouch Fan Showcase */}
@@ -1497,12 +1485,9 @@ export default function BiteJoyPage() {
               <div className="mt-3">
                 <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-[#522C28]/60">
                   <span>CUSTOM • 4, 6 OR 12</span>
-                  <span className="text-[#F79E1B] font-bold flex items-center gap-1">
-                    <Star className="w-3 h-3 fill-[#F79E1B]" /> 5.0
-                  </span>
                 </div>
                 <h3 className="font-display text-sm sm:text-base font-black uppercase text-[#25100E] leading-snug mt-1 group-hover:text-[#E53925] transition-colors">
-                  BUILD YOUR OWN BAG
+                  BUILD YOUR OWN BOX
                 </h3>
                 <p className="text-[11px] text-[#522C28]/70 mt-0.5 line-clamp-1">
                   Mix &amp; match your favourite flavours!

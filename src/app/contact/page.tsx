@@ -72,7 +72,7 @@ export default function ContactPage() {
           </h1>
           <p className="text-sm sm:text-base font-semibold text-[#522C28]/80 mt-2 max-w-lg mx-auto">
             Questions about your snack order, bulk corporate hampers, or wholesale distribution? Drop
-            us a line — it routes straight to our Gmail inbox.
+            us a line — it reaches our support team directly.
           </p>
         </div>
 

@@ -16,6 +16,11 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: '/build-a-bag',
+        destination: '/build-a-box',
+        permanent: true,
+      },
+      {
         source: '/return-policy',
         destination: '/refund-policy',
         permanent: true,

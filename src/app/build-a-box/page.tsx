@@ -87,7 +87,7 @@ const FLAVOURS: FlavourOption[] = [
     badge: "🧅 SOUR CREAM CRUNCH",
     price: 149,
     weight: "55g Pouch",
-    notes: ["Real Sour Cream & Chives", "14.2g Dietary Fibre", "100% Roasted"],
+    notes: ["Sour Cream, Onion & Parsley", "14.2g Dietary Fibre", "100% Roasted"],
   },
   {
     id: "raw-makhana",
@@ -117,7 +117,7 @@ interface BoxTierConfig {
 const BOX_TIERS: Record<BoxSize, BoxTierConfig> = {
   4: {
     size: 4,
-    title: "4-Pack Bag",
+    title: "4-Pack Box",
     price: 596,
     originalPrice: 596,
     savings: "",
@@ -125,7 +125,7 @@ const BOX_TIERS: Record<BoxSize, BoxTierConfig> = {
   },
   6: {
     size: 6,
-    title: "6-Pack Bag",
+    title: "6-Pack Box",
     price: 894,
     originalPrice: 894,
     savings: "",
@@ -134,7 +134,7 @@ const BOX_TIERS: Record<BoxSize, BoxTierConfig> = {
   },
   12: {
     size: 12,
-    title: "12-Pack Bag",
+    title: "12-Pack Box",
     price: 1788,
     originalPrice: 1788,
     savings: "",
@@ -151,7 +151,7 @@ export default function BuildABoxPage() {
     "cheddar-cheese",
     "cheddar-cheese",
     "pink-salt",
-    "raw-makhana",
+    "cream-and-onion",
   ]);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const { addItem, openCart } = useCart();

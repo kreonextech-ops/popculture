@@ -20,7 +20,7 @@ export default function TermsPage() {
         <div className="bg-white rounded-3xl border-2 border-[#522C28]/15 p-6 sm:p-10 shadow-sm space-y-4">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAECE7] text-[#D73B3A] text-xs font-black uppercase tracking-wider">
             <FileText className="w-3.5 h-3.5 stroke-[2.5]" />
-            <span>PAYU &amp; E-COMMERCE COMPLIANCE</span>
+            <span>TERMS OF SERVICE &amp; CONTEST RULES</span>
           </div>
           <h1 className="font-display text-3xl sm:text-5xl uppercase text-[#25100E] tracking-tight">
             Terms &amp; Conditions
@@ -154,6 +154,21 @@ export default function TermsPage() {
               <p><span className="text-[#522C28]/60 uppercase font-black text-[11px] block">Email</span> <a href="mailto:contact@snackpopculture.com" className="text-[#D73B3A] underline">contact@snackpopculture.com</a></p>
               <p><span className="text-[#522C28]/60 uppercase font-black text-[11px] block">Helpline</span> +91 90023 88080 (Monday – Saturday, 10:00 AM – 6:00 PM IST)</p>
             </div>
+          </section>
+
+          <hr className="border-[#522C28]/10" />
+
+          {/* Section 11 */}
+          <section className="space-y-3">
+            <h2 className="font-display text-xl uppercase text-[#25100E]">11. Fox Runner Monthly Hamper Contest Rules</h2>
+            <p>
+              Participation in the Fox Runner game leaderboard on <strong>snackpopculture.com</strong> is free and open to residents of India aged 18 years or older (or with parental/guardian consent) with a verified Pop Culture account.
+            </p>
+            <ul className="list-disc pl-5 space-y-1.5 text-xs sm:text-sm font-semibold text-[#522C28]/80">
+              <li><strong>Leaderboard &amp; Qualification:</strong> Only scores recorded while signed in to a valid account qualify for the monthly leaderboard. Automated scripts, score tampering, or multiple-account abuse will result in disqualification.</li>
+              <li><strong>Winner Selection &amp; Notification:</strong> At the end of each calendar month, eligible top-ranked players are verified and contacted within 5 business days via their registered email address and/or phone number.</li>
+              <li><strong>Prize Dispatch:</strong> Winners must confirm a serviceable Indian delivery address within 7 days of notification. Complimentary Pop Culture snack hampers are dispatched free of charge via Shiprocket within 5–7 business days of address confirmation. Prizes are non-transferable and cannot be exchanged for cash.</li>
+            </ul>
           </section>
         </div>
       </main>

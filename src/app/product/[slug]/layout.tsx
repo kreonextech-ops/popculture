@@ -5,14 +5,6 @@ import { BRAND_NAME, absoluteUrl, buildPageMetadata } from "@/lib/seo";
 function resolveStaticItem(slug: string) {
   const product = PRODUCTS[slug];
   if (product) {
-    const avgRating =
-      product.reviews.length > 0
-        ? (
-            product.reviews.reduce((sum, r) => sum + r.rating, 0) /
-            product.reviews.length
-          ).toFixed(1)
-        : undefined;
-
     return {
       kind: "product" as const,
       slug: product.slug,
@@ -21,15 +13,14 @@ function resolveStaticItem(slug: string) {
       description: product.shortDesc,
       image: product.packImage,
       price: product.pricing.single.price,
-      ratingValue: avgRating,
-      reviewCount: product.reviews.length > 0 ? product.reviews.length : undefined,
     };
   }
 
   const combo =
     COMBOS[slug] ||
-    (slug === "ultimate-trio-pack" ? COMBOS["trio-variety-pack"] : undefined) ||
-    (slug === "trio-variety-pack" ? COMBOS["ultimate-trio-pack"] : undefined);
+    (slug === "ultimate-trio-pack" ? COMBOS["all-4-flavours-box"] : undefined) ||
+    (slug === "party-crunch-box" ? COMBOS["bestseller-crunch-bundle"] : undefined) ||
+    (slug === "mega-muncher-stash" ? COMBOS["mega-crunch-party-stash"] : undefined);
 
   if (combo) {
     return {
@@ -40,8 +31,6 @@ function resolveStaticItem(slug: string) {
       description: combo.shortDesc,
       image: combo.packImage,
       price: combo.price,
-      ratingValue: combo.rating ? String(combo.rating) : undefined,
-      reviewCount: combo.reviewsCount > 0 ? combo.reviewsCount : undefined,
     };
   }
 
@@ -114,14 +103,6 @@ export default async function ProductSlugLayout({
       itemCondition: "https://schema.org/NewCondition",
     },
   };
-
-  if (item.ratingValue && item.reviewCount) {
-    productJsonLd.aggregateRating = {
-      "@type": "AggregateRating",
-      ratingValue: item.ratingValue,
-      reviewCount: String(item.reviewCount),
-    };
-  }
 
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",

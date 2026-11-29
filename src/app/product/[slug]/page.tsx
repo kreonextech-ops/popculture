@@ -45,8 +45,9 @@ export default function ProductDetailPage() {
   const slug = (params?.slug as string) || "peri-peri";
   const staticCombo =
     COMBOS[slug] ||
-    (slug === "ultimate-trio-pack" ? COMBOS["trio-variety-pack"] : undefined) ||
-    (slug === "trio-variety-pack" ? COMBOS["ultimate-trio-pack"] : undefined);
+    (slug === "ultimate-trio-pack" ? COMBOS["all-4-flavours-box"] : undefined) ||
+    (slug === "party-crunch-box" ? COMBOS["bestseller-crunch-bundle"] : undefined) ||
+    (slug === "mega-muncher-stash" ? COMBOS["mega-crunch-party-stash"] : undefined);
   const staticProduct: ProductDetails | undefined =
     PRODUCTS[slug] ||
     (staticCombo
@@ -610,17 +611,6 @@ export default function ProductDetailPage() {
                 <p className="text-sm sm:text-base font-bold text-[#E53925] mt-1">
                   {product.tagline}
                 </p>
-              </div>
-
-              {/* Star Rating & Reviews */}
-              <div className="flex items-center gap-2 mb-4">
-                <div className="flex text-amber-500">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-500" />
-                  ))}
-                </div>
-                <span className="text-xs font-black text-[#25100E]">4.9</span>
-                <span className="text-xs text-[#522C28]/70 font-semibold">(420+ Verified Snackers)</span>
               </div>
 
               {/* Description */}

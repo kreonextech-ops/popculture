@@ -21,7 +21,7 @@ export default function RefundPolicyPage() {
         <div className="bg-white rounded-3xl border-2 border-[#522C28]/15 p-6 sm:p-10 shadow-sm space-y-4">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAECE7] text-[#D73B3A] text-xs font-black uppercase tracking-wider">
             <RotateCcw className="w-3.5 h-3.5 stroke-[2.5]" />
-            <span>PAYU &amp; SHIPROCKET COMPLIANT POLICY</span>
+            <span>CUSTOMER PROTECTION &amp; REFUND ASSURANCE</span>
           </div>
           <h1 className="font-display text-3xl sm:text-5xl uppercase text-[#25100E] tracking-tight">
             Refund, Cancellation &amp; Return Policy

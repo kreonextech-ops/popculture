@@ -31,7 +31,9 @@ export default function ShippingReturnsPage() {
             <p>
               Orders confirmed before 2:00 PM IST ship the same business day from our roasting
               facility via Shiprocket courier partners. Typical delivery takes 2–4 business days in
-              metro cities and 4–6 days pan-India. Free delivery applies on orders above ₹699+.
+              metro cities, 4–6 business days pan-India, and 5–8 business days for special/remote
+              locations (North-East, J&amp;K, Andaman &amp; Nicobar). Orders of ₹699 or more ship free;
+              orders below ₹699 carry a flat ₹70 delivery charge.
             </p>
           </section>
 

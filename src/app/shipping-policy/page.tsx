@@ -57,10 +57,10 @@ export default function ShippingPolicyPage() {
           <div className="bg-white rounded-2xl border border-[#522C28]/15 p-5 shadow-xs flex flex-col justify-between">
             <div className="flex items-center gap-2 text-[#D73B3A] font-bold text-sm">
               <PackageCheck className="w-4 h-4" />
-              <span>Free Delivery Above ₹499</span>
+              <span>Free Delivery Above ₹699</span>
             </div>
             <p className="text-xs font-semibold text-[#522C28]/75 mt-2">
-              Enjoy 100% Free Shipping on orders over ₹499 across all serviceable Indian pin codes.
+              Enjoy 100% Free Shipping on orders of ₹699 or more across all serviceable Indian pin codes (₹70 flat delivery below ₹699).
             </p>
           </div>
         </div>
@@ -135,9 +135,9 @@ export default function ShippingPolicyPage() {
             </h2>
             <div className="text-sm leading-relaxed text-[#522C28]/85 space-y-2">
               <ul className="list-disc pl-5 space-y-1.5 text-xs sm:text-sm font-semibold text-[#522C28]/80">
-                <li><strong>Orders Above ₹499:</strong> Free Standard Shipping across all serviceable pin codes in India.</li>
-                <li><strong>Orders Below ₹499:</strong> A nominal flat shipping charge of ₹49 applies to cover logistics and tamper-proof packaging costs.</li>
-                <li><strong>Cash on Delivery (COD):</strong> If COD is selected, an additional handling charge of ₹40 may be applied at checkout.</li>
+                <li><strong>Orders ₹699 &amp; Above:</strong> Free Standard Shipping across all serviceable pin codes in India.</li>
+                <li><strong>Orders Below ₹699:</strong> A flat delivery charge of ₹70 applies to cover logistics and tamper-proof packaging costs.</li>
+                <li><strong>Cash on Delivery (COD):</strong> If COD is selected, any applicable handling charge is shown transparently at checkout.</li>
               </ul>
             </div>
           </section>

@@ -128,7 +128,8 @@ export default function CartDrawer() {
     loadShiprocket();
   }, []);
 
-  const finalTotal = subtotal;
+  const deliveryFee = subtotal >= 699 ? 0 : 70;
+  const finalTotal = subtotal + deliveryFee;
 
   const handleShiprocketCheckout = async (e?: React.MouseEvent, authenticatedUser?: AuthUser | null) => {
     if (items.length === 0) return;
@@ -307,30 +308,30 @@ export default function CartDrawer() {
           </button>
         </div>
 
-        {/* Free Delivery Progress Bar (Above ₹699+) */}
+        {/* Free Delivery Progress Bar (₹699+) */}
         {items.length > 0 && (
           <div className="px-5 py-2.5 bg-[#FFF3E3] border-b border-[#522C28]/10">
             <div className="flex items-center justify-between text-[11px] font-black text-[#25100E]">
               <span className="flex items-center gap-1.5">
                 <Truck className="w-3.5 h-3.5 text-[#3CA837]" />
-                {subtotal > 699 ? (
+                {subtotal >= 699 ? (
                   <span className="text-[#2D6A4F]">You&apos;ve unlocked FREE delivery!</span>
                 ) : (
                   <span>
-                    Add ₹{700 - subtotal} more for{" "}
-                    <span className="text-[#D73B3A]">FREE delivery</span> above ₹699+
+                    Add ₹{699 - subtotal} more for{" "}
+                    <span className="text-[#D73B3A]">FREE delivery</span> (₹70 delivery below ₹699)
                   </span>
                 )}
               </span>
               <span className="text-[10px] font-bold text-[#522C28]/70">
-                {Math.min(100, Math.round((subtotal / 700) * 100))}%
+                {Math.min(100, Math.round((subtotal / 699) * 100))}%
               </span>
             </div>
             <div className="mt-1.5 h-1.5 w-full rounded-full bg-[#522C28]/10 overflow-hidden">
               <div
-                style={{ width: `${Math.min(100, Math.round((subtotal / 700) * 100))}%` }}
+                style={{ width: `${Math.min(100, Math.round((subtotal / 699) * 100))}%` }}
                 className={`h-full rounded-full transition-all duration-300 ${
-                  subtotal > 699 ? "bg-[#3CA837]" : "bg-[#D73B3A]"
+                  subtotal >= 699 ? "bg-[#3CA837]" : "bg-[#D73B3A]"
                 }`}
               />
             </div>
@@ -535,6 +536,14 @@ export default function CartDrawer() {
               <div className="flex justify-between text-[#522C28]/80">
                 <span>Subtotal</span>
                 <span>₹{subtotal}</span>
+              </div>
+              <div className="flex justify-between text-[#522C28]/80">
+                <span>Delivery</span>
+                {deliveryFee === 0 ? (
+                  <span className="text-[#2D6A4F] font-black">FREE</span>
+                ) : (
+                  <span>₹{deliveryFee}</span>
+                )}
               </div>
               <div className="flex justify-between text-base font-black text-[#25100E] pt-1.5 border-t border-[#522C28]/10">
                 <span>Total Payable</span>

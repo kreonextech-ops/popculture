@@ -503,14 +503,6 @@ export default function ShopPage() {
                   {/* Details & Actions */}
                   <div className="p-5 sm:p-6 bg-[#FFF8EE]/60 border-t border-[#522C28]/10 flex flex-col flex-1 justify-between">
                     <div>
-                      <div className="flex items-center gap-1.5 text-amber-500 mb-1">
-                        <Star className="w-3.5 h-3.5 fill-amber-400" />
-                        <span className="text-xs font-black text-[#25100E]">{combo.rating}</span>
-                        <span className="text-[11px] text-[#522C28]/60 font-semibold">
-                          ({combo.reviewsCount} reviews)
-                        </span>
-                      </div>
-
                       <Link href={`/product/${combo.slug}`} onClick={() => recordFlavourClick(combo.slug)}>
                         <h3 className="font-display text-xl font-black uppercase text-[#25100E] hover:text-[#D73B3A] transition-colors leading-snug">
                           {combo.name}
@@ -620,7 +612,7 @@ export default function ShopPage() {
                 </h2>
               </div>
               <span className="text-xs font-bold text-[#522C28]/80 bg-white/80 px-3.5 py-1.5 rounded-full border border-[#522C28]/15 shadow-xs self-start sm:self-auto">
-                Choose 1 pouch, 3-pack, or 6-pack box
+                Pack of 4, 8, or 12 pouches (250g single for Raw Makhana)
               </span>
             </div>
 
@@ -708,14 +700,6 @@ export default function ShopPage() {
                   {/* Details & Actions */}
                   <div className="p-5 sm:p-6 bg-[#FFF8EE]/60 border-t border-[#522C28]/10 flex flex-col flex-1 justify-between">
                     <div>
-                      <div className="flex items-center gap-1.5 text-amber-500 mb-1">
-                        <Star className="w-3.5 h-3.5 fill-amber-400" />
-                        <span className="text-xs font-black text-[#25100E]">4.9</span>
-                        <span className="text-[11px] text-[#522C28]/60 font-semibold">
-                          (420+ reviews)
-                        </span>
-                      </div>
-
                       <Link href={`/product/${product.slug}`}>
                         <h3 className="font-display text-2xl font-black uppercase text-[#25100E] hover:text-[#D73B3A] transition-colors leading-tight">
                           {product.name}
@@ -825,19 +809,19 @@ export default function ShopPage() {
               </h3>
 
               <p className="font-sans text-xs sm:text-sm md:text-base text-white/90 font-medium mt-3 leading-relaxed max-w-lg">
-                Mix and match your favourite pouches in any ratio you love. Handpick 4, 6, or 12 packs and unlock an instant <strong className="text-[#FAC537] font-black">20% discount</strong> with free express delivery!
+                Mix and match your favourite pouches in any ratio you love. Handpick 4, 6, or 12 packs into a custom box—with free delivery on orders ₹699+.
               </p>
 
               {/* 3 Value Pillars */}
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3 mt-5">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/25 border border-white/15 text-[11px] sm:text-xs font-bold text-white/95">
-                  <span className="text-[#FAC537]">✦</span> Any Flavour Combo
+                  <span className="text-[#FAC537]">✦</span> Any Flavour Mix
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/25 border border-white/15 text-[11px] sm:text-xs font-bold text-white/95">
-                  <span className="text-[#FAC537]">✦</span> Flat 20% Bundle Savings
+                  <span className="text-[#FAC537]">✦</span> 4, 6, or 12 Packs
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/25 border border-white/15 text-[11px] sm:text-xs font-bold text-white/95">
-                  <span className="text-[#FAC537]">✦</span> Free Express Shipping
+                  <span className="text-[#FAC537]">✦</span> Free Delivery ₹699+
                 </span>
               </div>
 
@@ -847,7 +831,7 @@ export default function ShopPage() {
                   href="/build-a-box"
                   className="px-7 py-3.5 rounded-full bg-[#FAC537] hover:bg-[#FFE07D] text-[#25100E] font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg hover:shadow-xl hover:scale-102 active:scale-98 transition-all inline-flex items-center justify-center gap-2 group w-full sm:w-auto"
                 >
-                  <span>Build A Bag & Save 20%</span>
+                  <span>Build Your Box</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </Link>
                 <button
@@ -867,11 +851,6 @@ export default function ShopPage() {
             <div className="lg:col-span-5 relative flex items-center justify-center pt-4 lg:pt-0">
               {/* Warm Backlight Halo */}
               <div className="absolute inset-0 m-auto w-52 sm:w-64 h-52 sm:h-64 bg-[#FAC537]/20 rounded-full blur-2xl pointer-events-none" />
-
-              {/* Floating Discount Tag */}
-              <div className="absolute -top-2 right-4 sm:right-8 z-30 bg-[#25100E] text-[#FAC537] border-2 border-[#FAC537] px-3 py-1 rounded-full shadow-xl font-display text-[11px] sm:text-xs font-black uppercase tracking-wider -rotate-6 animate-pulse">
-                ✦ 20% OFF ✦
-              </div>
 
               {/* 4 Balanced Pouches */}
               <div className="relative flex items-end justify-center h-48 sm:h-56 lg:h-64 w-full max-w-sm sm:max-w-md">

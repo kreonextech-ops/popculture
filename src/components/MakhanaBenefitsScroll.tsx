@@ -779,7 +779,7 @@ export default function MakhanaBenefitsScroll() {
                   </div>
                   <div className="absolute right-[4%] top-[16%] inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFF8EE]/95 border-2 border-[#522C28]/80 text-[#522C28] text-[10px] sm:text-xs font-extrabold uppercase tracking-wide shadow-sm rotate-6">
                     <ShieldCheck className="w-3.5 h-3.5 text-[#D73B3A]" />
-                    <span>Celiac Safe</span>
+                    <span>No Maida</span>
                   </div>
                   <div className="absolute left-[14%] bottom-[10%] inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFF8EE]/95 border-2 border-[#E88938] text-[#9A4A0B] text-[10px] sm:text-xs font-extrabold uppercase tracking-wide shadow-sm rotate-3">
                     <Feather className="w-3.5 h-3.5 text-[#E88938]" />
@@ -888,7 +888,7 @@ export default function MakhanaBenefitsScroll() {
               headlineLine2={[{ text: "100%" }, { text: "GLUTEN-FREE." }]}
               propsList={[
                 { icon: <WheatOff className="w-3 h-3 text-[#3CA837]" />, label: "Wheat-Free" },
-                { icon: <ShieldCheck className="w-3 h-3 text-[#D73B3A]" />, label: "Celiac Safe" },
+                { icon: <ShieldCheck className="w-3 h-3 text-[#D73B3A]" />, label: "No Maida" },
                 { icon: <Feather className="w-3 h-3 text-[#E88938]" />, label: "100% Non-GMO" },
               ]}
               compareBoxRef={beat2CompareBoxRef}
@@ -925,7 +925,7 @@ export default function MakhanaBenefitsScroll() {
                 <div ref={beat4PropsFloatRef} className="absolute inset-0 z-10">
                   <div className="absolute left-[4%] top-[12%] inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFF8EE]/95 border-2 border-[#D73B3A] text-[#B82928] text-[10px] sm:text-xs font-extrabold uppercase tracking-wide shadow-sm -rotate-6">
                     <Heart className="w-3.5 h-3.5 text-[#D73B3A]" />
-                    <span>0mg Cholesterol</span>
+                    <span>Zero Palm Oil</span>
                   </div>
                   <div className="absolute right-[4%] top-[16%] inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFF8EE]/95 border-2 border-[#3CA837] text-[#236B20] text-[10px] sm:text-xs font-extrabold uppercase tracking-wide shadow-sm rotate-6">
                     <Zap className="w-3.5 h-3.5 text-[#3CA837]" />
@@ -1007,26 +1007,26 @@ export default function MakhanaBenefitsScroll() {
               tagRef={beat4TagRef}
               tagBgClass="bg-[#FCE4EC] border-[#D73B3A]/30 text-[#B82928]"
               tagIcon={<Heart className="w-3.5 h-3.5 text-[#D73B3A]" />}
-              tagText="BENEFIT 02 • HEART HEALTH"
-              headlineLine1={[{ text: "ZERO" }, { text: "CHOLESTEROL." }]}
-              headlineLine2={[{ text: "PURE" }, { text: "HEART" }, { text: "LOVE." }]}
+              tagText="BENEFIT 02 • CLEAN ROAST"
+              headlineLine1={[{ text: "ZERO" }, { text: "PALM OIL." }]}
+              headlineLine2={[{ text: "PURE" }, { text: "CLEAN" }, { text: "CRUNCH." }]}
               propsList={[
-                { icon: <Heart className="w-3 h-3 text-[#D73B3A]" />, label: "0mg Cholesterol" },
+                { icon: <Heart className="w-3 h-3 text-[#D73B3A]" />, label: "Zero Palm Oil" },
                 { icon: <Droplets className="w-3 h-3 text-[#1976D2]" />, label: "Low Sodium" },
                 { icon: <Zap className="w-3 h-3 text-[#3CA837]" />, label: "K & Mg Rich" },
               ]}
               compareBoxRef={beat4CompareBoxRef}
               compareWords={[
-                { text: "CALMING" },
-                { text: "MINERALS," },
+                { text: "ROASTED" },
+                { text: "CLEAN," },
                 { text: "ZERO" },
                 { text: "TRANS" },
                 { text: "FATS.", accent: true },
               ]}
               whatsInRef={beat4InRef}
-              whatsInList={["Heart-Smart Potassium", "Calming Magnesium", "Gentle Circulation Care"]}
+              whatsInList={["5-Sutta Jumbo Seeds", "Slow-Roasted Crunch", "Balanced Seasoning"]}
               whatsNotRef={beat4NotRef}
-              whatsNotList={["Zero Cholesterol (0mg)", "Zero Trans Fats", "Zero Excess Salt"]}
+              whatsNotList={["Zero Palm Oil", "Zero Trans Fats", "Never Deep-Fried"]}
             />
           </div>
         </div>
@@ -1098,7 +1098,7 @@ export default function MakhanaBenefitsScroll() {
                 >
                   <ShieldCheck className="w-3.5 h-3.5 text-[#7B1FA2]" />
                   <span className="text-[10px] sm:text-xs font-black uppercase tracking-wider text-[#522C28]">
-                    Free Radical Defense Shield
+                    Clean Roasted Snack
                   </span>
                 </div>
               </div>
@@ -1131,7 +1131,7 @@ export default function MakhanaBenefitsScroll() {
               whatsInRef={beat5InRef}
               whatsInList={["Natural Flavonoids", "Gallic Acid Power", "Skin Elasticity Care"]}
               whatsNotRef={beat5NotRef}
-              whatsNotList={["Zero Artificial Colors", "Zero Preservatives", "Zero Greasy Oils"]}
+              whatsNotList={["Zero Artificial Colors", "Zero Palm Oil", "Never Deep-Fried"]}
             />
           </div>
         </div>

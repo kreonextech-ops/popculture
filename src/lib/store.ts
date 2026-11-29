@@ -396,26 +396,7 @@ function buildSeedStore(): StoreData {
       },
     },
     users: [],
-    coupons: [
-      {
-        code: "POP10",
-        discountType: "percent",
-        value: 10,
-        minOrder: 0,
-        maxDiscount: 200,
-        active: true,
-        createdAt: ts,
-      },
-      {
-        code: "FIRST50",
-        discountType: "fixed",
-        value: 50,
-        minOrder: 200,
-        maxDiscount: null,
-        active: true,
-        createdAt: ts,
-      },
-    ],
+    coupons: [],
     gameRuns: [],
   };
 }
