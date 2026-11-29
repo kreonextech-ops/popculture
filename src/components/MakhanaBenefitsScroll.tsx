@@ -905,7 +905,7 @@ export default function MakhanaBenefitsScroll() {
               whatsInRef={beat2InRef}
               whatsInList={["Pure Water Lily Seeds", "Airy Easy Digestion", "All-Day Light Energy"]}
               whatsNotRef={beat2NotRef}
-              whatsNotList={["Zero Wheat or Maida", "Zero Stomach Bloat", "Zero Gluten"]}
+              whatsNotList={["Zero Wheat or Maida", "Zero Palm Oil", "Zero Gluten"]}
             />
           </div>
         </div>
@@ -933,7 +933,7 @@ export default function MakhanaBenefitsScroll() {
                   </div>
                   <div className="absolute left-[18%] bottom-[8%] inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFF8EE]/95 border-2 border-[#E88938] text-[#9A4A0B] text-[10px] sm:text-xs font-extrabold uppercase tracking-wide shadow-sm rotate-3">
                     <Droplets className="w-3.5 h-3.5 text-[#E88938]" />
-                    <span>Low Sodium</span>
+                    <span>Light &amp; Crunchy</span>
                   </div>
                 </div>
 
@@ -1012,7 +1012,7 @@ export default function MakhanaBenefitsScroll() {
               headlineLine2={[{ text: "PURE" }, { text: "CLEAN" }, { text: "CRUNCH." }]}
               propsList={[
                 { icon: <Heart className="w-3 h-3 text-[#D73B3A]" />, label: "Zero Palm Oil" },
-                { icon: <Droplets className="w-3 h-3 text-[#1976D2]" />, label: "Low Sodium" },
+                { icon: <Droplets className="w-3 h-3 text-[#1976D2]" />, label: "Light Crunch" },
                 { icon: <Zap className="w-3 h-3 text-[#3CA837]" />, label: "K & Mg Rich" },
               ]}
               compareBoxRef={beat4CompareBoxRef}
@@ -1119,7 +1119,7 @@ export default function MakhanaBenefitsScroll() {
               propsList={[
                 { icon: <Shield className="w-3 h-3 text-[#7B1FA2]" />, label: "Flavonoids" },
                 { icon: <Leaf className="w-3 h-3 text-[#3CA837]" />, label: "Gallic Acid" },
-                { icon: <Sun className="w-3 h-3 text-[#E88938]" />, label: "Collagen Care" },
+                { icon: <Sun className="w-3 h-3 text-[#E88938]" />, label: "Slow-Roasted" },
               ]}
               compareBoxRef={beat5CompareBoxRef}
               compareWords={[
@@ -1129,7 +1129,7 @@ export default function MakhanaBenefitsScroll() {
                 { text: "RADIANCE.", accent: true },
               ]}
               whatsInRef={beat5InRef}
-              whatsInList={["Natural Flavonoids", "Gallic Acid Power", "Skin Elasticity Care"]}
+              whatsInList={["Whole Lotus Seeds", "Light & Crispy Texture", "5-Sutta Jumbo Grade"]}
               whatsNotRef={beat5NotRef}
               whatsNotList={["Zero Artificial Colors", "Zero Palm Oil", "Never Deep-Fried"]}
             />

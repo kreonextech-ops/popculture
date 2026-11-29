@@ -952,7 +952,7 @@ export default function ProductDetailPage() {
                 <tr>
                   <td className="p-3.5 sm:p-4 font-bold text-[#25100E]">Cooking Method</td>
                   <td className="p-3.5 sm:p-4 font-black text-emerald-700 bg-emerald-50/50">
-                    Slow Roasted
+                    {product.slug === "raw-makhana" ? "Sun-Dried Raw" : "Slow Roasted"}
                   </td>
                   <td className="p-3.5 sm:p-4 text-red-700">Deep Fried</td>
                   <td className="p-3.5 sm:p-4 text-amber-700">Oil / Air Popped</td>
@@ -974,7 +974,7 @@ export default function ProductDetailPage() {
                 <tr>
                   <td className="p-3.5 sm:p-4 font-bold text-[#25100E]">Oil Used</td>
                   <td className="p-3.5 sm:p-4 font-black text-emerald-700 bg-emerald-50/50">
-                    Rice Bran &amp; Olive Oil
+                    {product.slug === "raw-makhana" ? "No Oil (100% Raw)" : "Rice Bran & Olive Oil"}
                   </td>
                   <td className="p-3.5 sm:p-4 text-red-700">Palm / Refined Oil</td>
                   <td className="p-3.5 sm:p-4 text-amber-700">Butter / Palm Oil</td>

@@ -565,7 +565,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     emoji: "🌱",
     tagline: "100% Pure, Lightly Roasted & Naturally Crisp",
     shortDesc:
-      "Handpicked jumbo graded lotus pops slow-roasted to golden perfection with a delicate whisper of rock salt. Pure, unadulterated crunch that pairs with every lifestyle.",
+      "Handpicked 5-sutta jumbo raw foxnuts (makhana) with zero added oil, zero added salt, and zero flavourings. Clean, versatile, and ready to roast or enjoy your way.",
     flavorProfile: {
       crunch: 5,
       spice: 0,

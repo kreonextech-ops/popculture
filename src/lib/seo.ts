@@ -62,12 +62,17 @@ export function buildPageMetadata({
       title,
       description,
       images: [
-        {
-          url: ogImage,
-          width: 1200,
-          height: 630,
-          alt: `${title} — ${BRAND_NAME}`,
-        },
+        image === DEFAULT_OG_IMAGE
+          ? {
+              url: ogImage,
+              width: 1200,
+              height: 630,
+              alt: `${title} — ${BRAND_NAME}`,
+            }
+          : {
+              url: ogImage,
+              alt: `${title} — ${BRAND_NAME}`,
+            },
       ],
     },
     twitter: {
