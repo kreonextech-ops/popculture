@@ -324,7 +324,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     pricing: {
       single: { label: "Pack of 4 (4pcs)", count: "4 × 55g Pouches (220g)", price: 596, originalPrice: 596, badge: "MIN. 4 PACKS" },
       trio: { label: "Pack of 8 (8pcs)", count: "8 × 55g Pouches (440g)", price: 1192, originalPrice: 1192, badge: "POPULAR" },
-      party: { label: "Party Box (12pcs)", count: "12 × 55g Pouches (660g)", price: 1788, originalPrice: 1788, badge: "BEST VALUE" },
+      party: { label: "Party Box (12pcs)", count: "12 × 55g Pouches (660g)", price: 1788, originalPrice: 1788 },
     },
     faqs: [
       {
@@ -422,7 +422,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     pricing: {
       single: { label: "Pack of 4 (4pcs)", count: "4 × 55g Pouches (220g)", price: 596, originalPrice: 596, badge: "MIN. 4 PACKS" },
       trio: { label: "Pack of 8 (8pcs)", count: "8 × 55g Pouches (440g)", price: 1192, originalPrice: 1192, badge: "POPULAR" },
-      party: { label: "Party Box (12pcs)", count: "12 × 55g Pouches (660g)", price: 1788, originalPrice: 1788, badge: "BEST VALUE" },
+      party: { label: "Party Box (12pcs)", count: "12 × 55g Pouches (660g)", price: 1788, originalPrice: 1788 },
     },
     faqs: [
       {
@@ -521,7 +521,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     pricing: {
       single: { label: "Pack of 4 (4pcs)", count: "4 × 55g Pouches (220g)", price: 596, originalPrice: 596, badge: "MIN. 4 PACKS" },
       trio: { label: "Pack of 8 (8pcs)", count: "8 × 55g Pouches (440g)", price: 1192, originalPrice: 1192, badge: "POPULAR" },
-      party: { label: "Party Box (12pcs)", count: "12 × 55g Pouches (660g)", price: 1788, originalPrice: 1788, badge: "BEST VALUE" },
+      party: { label: "Party Box (12pcs)", count: "12 × 55g Pouches (660g)", price: 1788, originalPrice: 1788 },
     },
     faqs: [
       {
@@ -563,7 +563,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     name: "RAW MAKHANA",
     badge: "🌱 RAW MAKHANA",
     emoji: "🌱",
-    tagline: "100% Pure, Lightly Roasted & Naturally Crisp",
+    tagline: "100% Pure, Unseasoned & Handpicked",
     shortDesc:
       "Handpicked 5-sutta jumbo raw foxnuts (makhana) with zero added oil, zero added salt, and zero flavourings. Clean, versatile, and ready to roast or enjoy your way.",
     flavorProfile: {
@@ -574,7 +574,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     },
     keyBenefits: [
       "100% Handpicked Lotus Pops",
-      "Low Calorie & Naturally High Fibre",
+      "Naturally High Fibre (14.5g/100g)",
       "Vegan & Fasting Friendly",
       "Zero Added Oil, Salt or Flavourings",
     ],
@@ -615,7 +615,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     pricing: {
       single: { label: "1 Pouch (250g)", count: "250g Jumbo Pouch", price: 399, originalPrice: 399, badge: "SINGLE POUCH" },
       trio: { label: "Pack of 2 (500g)", count: "2 × 250g (500g)", price: 798, originalPrice: 798 },
-      party: { label: "Pack of 3 (750g)", count: "3 × 250g (750g)", price: 1197, originalPrice: 1197, badge: "BEST VALUE" },
+      party: { label: "Pack of 3 (750g)", count: "3 × 250g (750g)", price: 1197, originalPrice: 1197 },
     },
     faqs: [
       {
@@ -711,7 +711,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     pricing: {
       single: { label: "Pack of 4 (4pcs)", count: "4 × 55g Pouches (220g)", price: 596, originalPrice: 596, badge: "MIN. 4 PACKS" },
       trio: { label: "Pack of 8 (8pcs)", count: "8 × 55g Pouches (440g)", price: 1192, originalPrice: 1192, badge: "POPULAR" },
-      party: { label: "Party Box (12pcs)", count: "12 × 55g Pouches (660g)", price: 1788, originalPrice: 1788, badge: "BEST VALUE" },
+      party: { label: "Party Box (12pcs)", count: "12 × 55g Pouches (660g)", price: 1788, originalPrice: 1788 },
     },
     faqs: [
       {

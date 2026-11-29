@@ -133,7 +133,17 @@ export default function TermsPage() {
 
           {/* Section 9 */}
           <section className="space-y-2">
-            <h2 className="font-display text-xl uppercase text-[#25100E]">9. Governing Law &amp; Jurisdiction</h2>
+            <h2 className="font-display text-xl uppercase text-[#25100E]">9. Limitation of Liability &amp; Force Majeure</h2>
+            <p>
+              To the maximum extent permitted by applicable Indian law, COREPINE VENTURES LLP shall not be liable for any indirect, incidental, or consequential damages arising from your use of the website or delayed delivery caused by events beyond our reasonable control (including natural disasters, strikes, lockdowns, or carrier disruptions). Our aggregate liability for any order-related claim shall not exceed the amount paid by you for that order.
+            </p>
+          </section>
+
+          <hr className="border-[#522C28]/10" />
+
+          {/* Section 10 */}
+          <section className="space-y-2">
+            <h2 className="font-display text-xl uppercase text-[#25100E]">10. Governing Law &amp; Jurisdiction</h2>
             <p>
               These Terms &amp; Conditions and any dispute or claim arising out of your purchase or use of the website shall be governed by and construed in accordance with the laws of <strong>India</strong>. The courts at <strong>Darjeeling / Siliguri, West Bengal</strong> shall have exclusive jurisdiction over all matters arising hereunder.
             </p>

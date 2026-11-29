@@ -54,9 +54,14 @@ export async function generateMetadata({
     });
   }
 
+  const trimmedDesc =
+    item.description.length > 155
+      ? `${item.description.slice(0, 152).trim()}...`
+      : item.description;
+
   return buildPageMetadata({
     title: `${item.name} — Slow-Roasted Makhana`,
-    description: `${item.tagline}. ${item.description}`,
+    description: trimmedDesc,
     path: `/product/${item.slug}`,
     image: item.image,
     ogType: "product",

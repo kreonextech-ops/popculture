@@ -1054,7 +1054,7 @@ export default function MakhanaBenefitsScroll() {
                   </div>
                   <div className="absolute left-[18%] bottom-[8%] inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFF8EE]/95 border-2 border-[#E88938] text-[#9A4A0B] text-[10px] sm:text-xs font-extrabold uppercase tracking-wide shadow-sm rotate-3">
                     <Sun className="w-3.5 h-3.5 text-[#E88938]" />
-                    <span>Skin Glow</span>
+                    <span>Crisp &amp; Light</span>
                   </div>
                 </div>
 

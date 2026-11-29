@@ -163,9 +163,9 @@ export default function Footer() {
           />
 
           <div className="absolute bottom-3 md:bottom-4 left-0 w-full px-8 lg:px-12 flex items-center justify-between text-xs text-white font-medium z-20">
-            {/* Copyright & FSSAI */}
+            {/* Copyright & Entity */}
             <p className="text-white/95 text-[11px] lg:text-xs">
-              © 2026 Pop Culture Snacks. All rights reserved. • FSSAI Food Safety Registered
+              © 2026 Pop Culture Snacks (COREPINE VENTURES LLP • GSTIN: 19AAXFC0336J1Z2). All rights reserved.
             </p>
 
             {/* Social Icons & Dividers */}
