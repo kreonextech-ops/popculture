@@ -620,7 +620,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     faqs: [
       {
         q: "Can I eat this during fasting (Vrat)?",
-        a: "Yes! 100% pure foxnuts roasted with rock salt (Sendha Namak) make this completely fasting compliant.",
+        a: "Yes! 100% pure, unseasoned raw foxnuts with zero added salt or oil make this completely fasting compliant.",
       },
       {
         q: "How should I store it once opened?",
