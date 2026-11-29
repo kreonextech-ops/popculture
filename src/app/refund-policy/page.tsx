@@ -1,7 +1,16 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { RotateCcw, ShieldCheck, Clock, CreditCard, HelpCircle, Mail, Phone } from "lucide-react";
 import Navbar from "@/components/Navbar";
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Refund & Return Policy",
+  description:
+    "Learn about Pop Culture Snacks refund, replacement, and cancellation terms for damaged or incorrect deliveries.",
+  path: "/refund-policy",
+});
 
 export default function RefundPolicyPage() {
   return (

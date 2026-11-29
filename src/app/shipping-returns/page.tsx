@@ -1,6 +1,15 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Shipping & Returns",
+  description:
+    "Dispatch, delivery, and return support information for Pop Culture Snacks orders across India.",
+  path: "/shipping-returns",
+});
 
 export default function ShippingReturnsPage() {
   return (

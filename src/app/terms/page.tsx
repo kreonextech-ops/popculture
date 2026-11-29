@@ -1,7 +1,16 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { FileText, Shield, Scale, AlertCircle, Mail, Phone, MapPin } from "lucide-react";
 import Navbar from "@/components/Navbar";
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Terms & Conditions",
+  description:
+    "Terms and conditions governing the use of snackpopculture.com and purchases from Pop Culture Snacks (COREPINE VENTURES LLP).",
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (

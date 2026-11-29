@@ -1,7 +1,16 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Lock, Shield, Eye, Database, FileCheck, Mail, Phone, MapPin } from "lucide-react";
 import Navbar from "@/components/Navbar";
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Privacy Policy",
+  description:
+    "Read the Pop Culture Snacks privacy policy covering customer data protection, cookies, payments, and security practices.",
+  path: "/privacy-policy",
+});
 
 export default function PrivacyPolicyPage() {
   return (

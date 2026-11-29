@@ -1,7 +1,16 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Truck, Clock, ShieldCheck, MapPin, PackageCheck, Mail, Phone } from "lucide-react";
 import Navbar from "@/components/Navbar";
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Shipping Policy",
+  description:
+    "Pan-India dispatch timelines, shipping charges, free delivery thresholds, and order tracking details for Pop Culture Snacks.",
+  path: "/shipping-policy",
+});
 
 export default function ShippingPolicyPage() {
   return (
