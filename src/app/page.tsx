@@ -755,13 +755,14 @@ export default function BiteJoyPage() {
               {/* Eyebrow Badge */}
               <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#D73B3A]/10 border border-[#D73B3A]/20 text-[#D73B3A] text-[10px] min-[400px]:text-[11px] sm:text-xs font-black uppercase tracking-wider mb-2.5 sm:mb-3.5 shadow-xs">
                 <Sparkles className="w-3.5 h-3.5 text-[#FAC537] fill-[#FAC537]" />
-                <span>POP CULTURE · 100% ROASTED</span>
+                <span>POP CULTURE · 100% ROASTED MAKHANA</span>
               </div>
 
               {/* Main Headline: Snack Smart. Snack Cool. */}
               <h1 className="font-display text-[46px] min-[380px]:text-[52px] min-[440px]:text-[58px] sm:text-6xl lg:text-[68px] xl:text-[78px] leading-[0.93] tracking-tight uppercase text-[#522C28]">
                 SNACK SMART.{" "}
                 <span className="block font-display text-[#D73B3A]">SNACK COOL.</span>
+                <span className="sr-only"> — Slow-Roasted Makhana Snacks</span>
               </h1>
 
               {/* Subtitle */}
@@ -1510,6 +1511,89 @@ export default function BiteJoyPage() {
           {/* Mobile Swipe Cue */}
           <div className="flex lg:hidden items-center justify-center gap-1.5 mt-3 text-[#522C28]/60 text-[11px] font-mono uppercase tracking-wider">
             <span>← Swipe to explore all combos (5) →</span>
+          </div>
+        </div>
+      </section>
+
+      {/* Frequently Asked Questions (SEO + Quick Answers) */}
+      <section id="faqs" className="w-full py-12 sm:py-16 bg-[#FFF8EE] border-t border-[#522C28]/10">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: [
+                {
+                  "@type": "Question",
+                  name: "Are Pop Culture makhana snacks fried or roasted?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "Every flavoured Pop Culture pouch is slow-roasted in rice bran and olive oil—never deep-fried and with zero palm oil. We also offer 100% unseasoned Raw Makhana with zero added oil or salt.",
+                  },
+                },
+                {
+                  "@type": "Question",
+                  name: "What are the shipping charges and delivery times across India?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "Orders of ₹699 or more ship free across India. Orders below ₹699 carry a flat ₹70 delivery charge. Delivery typically takes 2–4 business days in metro cities and 4–6 business days pan-India.",
+                  },
+                },
+                {
+                  "@type": "Question",
+                  name: "Where are Pop Culture lotus seeds sourced from?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "We source handpicked 5-sutta jumbo lotus seeds from Khagaria, Bihar and roast and pack them at our facility in West Bengal.",
+                  },
+                },
+                {
+                  "@type": "Question",
+                  name: "How does the Fox Runner monthly contest work?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "Sign in to play Fox Runner on our homepage to record your score on the monthly leaderboard. Top-ranked players at month-end are contacted via email/phone to receive a complimentary Pop Culture snack hamper.",
+                  },
+                },
+              ],
+            }),
+          }}
+        />
+        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+          <div className="text-center mb-8">
+            <span className="inline-block px-3 py-1 rounded-full bg-[#D73B3A]/10 text-[#D73B3A] text-[11px] font-black uppercase tracking-widest mb-2">
+              GOOD TO KNOW
+            </span>
+            <h2 className="font-display text-2xl sm:text-4xl font-black uppercase text-[#25100E]">
+              Frequently Asked Questions
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <div className="p-5 rounded-2xl bg-white border border-[#522C28]/12 shadow-xs">
+              <h3 className="font-black text-[#25100E]">Are Pop Culture makhana snacks fried or roasted?</h3>
+              <p className="mt-1.5 text-[#522C28]/80 text-xs sm:text-sm leading-relaxed">
+                Every flavoured pouch is slow-roasted in rice bran and olive oil—never deep-fried and with zero palm oil. Our Raw Makhana pack is 100% unseasoned with zero added oil or salt.
+              </p>
+            </div>
+            <div className="p-5 rounded-2xl bg-white border border-[#522C28]/12 shadow-xs">
+              <h3 className="font-black text-[#25100E]">What are the shipping charges and delivery times?</h3>
+              <p className="mt-1.5 text-[#522C28]/80 text-xs sm:text-sm leading-relaxed">
+                Orders ₹699+ ship free pan-India; orders below ₹699 have a flat ₹70 delivery fee. Typical transit is 2–4 business days in metros and 4–6 business days pan-India.
+              </p>
+            </div>
+            <div className="p-5 rounded-2xl bg-white border border-[#522C28]/12 shadow-xs">
+              <h3 className="font-black text-[#25100E]">Where are your lotus seeds sourced from?</h3>
+              <p className="mt-1.5 text-[#522C28]/80 text-xs sm:text-sm leading-relaxed">
+                We source handpicked 5-sutta jumbo lotus seeds from Khagaria, Bihar, then slow-roast and nitrogen-flush them for lasting crunch.
+              </p>
+            </div>
+            <div className="p-5 rounded-2xl bg-white border border-[#522C28]/12 shadow-xs">
+              <h3 className="font-black text-[#25100E]">How does the Fox Runner monthly contest work?</h3>
+              <p className="mt-1.5 text-[#522C28]/80 text-xs sm:text-sm leading-relaxed">
+                Sign in and play Fox Runner above to log your run on the monthly leaderboard. Top-ranked players at month-end receive a complimentary Pop Culture hamper.
+              </p>
+            </div>
           </div>
         </div>
       </section>

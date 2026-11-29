@@ -390,7 +390,7 @@ export default function BuildABoxPage() {
             <div className="lg:col-span-7 text-center lg:text-left flex flex-col items-center lg:items-start">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E53925]/10 border border-[#E53925]/20 text-[#E53925] text-xs font-black uppercase tracking-widest mb-4 shadow-xs">
                 <Sparkles className="w-3.5 h-3.5 text-[#FFCD3C] fill-[#FFCD3C]" />
-                <span>POP CULTURE CUSTOM BAG</span>
+                <span>POP CULTURE CUSTOM BOX</span>
               </div>
 
               <h1 className="flex flex-col text-balance">
@@ -398,12 +398,12 @@ export default function BuildABoxPage() {
                   SNACK SMART · SNACK COOL
                 </span>
                 <span className="font-display font-black text-4xl sm:text-6xl md:text-7xl uppercase tracking-tight text-[#25100E] leading-[1.03]">
-                  BUILD YOUR <span className="text-[#D73B3A]">OWN BAG</span>
+                  BUILD YOUR <span className="text-[#D73B3A]">OWN BOX</span>
                 </span>
               </h1>
 
               <p className="mt-4 sm:mt-5 text-sm sm:text-base md:text-lg text-[#522C28]/85 font-medium max-w-xl leading-relaxed text-balance">
-                Mix and match your favourite slow-roasted flavours. Pack 4, 6, or 12 pouches, unlock bulk savings, and get your custom crunch bag shipped free straight to your doorstep!
+                Mix and match your favourite slow-roasted flavours. Pack 4, 6, or 12 pouches into your custom crunch box—with free delivery on orders ₹699+.
               </p>
 
               {/* 3 Key Brand Pillars */}
@@ -428,7 +428,7 @@ export default function BuildABoxPage() {
                   href="#bag-builder-steps"
                   className="px-6 py-3 rounded-full bg-[#D73B3A] text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-md hover:bg-[#c9302f] hover:shadow-lg transition-all inline-flex items-center gap-2 group cursor-pointer"
                 >
-                  <span>Start Packing Your Bag</span>
+                  <span>Start Packing Your Box</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                 </a>
                 <span className="text-xs font-mono font-bold text-[#522C28]/60 uppercase">
@@ -516,10 +516,10 @@ export default function BuildABoxPage() {
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-xs sm:text-sm font-black uppercase tracking-wider text-[#522C28]/80 flex items-center gap-2">
               <span className="w-5 h-5 rounded-full bg-[#25100E] text-[#FFF8EE] inline-flex items-center justify-center text-[10px]">1</span>
-              <span>Select Bag Size</span>
+              <span>Select Box Size</span>
             </h2>
             <span className="text-[11px] font-bold text-[#E53925]">
-              Bigger Bag = Bigger Savings
+              Pick Your Box Size
             </span>
           </div>
 
@@ -576,7 +576,7 @@ export default function BuildABoxPage() {
             <div>
               <h2 className="text-xs sm:text-sm font-black uppercase tracking-wider text-[#522C28]/80 flex items-center gap-2">
                 <span className="w-5 h-5 rounded-full bg-[#25100E] text-[#FFF8EE] inline-flex items-center justify-center text-[10px]">2</span>
-                <span>Your Custom Snack Bag</span>
+                <span>Your Custom Snack Box</span>
               </h2>
               <p className="text-xs font-bold text-[#522C28]/70 mt-0.5">
                 {slots.length} of {selectedSize} slots packed ({selectedSize - slots.length} remaining)
@@ -590,7 +590,7 @@ export default function BuildABoxPage() {
                   className="px-3 py-1.5 rounded-full border border-[#522C28]/20 text-[11px] font-black uppercase tracking-wider hover:bg-red-50 hover:text-red-600 transition-colors flex items-center gap-1 cursor-pointer"
                 >
                   <RotateCcw className="w-3 h-3" />
-                  <span>Empty Bag</span>
+                  <span>Empty Box</span>
                 </button>
               )}
             </div>
@@ -602,7 +602,7 @@ export default function BuildABoxPage() {
               <span className="text-2xl sm:text-3xl">🎭</span>
               <div>
                 <span className="text-[10px] font-black uppercase tracking-widest text-[#522C28]/60">
-                  BAG FLAVOUR PERSONA
+                  BOX FLAVOUR PERSONA
                 </span>
                 <h4 className="font-display text-base sm:text-lg font-black uppercase text-[#25100E]">
                   {bagPersona.title}
@@ -893,7 +893,7 @@ export default function BuildABoxPage() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#25100E]/10 pb-4">
             <div>
               <span className="text-[10px] font-black uppercase tracking-widest text-[#E53925]">
-                ✦ BAG SUMMARY &amp; PRICING ✦
+                ✦ BOX SUMMARY &amp; PRICING ✦
               </span>
               <h3 className="font-display text-lg sm:text-2xl font-black uppercase text-[#25100E] mt-0.5">
                 {tier.title} Breakdown
@@ -936,7 +936,7 @@ export default function BuildABoxPage() {
               </span>
             </div>
             <div className="bg-[#25100E] p-3.5 rounded-2xl text-white">
-              <span className="text-[10px] font-bold uppercase text-white/60 block">Total Bag Price</span>
+              <span className="text-[10px] font-bold uppercase text-white/60 block">Total Box Price</span>
               <span className="font-display text-xl sm:text-2xl font-black text-[#FFCD3C] mt-0.5 block">
                 ₹{totalBoxPrice}
               </span>
@@ -1056,7 +1056,7 @@ export default function BuildABoxPage() {
               <ShoppingBag className="w-4 h-4" />
               <span>
                 {isBoxFull
-                  ? `Add Custom Bag to Cart • ₹${totalBoxPrice}`
+                  ? `Add Custom Box to Cart • ₹${totalBoxPrice}`
                   : `Pack ${selectedSize - slots.length} More Pack${selectedSize - slots.length > 1 ? "s" : ""} (₹${totalBoxPrice})`}
               </span>
             </button>

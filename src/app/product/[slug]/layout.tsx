@@ -59,12 +59,7 @@ export async function generateMetadata({
     description: `${item.tagline}. ${item.description}`,
     path: `/product/${item.slug}`,
     image: item.image,
-    keywords: [
-      item.name,
-      "Pop Culture makhana",
-      "roasted foxnuts",
-      "healthy snacks India",
-    ],
+    ogType: "product",
   });
 }
 

@@ -611,7 +611,7 @@ export default function AboutPage() {
                     </span>
                     <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-black/40 backdrop-blur-sm border border-white/10">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#3CA837] animate-pulse" />
-                      <span className="text-[10px] font-mono text-white/80 tracking-wider">PORTRAIT</span>
+                      <span className="text-[10px] font-mono text-white/80 tracking-wider">FOUNDER</span>
                     </div>
                   </div>
 
@@ -624,7 +624,7 @@ export default function AboutPage() {
                       Nikhil Raj
                     </span>
                     <span className="text-white/40 text-[10px] font-mono mt-0.5">
-                      Portrait Frame · Khagaria Roots
+                      Khagaria Roots
                     </span>
                   </div>
 
@@ -714,7 +714,7 @@ export default function AboutPage() {
                     </span>
                     <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-black/40 backdrop-blur-sm border border-white/10">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#FAC537] animate-pulse" />
-                      <span className="text-[10px] font-mono text-white/80 tracking-wider">PORTRAIT</span>
+                      <span className="text-[10px] font-mono text-white/80 tracking-wider">CO-FOUNDER</span>
                     </div>
                   </div>
 
@@ -727,7 +727,7 @@ export default function AboutPage() {
                       Priyaank Sinhal
                     </span>
                     <span className="text-white/40 text-[10px] font-mono mt-0.5">
-                      Portrait Frame · Craft Obsession
+                      Craft &amp; Operations
                     </span>
                   </div>
 

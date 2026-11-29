@@ -35,7 +35,7 @@ export function buildPageMetadata({
   path = "/",
   image = DEFAULT_OG_IMAGE,
   noIndex = false,
-  keywords,
+  ogType = "website",
 }: {
   title: string;
   description: string;
@@ -43,6 +43,7 @@ export function buildPageMetadata({
   image?: string;
   noIndex?: boolean;
   keywords?: string[];
+  ogType?: "website" | "product";
 }): Metadata {
   const url = absoluteUrl(path);
   const ogImage = absoluteUrl(image);
@@ -50,12 +51,11 @@ export function buildPageMetadata({
   return {
     title,
     description,
-    ...(keywords && keywords.length > 0 ? { keywords } : {}),
     alternates: {
       canonical: url,
     },
     openGraph: {
-      type: "website",
+      ...(ogType === "website" ? { type: "website" as const } : {}),
       locale: "en_IN",
       url,
       siteName: BRAND_NAME,
@@ -75,6 +75,13 @@ export function buildPageMetadata({
             },
       ],
     },
+    ...(ogType === "product"
+      ? {
+          other: {
+            "og:type": "product",
+          },
+        }
+      : {}),
     twitter: {
       card: "summary_large_image",
       title,
