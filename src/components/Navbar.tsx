@@ -726,6 +726,16 @@ export default function Navbar() {
                     <span>Hamper</span>
                   </Link>
                 </div>
+                {user.role === "admin" && (
+                  <Link
+                    href="/admin"
+                    onClick={() => setMobileOpen(false)}
+                    className="flex items-center justify-center gap-1.5 py-2 rounded-xl bg-amber-50 border border-[#D73B3A]/20 text-[11px] font-black uppercase text-[#D73B3A]"
+                  >
+                    <ShieldCheck className="w-3.5 h-3.5" />
+                    <span>Store Admin Console</span>
+                  </Link>
+                )}
                 <button
                   type="button"
                   onClick={async () => {

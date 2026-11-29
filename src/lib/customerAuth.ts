@@ -5,6 +5,18 @@ import { getSupabaseAdmin, getSupabaseAnon, isSupabaseConfigured } from "./supab
 
 export const USER_COOKIE_NAME = "pc_user_session";
 
+const DEFAULT_ADMIN_EMAILS = ["amitsz3675@gmail.com"];
+
+export function isAdminEmail(email?: string | null): boolean {
+  if (!email) return false;
+  const normalized = email.trim().toLowerCase();
+  const envEmails = (process.env.ADMIN_EMAILS || "")
+    .split(",")
+    .map((e) => e.trim().toLowerCase())
+    .filter(Boolean);
+  return DEFAULT_ADMIN_EMAILS.includes(normalized) || envEmails.includes(normalized);
+}
+
 function getSessionSecret(): string {
   return (
     process.env.ADMIN_SESSION_SECRET ||
@@ -178,7 +190,11 @@ export async function getCurrentUser(): Promise<StoreUser | null> {
             session.fullName ||
             "Pop Culture Snacker",
           phone: prof.phone || localUser?.phone || session.phone || "",
-          role: prof.role === "admin" ? "admin" : "customer",
+          role:
+            prof.role === "admin" ||
+            isAdminEmail(prof.email || localUser?.email || session.email)
+              ? "admin"
+              : "customer",
           loyaltyPoints: Number(prof.loyalty_points) || 0,
           gameHighScore: Number(prof.game_high_score) || 0,
           totalRuns: Number(prof.total_runs) || 0,
@@ -199,7 +215,12 @@ export async function getCurrentUser(): Promise<StoreUser | null> {
     }
   }
 
-  if (localUser) return localUser;
+  if (localUser) {
+    if (localUser.role !== "admin" && isAdminEmail(localUser.email)) {
+      localUser.role = "admin";
+    }
+    return localUser;
+  }
 
   // Stateless serverless fallback from verified HMAC cookie payload when /tmp or service role isn't populated yet
   if (session.email || session.fullName) {
@@ -209,7 +230,7 @@ export async function getCurrentUser(): Promise<StoreUser | null> {
       email: session.email || "",
       fullName: session.fullName || "Pop Culture Snacker",
       phone: session.phone || "",
-      role: session.role === "admin" ? "admin" : "customer",
+      role: session.role === "admin" || isAdminEmail(session.email) ? "admin" : "customer",
       loyaltyPoints: session.loyaltyPoints ?? 50,
       gameHighScore: 0,
       totalRuns: 0,
@@ -267,7 +288,7 @@ export async function registerUser(params: {
     email,
     fullName,
     phone,
-    role: "customer",
+    role: isAdminEmail(email) ? "admin" : "customer",
     loyaltyPoints: 50, // Welcome bonus 50 Crunch Points
     gameHighScore: 0,
     totalRuns: 0,

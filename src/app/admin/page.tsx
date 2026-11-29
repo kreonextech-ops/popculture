@@ -425,58 +425,25 @@ export default function AdminPage() {
   if (!authenticated) {
     return (
       <div className="min-h-[75vh] bg-[#FFF8EE] flex items-center justify-center px-4 py-12">
-        <form
-          onSubmit={handleLogin}
-          className="w-full max-w-md bg-white rounded-3xl border-2 border-[#522C28]/15 shadow-xl p-8 space-y-5"
-        >
-          <div className="text-center">
-            <div className="w-14 h-14 rounded-2xl bg-[#D73B3A] text-white flex items-center justify-center mx-auto mb-3 shadow-md">
-              <Lock className="w-7 h-7" />
-            </div>
-            <h1 className="font-display text-3xl uppercase text-[#25100E]">
-              Pop Culture Admin
-            </h1>
-            <p className="text-xs font-semibold text-[#522C28]/70 mt-1">
-              Manage orders, catalog, inventory & Shiprocket Checkout
-            </p>
+        <div className="w-full max-w-md bg-white rounded-3xl border-2 border-[#522C28]/15 shadow-xl p-8 text-center space-y-4">
+          <div className="w-14 h-14 rounded-2xl bg-[#D73B3A] text-white flex items-center justify-center mx-auto shadow-md">
+            <Lock className="w-7 h-7" />
           </div>
-
-          <div>
-            <label className="block text-xs font-black uppercase text-[#25100E] mb-1.5">
-              Admin Password
-            </label>
-            <input
-              type="password"
-              required
-              placeholder="Enter admin password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-4 py-3 rounded-xl border-2 border-[#522C28]/15 bg-[#FFF8EE] text-sm font-bold focus:outline-none focus:border-[#D73B3A]"
-            />
-            <p className="text-[11px] text-[#522C28]/60 font-medium mt-1.5">
-              Default local password: <code className="font-black text-[#25100E]">popculture2026</code> (override via <code className="font-mono">ADMIN_PASSWORD</code> env var)
-            </p>
-          </div>
-
-          {loginError && (
-            <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs font-bold text-red-700">
-              {loginError}
-            </div>
-          )}
-
-          <button
-            type="submit"
-            className="w-full py-3.5 rounded-full bg-[#25100E] hover:bg-[#1A0A09] text-[#FAC537] font-black text-xs uppercase tracking-wider shadow-md cursor-pointer"
-          >
-            Unlock Dashboard
-          </button>
-
-          <div className="text-center pt-2">
-            <Link href="/" className="text-xs font-bold text-[#D73B3A] hover:underline">
+          <h1 className="font-display text-3xl uppercase text-[#25100E]">
+            Access Restricted
+          </h1>
+          <p className="text-xs font-semibold text-[#522C28]/70 leading-relaxed">
+            This area is only available to authorized Pop Culture store administrators signed in with an approved account.
+          </p>
+          <div className="pt-2">
+            <Link
+              href="/"
+              className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-[#25100E] hover:bg-[#1A0A09] text-[#FAC537] font-black text-xs uppercase tracking-wider shadow-md"
+            >
               ← Return to Storefront
             </Link>
           </div>
-        </form>
+        </div>
       </div>
     );
   }
