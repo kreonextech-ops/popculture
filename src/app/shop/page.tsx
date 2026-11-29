@@ -801,7 +801,7 @@ export default function ShopPage() {
             <div className="lg:col-span-7 text-center lg:text-left flex flex-col items-center lg:items-start">
               <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FAC537] text-[#25100E] text-[11px] font-black uppercase tracking-wider shadow-sm mb-4">
                 <Sparkles className="w-3.5 h-3.5 text-[#25100E]" />
-                <span>Build Your Own Crunch Box</span>
+                <span>Build Your Own Crunch Bag</span>
               </span>
 
               <h3 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black uppercase text-white leading-tight tracking-tight">
@@ -809,7 +809,7 @@ export default function ShopPage() {
               </h3>
 
               <p className="font-sans text-xs sm:text-sm md:text-base text-white/90 font-medium mt-3 leading-relaxed max-w-lg">
-                Mix and match your favourite pouches in any ratio you love. Handpick 4, 6, or 12 packs into a custom box—with free delivery on orders ₹699+.
+                Mix and match your favourite pouches in any ratio you love. Handpick 4, 6, or 12 packs into a custom bag—with free delivery on orders ₹699+.
               </p>
 
               {/* 3 Value Pillars */}
@@ -831,7 +831,7 @@ export default function ShopPage() {
                   href="/build-a-box"
                   className="px-7 py-3.5 rounded-full bg-[#FAC537] hover:bg-[#FFE07D] text-[#25100E] font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg hover:shadow-xl hover:scale-102 active:scale-98 transition-all inline-flex items-center justify-center gap-2 group w-full sm:w-auto"
                 >
-                  <span>Build Your Box</span>
+                  <span>Build Your Bag</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </Link>
                 <button

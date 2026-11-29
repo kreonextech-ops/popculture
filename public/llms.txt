@@ -5,7 +5,7 @@
 ## Core Pages
 - [Home](https://www.snackpopculture.com/): Brand overview, signature flavours, nutritional highlights, and interactive snack game.
 - [Shop](https://www.snackpopculture.com/shop): Complete catalog of single-flavour makhana pouches and value combo bundles.
-- [Build Your Own Box](https://www.snackpopculture.com/build-a-box): Mix-and-match custom bundle builder.
+- [Build Your Bag](https://www.snackpopculture.com/build-a-box): Mix-and-match custom bag builder.
 - [About Us](https://www.snackpopculture.com/about): Brand story, sourcing from Mithila, slow-roasting process, and nutrition philosophy.
 - [Contact Us](https://www.snackpopculture.com/contact): Customer support, wholesale inquiries, and registered office details.
 
