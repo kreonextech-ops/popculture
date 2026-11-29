@@ -151,11 +151,16 @@ export async function sendOrderConfirmationEmails(order: StoreOrder): Promise<vo
     )
     .join("");
 
+  const isCod = (order.payment_type || "").toUpperCase().includes("COD");
+  const paymentLabel = isCod ? "Cash on Delivery (COD)" : "Prepaid";
+  const amountLabel = isCod ? "Amount Payable on Delivery" : "Total Paid";
+  const amountValue = order.total_amount_payable ?? order.subtotal_price ?? 0;
+
   const html = `
     <div style="font-family:Arial,sans-serif;background:#FFF8EE;padding:24px;color:#522C28;">
       <div style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:20px;padding:28px;border:2px solid #FAC537;">
         <h1 style="margin:0;color:#D73B3A;font-size:26px;">Pop Culture — Order Confirmed!</h1>
-        <p style="font-size:14px;color:#522C28;">Order <strong>#${order.order_id}</strong> (${order.payment_type || "PREPAID"}) is confirmed and being prepared.</p>
+        <p style="font-size:14px;color:#522C28;">Order <strong>#${order.order_id}</strong> (<strong>${paymentLabel}</strong>) is confirmed and being prepared.</p>
         <table style="width:100%;border-collapse:collapse;margin:18px 0;font-size:13px;">
           <thead>
             <tr style="border-bottom:2px solid #522C28;">
@@ -167,9 +172,10 @@ export async function sendOrderConfirmationEmails(order: StoreOrder): Promise<vo
           <tbody>${itemsRows}</tbody>
         </table>
         <div style="font-size:16px;font-weight:bold;text-align:right;color:#25100E;">
-          Total Payable: ₹${order.total_amount_payable ?? order.subtotal_price ?? 0}
+          ${amountLabel}: ₹${amountValue}
         </div>
         <p style="font-size:12px;color:#7a4e48;margin-top:20px;">
+          Questions? Reply to this email or write to <a href="mailto:contact@snackpopculture.com" style="color:#D73B3A;">contact@snackpopculture.com</a>.<br/>
           The coolest way to snack better — Pop Culture Foxnuts
         </p>
       </div>
@@ -179,9 +185,10 @@ export async function sendOrderConfirmationEmails(order: StoreOrder): Promise<vo
   if (order.email) {
     await sendMail({
       to: order.email,
-      subject: `Order Confirmed #${order.order_id} — Pop Culture`,
+      subject: `Order Confirmed #${order.order_id} (${paymentLabel}) — Pop Culture`,
       html,
-      eventTag: "GMAIL_ORDER_CONFIRMATION",
+      eventTag: "RESEND_ORDER_CONFIRMATION",
+      replyTo: "contact@snackpopculture.com",
     });
   }
 
@@ -189,9 +196,10 @@ export async function sendOrderConfirmationEmails(order: StoreOrder): Promise<vo
   if (adminEmail && adminEmail !== order.email) {
     await sendMail({
       to: adminEmail,
-      subject: `[New Order] #${order.order_id} — ₹${order.total_amount_payable ?? 0}`,
+      subject: `[New ${paymentLabel} Order] #${order.order_id} — ₹${amountValue}`,
       html,
-      eventTag: "GMAIL_ADMIN_ORDER_ALERT",
+      eventTag: "RESEND_ADMIN_ORDER_ALERT",
+      replyTo: order.email || undefined,
     });
   }
 }
