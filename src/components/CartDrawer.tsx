@@ -71,6 +71,44 @@ export default function CartDrawer() {
 
   // Demo fallback checkout form when Shiprocket API credentials are not yet configured
   const [showDemoForm, setShowDemoForm] = useState(false);
+  const [shiprocketOverlayOpen, setShiprocketOverlayOpen] = useState(false);
+
+  useEffect(() => {
+    const checkOverlay = () => {
+      const el = document.querySelector(
+        'iframe[src*="fastrr"], iframe[src*="shiprocket"], #headless-container, .sr-headless-checkout'
+      ) as HTMLElement | null;
+      const isVisible = Boolean(
+        el &&
+          (el.offsetParent !== null ||
+            (getComputedStyle(el).display !== "none" && getComputedStyle(el).visibility !== "hidden"))
+      );
+      setShiprocketOverlayOpen(isVisible);
+    };
+
+    const observer = new MutationObserver(checkOverlay);
+    observer.observe(document.body, { childList: true, subtree: true, attributes: true });
+    return () => observer.disconnect();
+  }, []);
+
+  const handleForceCloseShiprocket = () => {
+    document
+      .querySelectorAll(
+        'iframe[src*="fastrr"], iframe[src*="shiprocket"], #headless-container, .sr-headless-checkout, [id*="fastrr"], [class*="fastrr"]'
+      )
+      .forEach((node) => {
+        if (
+          node.tagName === "IFRAME" ||
+          node.id === "headless-container" ||
+          node.classList.contains("sr-headless-checkout")
+        ) {
+          node.remove();
+        }
+      });
+    document.body.style.overflow = "";
+    document.documentElement.style.overflow = "";
+    setShiprocketOverlayOpen(false);
+  };
   const [demoCustomer, setDemoCustomer] = useState({
     name: "",
     phone: "",
@@ -279,8 +317,8 @@ export default function CartDrawer() {
       {/* Slide-over Cart Panel */}
       <aside
         aria-hidden={!isCartOpen}
-        className={`fixed top-0 right-0 h-full w-full max-w-md bg-[#FFF8EE] text-[#522C28] z-[100] shadow-2xl border-l-2 border-[#522C28]/15 flex flex-col transition-transform duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
-          isCartOpen ? "translate-x-0 pointer-events-auto" : "translate-x-full pointer-events-none"
+        className={`fixed top-0 right-0 h-full w-full max-w-md bg-[#FFF8EE] text-[#522C28] z-[100] shadow-2xl border-l-2 border-[#522C28]/15 flex flex-col transition-[transform,visibility] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
+          isCartOpen ? "translate-x-0 visible pointer-events-auto" : "translate-x-full invisible pointer-events-none"
         }`}
       >
         {/* Header */}
@@ -596,6 +634,18 @@ export default function CartDrawer() {
           setPendingCheckoutEvent(null);
         }}
       />
+
+      {shiprocketOverlayOpen && (
+        <button
+          type="button"
+          onClick={handleForceCloseShiprocket}
+          aria-label="Close Checkout"
+          className="fixed top-4 right-4 z-[2147483647] px-3.5 py-2 rounded-full bg-[#25100E] hover:bg-[#D73B3A] text-white border-2 border-white/80 shadow-2xl font-black text-xs uppercase tracking-wider flex items-center gap-1.5 cursor-pointer transition-colors"
+        >
+          <X className="w-4 h-4 stroke-[2.5]" />
+          <span>Close Checkout</span>
+        </button>
+      )}
     </>
   );
 }

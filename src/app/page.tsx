@@ -16,6 +16,7 @@ import {
   ShoppingBag,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
   Sparkles,
 } from "lucide-react";
 import HeroMakhanaPhysics from "@/components/HeroMakhanaPhysics";
@@ -714,6 +715,8 @@ export default function BiteJoyPage() {
     );
   };
 
+  const [openHomeFaq, setOpenHomeFaq] = useState<number | null>(null);
+
   const currentFlavour = flavourPlanets[activePlanetIndex] || flavourPlanets[0];
 
   return (
@@ -723,6 +726,8 @@ export default function BiteJoyPage() {
           TOP NAVBAR
           ========================================================================= */}
       <Navbar />
+
+      <main>
 
       {/* =========================================================================
           HERO SECTION WITH MINIMAL CTAs, 4 CASCADING PACKETS, FOX & GRAVITY MAKHANA
@@ -1569,39 +1574,59 @@ export default function BiteJoyPage() {
               Frequently Asked Questions
             </h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-            <div className="p-5 rounded-2xl bg-white border border-[#522C28]/12 shadow-xs">
-              <h3 className="font-black text-[#25100E]">Are Pop Culture makhana snacks fried or roasted?</h3>
-              <p className="mt-1.5 text-[#522C28]/80 text-xs sm:text-sm leading-relaxed">
-                Every flavoured pouch is slow-roasted in rice bran and olive oil—never deep-fried and with zero palm oil. Our Raw Makhana pack is 100% unseasoned with zero added oil or salt.
-              </p>
-            </div>
-            <div className="p-5 rounded-2xl bg-white border border-[#522C28]/12 shadow-xs">
-              <h3 className="font-black text-[#25100E]">What are the shipping charges and delivery times?</h3>
-              <p className="mt-1.5 text-[#522C28]/80 text-xs sm:text-sm leading-relaxed">
-                Orders ₹699+ ship free pan-India; orders below ₹699 have a flat ₹70 delivery fee. Typical transit is 2–4 business days in metros and 4–6 business days pan-India.
-              </p>
-            </div>
-            <div className="p-5 rounded-2xl bg-white border border-[#522C28]/12 shadow-xs">
-              <h3 className="font-black text-[#25100E]">Where are your lotus seeds sourced from?</h3>
-              <p className="mt-1.5 text-[#522C28]/80 text-xs sm:text-sm leading-relaxed">
-                We source handpicked 5-sutta jumbo lotus seeds from Khagaria, Bihar, then slow-roast and nitrogen-flush them for lasting crunch.
-              </p>
-            </div>
-            <div className="p-5 rounded-2xl bg-white border border-[#522C28]/12 shadow-xs">
-              <h3 className="font-black text-[#25100E]">How does the Fox Runner monthly contest work?</h3>
-              <p className="mt-1.5 text-[#522C28]/80 text-xs sm:text-sm leading-relaxed">
-                Sign in and play Fox Runner above to log your run on the monthly leaderboard. Top-ranked players at month-end receive a complimentary Pop Culture hamper.
-              </p>
-            </div>
+          <div className="space-y-3 text-sm">
+            {[
+              {
+                q: "Are Pop Culture makhana snacks fried or roasted?",
+                a: "Every flavoured pouch is slow-roasted in rice bran and olive oil—never deep-fried and with zero palm oil. Our Raw Makhana pack is 100% unseasoned with zero added oil or salt.",
+              },
+              {
+                q: "What are the shipping charges and delivery times?",
+                a: "Orders ₹699+ ship free pan-India; orders below ₹699 have a flat ₹70 delivery fee. Typical transit is 2–4 business days in metros and 4–6 business days pan-India.",
+              },
+              {
+                q: "Where are your lotus seeds sourced from?",
+                a: "We source handpicked 5-sutta jumbo lotus seeds from Khagaria, Bihar, then slow-roast and nitrogen-flush them for lasting crunch.",
+              },
+              {
+                q: "How does the Fox Runner monthly contest work?",
+                a: "Sign in and play Fox Runner above to log your run on the monthly leaderboard. Top-ranked players at month-end receive a complimentary Pop Culture hamper.",
+              },
+            ].map((item, idx) => {
+              const isOpen = openHomeFaq === idx;
+              return (
+                <div
+                  key={idx}
+                  className="rounded-2xl bg-white border border-[#522C28]/15 overflow-hidden shadow-xs"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenHomeFaq(isOpen ? null : idx)}
+                    aria-expanded={isOpen}
+                    className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left font-black text-[#25100E] hover:bg-[#FFF8EE]/60 transition-colors cursor-pointer"
+                  >
+                    <span>{item.q}</span>
+                    <ChevronDown
+                      className={`w-4 h-4 text-[#D73B3A] shrink-0 transition-transform duration-200 ${
+                        isOpen ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+                  {isOpen && (
+                    <div className="px-5 pb-4 pt-1 text-[#522C28]/80 text-xs sm:text-sm leading-relaxed border-t border-[#522C28]/10">
+                      {item.a}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* Infinite Brand Marquee Strip */}
       <InfiniteAssetMarquee />
-
-
+      </main>
     </div>
   );
 }

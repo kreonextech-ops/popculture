@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { X, Sparkles, Loader2, ArrowRight, Check, ShieldCheck, Mail, Lock, User, Phone } from "lucide-react";
 import { useAuth, type AuthUser } from "./AuthContext";
 import { launchGoogleSignIn } from "@/lib/supabaseBrowser";
@@ -32,6 +33,11 @@ export default function AuthModal({
   const [googleLoading, setGoogleLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [forgotSuccess, setForgotSuccess] = useState<string | null>(null);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   if (!isOpen) return null;
 
@@ -134,7 +140,9 @@ export default function AuthModal({
     }
   };
 
-  return (
+  if (!isOpen || !mounted) return null;
+
+  return createPortal(
     <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
       <div
         className="relative w-full max-w-md bg-[#FFF8EE] rounded-3xl border-2 border-[#25100E] shadow-2xl overflow-hidden animate-scale-up"
@@ -398,6 +406,7 @@ export default function AuthModal({
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
