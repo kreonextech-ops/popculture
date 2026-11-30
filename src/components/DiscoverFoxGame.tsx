@@ -111,6 +111,11 @@ export default function DiscoverFoxGame() {
 
   // Landscape Arcade Mobile Mode
   const [isLandscapeMode, setIsLandscapeMode] = useState(false);
+  const isLandscapeModeRef = useRef(false);
+  useEffect(() => {
+    isLandscapeModeRef.current = isLandscapeMode;
+  }, [isLandscapeMode]);
+  const exitingLandscapeRef = useRef(false);
   const [isDevicePortrait, setIsDevicePortrait] = useState(true);
   const [isDesktopScreen, setIsDesktopScreen] = useState(true);
   const isDesktopRef = useRef(true);
@@ -203,9 +208,11 @@ export default function DiscoverFoxGame() {
       setIsDesktopScreen(isDesktop);
       isDesktopRef.current = isDesktop;
 
-      // Auto-switch to landscape mode if the user physically turns their phone sideways
-      if (!isDesktop && !isPortrait) {
+      // Auto-switch to landscape mode only if user physically turns phone sideways (and not mid-exit)
+      if (!isDesktop && !isPortrait && !exitingLandscapeRef.current) {
         setIsLandscapeMode(true);
+      } else if (!isDesktop && isPortrait && !document.fullscreenElement && !exitingLandscapeRef.current) {
+        setIsLandscapeMode(false);
       }
 
       if (arenaRef.current) {
@@ -266,23 +273,67 @@ export default function DiscoverFoxGame() {
     }, 150);
   }, []);
 
-  // Exit Fullscreen Landscape Mode
+  // Exit Fullscreen Landscape Mode and restore original portrait orientation on mobile
   const exitLandscape = useCallback(async () => {
+    exitingLandscapeRef.current = true;
     setIsLandscapeMode(false);
+
     try {
-      if (document.fullscreenElement) {
-        await document.exitFullscreen();
+      const orient = screen.orientation as
+        | (ScreenOrientation & { lock?: (o: string) => Promise<void>; unlock?: () => void })
+        | undefined;
+      // On mobile browsers (especially Android Chrome), briefly locking portrait-primary
+      // before exiting fullscreen forces the OS/browser back to vertical orientation.
+      if (orient && typeof orient.lock === "function" && document.fullscreenElement) {
+        await orient.lock("portrait-primary").catch(() => {});
       }
-      if (screen.orientation && "unlock" in screen.orientation) {
-        (screen.orientation as any).unlock();
+      if (orient && typeof orient.unlock === "function") {
+        orient.unlock();
       }
     } catch {}
+
+    try {
+      const doc = document as Document & {
+        webkitExitFullscreen?: () => Promise<void>;
+        webkitFullscreenElement?: Element | null;
+      };
+      if (doc.fullscreenElement) {
+        await doc.exitFullscreen();
+      } else if (doc.webkitFullscreenElement && doc.webkitExitFullscreen) {
+        await doc.webkitExitFullscreen();
+      }
+    } catch {}
+
+    try {
+      if (screen.orientation && "unlock" in screen.orientation) {
+        (screen.orientation as { unlock: () => void }).unlock();
+      }
+    } catch {}
+
     setTimeout(() => {
+      exitingLandscapeRef.current = false;
       if (arenaRef.current) {
         arenaWidthRef.current = arenaRef.current.clientWidth;
       }
-    }, 150);
+    }, 650);
   }, []);
+
+  // Sync state if user exits fullscreen via browser/hardware Back button
+  useEffect(() => {
+    const onFsChange = () => {
+      const doc = document as Document & { webkitFullscreenElement?: Element | null };
+      const inFs = Boolean(doc.fullscreenElement || doc.webkitFullscreenElement);
+      if (!inFs && isLandscapeModeRef.current && !exitingLandscapeRef.current) {
+        void exitLandscape();
+      }
+    };
+    document.addEventListener("fullscreenchange", onFsChange);
+    document.addEventListener("webkitfullscreenchange", onFsChange);
+    return () => {
+      document.removeEventListener("fullscreenchange", onFsChange);
+      document.removeEventListener("webkitfullscreenchange", onFsChange);
+    };
+  }, [exitLandscape]);
 
   // =========================================================================
   // JUMP MECHANISM
@@ -960,18 +1011,20 @@ export default function DiscoverFoxGame() {
               >
                 🏆 Top Runs
               </button>
-              {/* Landscape Toggle Button */}
+              {/* Mobile-Only Fullscreen Landscape Toggle Button */}
               {!isLandscapeMode ? (
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    enterLandscape();
-                  }}
-                  className="flex lg:hidden items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-[#FFCD3C] to-[#F37D20] text-[#522C28] font-black text-[10px] sm:text-xs uppercase tracking-wider shadow-md active:scale-95 transition-all cursor-pointer"
-                  title="Play in Wide Landscape Mode"
-                >
-                  <span>🎮 Landscape</span>
-                </button>
+                !isDesktopScreen && (
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      enterLandscape();
+                    }}
+                    className="flex sm:hidden items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-[#FFCD3C] to-[#F37D20] text-[#522C28] font-black text-[10px] uppercase tracking-wider shadow-md active:scale-95 transition-all cursor-pointer"
+                    title="Play Fullscreen"
+                  >
+                    <span>📱 Play Fullscreen</span>
+                  </button>
+                )
               ) : (
                 <button
                   onClick={(e) => {
@@ -1297,20 +1350,22 @@ export default function DiscoverFoxGame() {
                   </span>
                 </button>
 
-                {/* 2. Play as Guest (Casual, no score saved) */}
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    isGuestModeRef.current = true;
-                    setIsGuestMode(true);
-                    triggerJump();
-                  }}
-                  className="w-full py-2.5 px-4 rounded-2xl bg-white hover:bg-slate-50 border-2 border-[#522C28]/20 text-[#522C28] font-display text-xs uppercase tracking-wider shadow-xs flex items-center justify-center gap-2 cursor-pointer transition-all"
-                >
-                  <span>🎮</span>
-                  <span>Play as Guest (Casual • No Score Recorded)</span>
-                </button>
+                {/* 2. Play as Guest (Only shown when NOT logged in) */}
+                {!user && (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      isGuestModeRef.current = true;
+                      setIsGuestMode(true);
+                      triggerJump();
+                    }}
+                    className="w-full py-2.5 px-4 rounded-2xl bg-white hover:bg-slate-50 border-2 border-[#522C28]/20 text-[#522C28] font-display text-xs uppercase tracking-wider shadow-xs flex items-center justify-center gap-2 cursor-pointer transition-all"
+                  >
+                    <span>🎮</span>
+                    <span>Play as Guest (Casual • No Score Recorded)</span>
+                  </button>
+                )}
 
                 {!isDesktopScreen && !isLandscapeMode && (
                   <button
@@ -1323,9 +1378,9 @@ export default function DiscoverFoxGame() {
                       e.stopPropagation();
                       enterLandscape();
                     }}
-                    className="w-full mt-1 px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#FFCD3C] to-[#F37D20] text-[#522C28] font-display text-[11px] uppercase tracking-wider shadow-sm font-black flex items-center justify-center gap-1 active:scale-95 cursor-pointer z-50 relative pointer-events-auto"
+                    className="flex sm:hidden w-full mt-1 px-3 py-2 rounded-xl bg-gradient-to-r from-[#FFCD3C] to-[#F37D20] text-[#522C28] font-display text-[11px] uppercase tracking-wider shadow-sm font-black items-center justify-center gap-1.5 active:scale-95 cursor-pointer z-50 relative pointer-events-auto"
                   >
-                    <span>🔄 Rotate to Landscape</span>
+                    <span>📱 Play Fullscreen</span>
                   </button>
                 )}
               </div>
