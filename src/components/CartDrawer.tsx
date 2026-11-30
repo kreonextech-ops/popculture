@@ -72,17 +72,32 @@ export default function CartDrawer() {
   // Demo fallback checkout form when Shiprocket API credentials are not yet configured
   const [showDemoForm, setShowDemoForm] = useState(false);
   const [shiprocketOverlayOpen, setShiprocketOverlayOpen] = useState(false);
+  const checkoutInitiatedRef = React.useRef(false);
 
   useEffect(() => {
     const checkOverlay = () => {
-      const el = document.querySelector(
+      if (!checkoutInitiatedRef.current) {
+        setShiprocketOverlayOpen(false);
+        return;
+      }
+      const candidates = document.querySelectorAll(
         'iframe[src*="fastrr"], iframe[src*="shiprocket"], #headless-container, .sr-headless-checkout'
-      ) as HTMLElement | null;
-      const isVisible = Boolean(
-        el &&
-          (el.offsetParent !== null ||
-            (getComputedStyle(el).display !== "none" && getComputedStyle(el).visibility !== "hidden"))
       );
+      let isVisible = false;
+      candidates.forEach((node) => {
+        const el = node as HTMLElement;
+        const style = getComputedStyle(el);
+        const rect = el.getBoundingClientRect();
+        if (
+          style.display !== "none" &&
+          style.visibility !== "hidden" &&
+          parseFloat(style.opacity || "1") > 0 &&
+          rect.width > 200 &&
+          rect.height > 200
+        ) {
+          isVisible = true;
+        }
+      });
       setShiprocketOverlayOpen(isVisible);
     };
 
@@ -92,18 +107,13 @@ export default function CartDrawer() {
   }, []);
 
   const handleForceCloseShiprocket = () => {
+    checkoutInitiatedRef.current = false;
     document
       .querySelectorAll(
-        'iframe[src*="fastrr"], iframe[src*="shiprocket"], #headless-container, .sr-headless-checkout, [id*="fastrr"], [class*="fastrr"]'
+        'iframe[src*="fastrr"], iframe[src*="shiprocket"], #headless-container, .sr-headless-checkout'
       )
       .forEach((node) => {
-        if (
-          node.tagName === "IFRAME" ||
-          node.id === "headless-container" ||
-          node.classList.contains("sr-headless-checkout")
-        ) {
-          node.remove();
-        }
+        node.remove();
       });
     document.body.style.overflow = "";
     document.documentElement.style.overflow = "";
@@ -210,6 +220,7 @@ export default function CartDrawer() {
       if (data.mode === "shiprocket" && data.token) {
         const triggerCheckout = (attemptsLeft = 15) => {
           if (window.HeadlessCheckout?.addToCart) {
+            checkoutInitiatedRef.current = true;
             closeCart();
             const clickEvent = e?.nativeEvent || new MouseEvent("click");
             window.HeadlessCheckout.addToCart(clickEvent, data.token, {
