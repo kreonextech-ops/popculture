@@ -120,7 +120,7 @@ export default function MakhanaBenefitsScroll() {
     <section
       id="why-makhana"
       aria-label="Why Pop Culture Makhana Benefits"
-      className="relative w-full overflow-hidden bg-gradient-to-b from-[#FCF5EB] via-[#FFF8EE] to-[#FFE8C8] py-10 sm:py-14"
+      className="relative w-full overflow-hidden bg-gradient-to-b from-[#FCF5EB] via-[#FFF8EE] to-[#FFE8C8] py-6 sm:py-14"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onTouchStart={(e) => setTouchStartX(e.touches[0]?.clientX ?? null)}
@@ -136,12 +136,12 @@ export default function MakhanaBenefitsScroll() {
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-8 lg:px-10">
         {/* Heading + 3 Slide Tabs */}
-        <div className="flex flex-col items-center text-center mb-6 sm:mb-8">
-          <h2 className="font-display text-3xl sm:text-5xl font-black uppercase tracking-tight text-[#25100E]">
+        <div className="flex flex-col items-center text-center mb-3 sm:mb-8">
+          <h2 className="font-display text-2xl sm:text-5xl font-black uppercase tracking-tight text-[#25100E]">
             WHY <span className="text-[#D73B3A]">POP CULTURE</span> MAKHANA?
           </h2>
 
-          <div className="mt-4 inline-flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 p-1.5 rounded-full bg-white/80 border border-[#522C28]/15 shadow-xs">
+          <div className="mt-2.5 sm:mt-4 inline-flex flex-wrap items-center justify-center gap-1 sm:gap-2 p-1 sm:p-1.5 rounded-full bg-white/80 border border-[#522C28]/15 shadow-xs">
             {SLIDE_TABS.map((tab, idx) => {
               const isActive = idx === activeSlide;
               return (
@@ -165,12 +165,12 @@ export default function MakhanaBenefitsScroll() {
         {/* Seamless Single-Section Slide Stage (No Separate White Box) */}
         <div
           ref={slideStageRef}
-          className="py-2 sm:py-4 min-h-[380px] sm:min-h-[410px] flex items-center"
+          className="py-1 sm:py-4 min-h-[340px] sm:min-h-[410px] flex items-center"
         >
           {/* SLIDE 1: Makhana Images Showcase with Smooth Float */}
           {activeSlide === 0 && (
-            <div className="w-full flex flex-col md:flex-row items-center justify-center gap-6 sm:gap-10 lg:gap-14">
-              <div className="relative w-[260px] sm:w-[350px] md:w-[390px] aspect-square shrink-0 flex items-center justify-center">
+            <div className="w-full flex flex-col md:flex-row items-center justify-center gap-3 sm:gap-10 lg:gap-14">
+              <div className="relative w-[185px] sm:w-[350px] md:w-[390px] aspect-square shrink-0 flex items-center justify-center">
                 <div className="absolute inset-6 rounded-full bg-[radial-gradient(circle,rgba(255,213,158,0.55)_0%,rgba(255,231,196,0.2)_60%,transparent_80%)]" />
                 <img
                   src="/scroll/asset/09_large_single_makhana.png"
@@ -217,52 +217,50 @@ export default function MakhanaBenefitsScroll() {
 
           {/* SLIDE 2: Rotating Makhana + All Benefits */}
           {activeSlide === 1 && (
-            <div className="w-full flex flex-col md:flex-row items-center justify-center gap-6 sm:gap-10 lg:gap-14">
-              <div className="relative w-[250px] sm:w-[330px] md:w-[370px] aspect-square shrink-0 flex items-center justify-center">
-                <div className="absolute inset-4 rounded-full border-2 border-dashed border-[#FAC537]" />
-                <div className="absolute inset-9 rounded-full bg-[radial-gradient(circle,rgba(255,213,158,0.55)_0%,rgba(255,231,196,0.2)_65%,transparent_80%)]" />
+            <div className="w-full flex flex-col md:flex-row items-center justify-center gap-3 sm:gap-10 lg:gap-14">
+              <div className="relative w-[170px] sm:w-[330px] md:w-[370px] aspect-square shrink-0 flex items-center justify-center">
+                <div className="absolute inset-3 sm:inset-4 rounded-full border-2 border-dashed border-[#FAC537]" />
+                <div className="absolute inset-7 sm:inset-9 rounded-full bg-[radial-gradient(circle,rgba(255,213,158,0.55)_0%,rgba(255,231,196,0.2)_65%,transparent_80%)]" />
                 <img
                   ref={rotatingMakhanaRef}
                   src="/scroll/asset/09_large_single_makhana.png"
                   alt="Rotating Makhana Puff"
                   className="gsap-slide-pop relative z-10 w-[56%] aspect-square object-contain drop-shadow-[0_14px_20px_rgba(82,44,40,0.24)]"
                 />
-                <span className="gsap-slide-pop absolute top-2 left-4 px-2.5 py-1 rounded-full bg-[#FFF8EE] border-2 border-[#3CA837] text-[#236B20] text-[10px] sm:text-xs font-black uppercase shadow-xs">
+                <span className="gsap-slide-pop absolute top-0.5 left-1 sm:top-2 sm:left-4 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-[#FFF8EE] border-2 border-[#3CA837] text-[#236B20] text-[8.5px] sm:text-xs font-black uppercase shadow-xs">
                   0mg Chol
                 </span>
-                <span className="gsap-slide-pop absolute top-4 right-2 px-2.5 py-1 rounded-full bg-[#FFF8EE] border-2 border-[#D73B3A] text-[#B82928] text-[10px] sm:text-xs font-black uppercase shadow-xs">
+                <span className="gsap-slide-pop absolute top-2 right-0 sm:top-4 sm:right-2 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-[#FFF8EE] border-2 border-[#D73B3A] text-[#B82928] text-[8.5px] sm:text-xs font-black uppercase shadow-xs">
                   Low Calorie
                 </span>
-                <span className="gsap-slide-pop absolute bottom-4 left-2 px-2.5 py-1 rounded-full bg-[#FFF8EE] border-2 border-[#7B1FA2] text-[#6A1B9A] text-[10px] sm:text-xs font-black uppercase shadow-xs">
+                <span className="gsap-slide-pop absolute bottom-2 left-0 sm:bottom-4 sm:left-2 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-[#FFF8EE] border-2 border-[#7B1FA2] text-[#6A1B9A] text-[8.5px] sm:text-xs font-black uppercase shadow-xs">
                   Antioxidants
                 </span>
-                <span className="gsap-slide-pop absolute bottom-2 right-4 px-2.5 py-1 rounded-full bg-[#FFF8EE] border-2 border-[#E88938] text-[#9A4A0B] text-[10px] sm:text-xs font-black uppercase shadow-xs">
+                <span className="gsap-slide-pop absolute bottom-0.5 right-1 sm:bottom-2 sm:right-4 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-[#FFF8EE] border-2 border-[#E88938] text-[#9A4A0B] text-[8.5px] sm:text-xs font-black uppercase shadow-xs">
                   K &amp; Mg Rich
                 </span>
               </div>
 
               <div className="w-full md:flex-1 flex flex-col items-center md:items-start text-center md:text-left">
-                <h3 className="gsap-slide-text font-display uppercase tracking-tight leading-[1.05] text-2xl sm:text-4xl lg:text-[42px] text-[#25100E]">
+                <h3 className="gsap-slide-text font-display uppercase tracking-tight leading-[1.05] text-xl sm:text-4xl lg:text-[42px] text-[#25100E]">
                   LIGHT ON STOMACH. <span className="text-[#D73B3A]">BIG ON NUTRITION.</span>
                 </h3>
 
-                <div className="gsap-slide-text mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full max-w-xl text-left">
+                <div className="gsap-slide-text mt-2.5 sm:mt-4 grid grid-cols-2 gap-1.5 sm:gap-2.5 w-full max-w-xl text-left">
                   {[
-                    { icon: <WheatOff className="w-4 h-4 text-[#3CA837]" />, title: "100% Gluten-Free", desc: "Pure water lily seed, zero wheat or maida" },
-                    { icon: <Heart className="w-4 h-4 text-[#D73B3A]" />, title: "Heart-Friendly", desc: "0mg cholesterol & zero trans fats" },
-                    { icon: <Zap className="w-4 h-4 text-[#E88938]" />, title: "Rich in Minerals", desc: "Natural source of Potassium & Magnesium" },
-                    { icon: <Shield className="w-4 h-4 text-[#7B1FA2]" />, title: "Antioxidant Defense", desc: "Flavonoids & gallic acid for cellular glow" },
-                    { icon: <Droplets className="w-4 h-4 text-[#1976D2]" />, title: "Zero Palm Oil", desc: "Slow-roasted light crunch, never greasy" },
-                    { icon: <Leaf className="w-4 h-4 text-[#3CA837]" />, title: "Easy Digestion", desc: "Airy & guilt-free for all-day snacking" },
+                    { icon: <Heart className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#D73B3A]" />, title: "Heart-Friendly", desc: "0mg cholesterol & zero trans fats" },
+                    { icon: <Zap className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#E88938]" />, title: "Rich in Minerals", desc: "Potassium & Magnesium rich" },
+                    { icon: <Shield className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#7B1FA2]" />, title: "Antioxidants", desc: "Flavonoids & cellular glow" },
+                    { icon: <Leaf className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#3CA837]" />, title: "Easy Digestion", desc: "Airy & guilt-free snacking" },
                   ].map((b) => (
                     <div
                       key={b.title}
-                      className="flex items-start gap-2.5 p-2.5 rounded-2xl bg-white/75 border border-[#522C28]/12"
+                      className="flex items-start gap-1.5 sm:gap-2.5 p-2 sm:p-2.5 rounded-xl sm:rounded-2xl bg-white/75 border border-[#522C28]/12"
                     >
                       <div className="mt-0.5 shrink-0">{b.icon}</div>
-                      <div>
-                        <p className="text-xs font-black uppercase text-[#25100E]">{b.title}</p>
-                        <p className="text-[11px] font-medium text-[#522C28]/75 leading-snug">{b.desc}</p>
+                      <div className="min-w-0">
+                        <p className="text-[10px] sm:text-xs font-black uppercase text-[#25100E] leading-tight">{b.title}</p>
+                        <p className="text-[9.5px] sm:text-[11px] font-medium text-[#522C28]/75 leading-tight mt-0.5">{b.desc}</p>
                       </div>
                     </div>
                   ))}
@@ -273,8 +271,8 @@ export default function MakhanaBenefitsScroll() {
 
           {/* SLIDE 3: 5-Sutta Jumbo Makhana */}
           {activeSlide === 2 && (
-            <div className="w-full flex flex-col md:flex-row items-center justify-center gap-6 sm:gap-10 lg:gap-14">
-              <div className="relative w-[250px] sm:w-[330px] md:w-[370px] aspect-[360/270] shrink-0 flex items-center justify-center">
+            <div className="w-full flex flex-col md:flex-row items-center justify-center gap-3 sm:gap-10 lg:gap-14">
+              <div className="relative w-[190px] sm:w-[330px] md:w-[370px] aspect-[360/270] shrink-0 flex items-center justify-center">
                 <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] rounded-full bg-[radial-gradient(circle,rgba(250,197,55,0.38)_0%,rgba(255,213,158,0.18)_60%,transparent_80%)]" />
                 <img
                   src="/scroll/asset/08_makhana_leaf_cluster.png"
