@@ -64,19 +64,6 @@ const FLAVOURS: FlavourOption[] = [
     notes: ["Real Aged Cheddar Powder", "Melt-in-Mouth Texture", "High Protein"],
   },
   {
-    id: "pink-salt",
-    name: "Himalayan Pink Salt",
-    tagline: "Crisp, Mineral-Rich & Pure",
-    emoji: "🌸",
-    image: "/packets/himalayan-salt.png",
-    themeColor: "#E1366C",
-    accentBg: "#F472B6",
-    badge: "🌸 CLEAN CRUNCH",
-    price: 149,
-    weight: "55g Pouch",
-    notes: ["84 Trace Minerals", "Pure Light Roast", "Gluten-Free"],
-  },
-  {
     id: "cream-and-onion",
     name: "Cream & Onion",
     tagline: "Smooth, Tangy & Irresistibly Creamy",
@@ -90,6 +77,19 @@ const FLAVOURS: FlavourOption[] = [
     notes: ["Sour Cream, Onion & Parsley", "14.2g Dietary Fibre", "100% Roasted"],
   },
   {
+    id: "pink-salt",
+    name: "Himalayan Pink Salt",
+    tagline: "Crisp, Mineral-Rich & Pure",
+    emoji: "🌸",
+    image: "/packets/himalayan-salt.png",
+    themeColor: "#E1366C",
+    accentBg: "#F472B6",
+    badge: "🌸 CLEAN CRUNCH",
+    price: 149,
+    weight: "55g Pouch",
+    notes: ["84 Trace Minerals", "Pure Light Roast", "Gluten-Free"],
+  },
+  {
     id: "raw-makhana",
     name: "100% Raw Foxnuts (250g Jumbo)",
     tagline: "Handpicked Premium 5-Suta Jumbo Seeds",
@@ -97,92 +97,23 @@ const FLAVOURS: FlavourOption[] = [
     image: "/packets/raw-makhana-pouch.png",
     themeColor: "#2D6A4F",
     accentBg: "#52B788",
-    badge: "🍃 250G JUMBO • ₹399",
-    price: 399,
+    badge: "🍃 250G JUMBO • ₹449",
+    price: 449,
     weight: "250g Jumbo Pouch",
-    notes: ["Jumbo 5-Suta Grade (250g)", "Naturally Sun-Dried", "Authentic ₹399 Pack"],
+    notes: ["Jumbo 5-Suta Grade (250g)", "Naturally Sun-Dried", "250g Pack • ₹449"],
   },
 ];
 
-interface BoxTierConfig {
-  size: BoxSize;
-  title: string;
-  price: number;
-  originalPrice: number;
-  savings: string;
-  perks: string;
-  isPopular?: boolean;
-}
-
-const BOX_TIERS: Record<BoxSize, BoxTierConfig> = {
-  4: {
-    size: 4,
-    title: "4-Pack Bag",
-    price: 596,
-    originalPrice: 596,
-    savings: "",
-    perks: "4 × 55g Pouches (220g)",
-  },
-  6: {
-    size: 6,
-    title: "6-Pack Bag",
-    price: 894,
-    originalPrice: 894,
-    savings: "",
-    perks: "6 × 55g Pouches (330g) • FREE Shipping",
-    isPopular: true,
-  },
-  12: {
-    size: 12,
-    title: "12-Pack Bag",
-    price: 1788,
-    originalPrice: 1788,
-    savings: "",
-    perks: "12 × 55g Pouches (660g) • FREE Shipping",
-  },
-};
+const MIN_BAG_PACKS = 4;
 
 export default function BuildABoxPage() {
-  const [selectedSize, setSelectedSize] = useState<BoxSize>(6);
-  // Array of flavour IDs representing pouches loaded in order
-  const [slots, setSlots] = useState<string[]>([
-    "peri-peri",
-    "peri-peri",
-    "cheddar-cheese",
-    "cheddar-cheese",
-    "pink-salt",
-    "cream-and-onion",
-  ]);
+  // Array of flavour IDs representing pouches added by the customer (starts empty)
+  const [slots, setSlots] = useState<string[]>([]);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
-  const { addItem, openCart } = useCart();
+  const { addItem } = useCart();
 
-  const tier = BOX_TIERS[selectedSize];
-
-  // Adjust slots when changing size
-  const handleSizeChange = (newSize: BoxSize) => {
-    setSelectedSize(newSize);
-    setSlots((prev) => {
-      if (prev.length === newSize) return prev;
-      if (prev.length > newSize) return prev.slice(0, newSize);
-      // Expand by repeating existing or filling with defaults
-      const expanded = [...prev];
-      const defaults = ["peri-peri", "cheddar-cheese", "pink-salt", "raw-makhana"];
-      let i = 0;
-      while (expanded.length < newSize) {
-        expanded.push(defaults[i % defaults.length]);
-        i++;
-      }
-      return expanded;
-    });
-  };
-
-  // Add flavour to next free slot
+  // Add flavour dynamically (no upper cap)
   const handleAddFlavour = (flavourId: string) => {
-    if (slots.length >= selectedSize) {
-      setToastMsg(`Bag is full! Remove a pack to add ${flavourId.replace("-", " ")}.`);
-      setTimeout(() => setToastMsg(null), 2500);
-      return;
-    }
     setSlots((prev) => [...prev, flavourId]);
   };
 
@@ -216,6 +147,7 @@ export default function BuildABoxPage() {
     const c: Record<string, number> = {
       "peri-peri": 0,
       "cheddar-cheese": 0,
+      "cream-and-onion": 0,
       "pink-salt": 0,
       "raw-makhana": 0,
     };
@@ -230,7 +162,7 @@ export default function BuildABoxPage() {
     if (slots.length === 0) {
       return {
         title: "✨ Clean Slate",
-        desc: "Tap your favourite snacks below to fill your custom snack bag!",
+        desc: "Tap your favourite snacks below to fill your custom snack bag (minimum 4 packs)!",
         accent: "#522C28",
       };
     }
@@ -251,10 +183,16 @@ export default function BuildABoxPage() {
           desc: "Ultimate comfort snacking. Rich, golden, and deeply satisfying.",
           accent: "#F79E1B",
         };
+      if (topId === "cream-and-onion")
+        return {
+          title: "🧅 The Creamy Crunch Bag",
+          desc: "Smooth sour cream, white onion, and garden parsley in every bite.",
+          accent: "#8B1E3F",
+        };
       if (topId === "pink-salt")
         return {
           title: "🌸 The Zen Purist Bag",
-          desc: "Clean, mineral-rich, guilt-free crunch for mindful days.",
+          desc: "Clean, mineral-rich crunch for mindful days.",
           accent: "#E1366C",
         };
       return {
@@ -279,47 +217,22 @@ export default function BuildABoxPage() {
     };
   }, [counts, slots.length]);
 
-  // Quick Preset Handlers
-  const handleApplyPreset = (type: "balanced" | "spicy-cheddar" | "clean") => {
-    if (type === "balanced") {
-      const balanced: string[] = [];
-      const keys = ["peri-peri", "cheddar-cheese", "pink-salt", "raw-makhana"];
-      for (let i = 0; i < selectedSize; i++) {
-        balanced.push(keys[i % keys.length]);
-      }
-      setSlots(balanced);
-    } else if (type === "spicy-cheddar") {
-      const spicyCheddar: string[] = [];
-      for (let i = 0; i < selectedSize; i++) {
-        spicyCheddar.push(i % 2 === 0 ? "peri-peri" : "cheddar-cheese");
-      }
-      setSlots(spicyCheddar);
-    } else if (type === "clean") {
-      const clean: string[] = [];
-      for (let i = 0; i < selectedSize; i++) {
-        clean.push(i % 2 === 0 ? "pink-salt" : "raw-makhana");
-      }
-      setSlots(clean);
-    }
-  };
-
-  // Dynamic total box price: raw makhana = ₹399, roasted flavours = ₹149
+  // Dynamic total bag price: raw makhana = ₹449, roasted flavours = ₹149
   const totalBoxPrice = useMemo(() => {
     let sum = 0;
     slots.forEach((id) => {
       const flv = FLAVOURS.find((f) => f.id === id);
       sum += flv ? flv.price : 149;
     });
-    // For any unselected slots up to selectedSize, calculate at standard ₹149
-    const remaining = Math.max(0, selectedSize - slots.length);
-    sum += remaining * 149;
     return sum;
-  }, [slots, selectedSize]);
+  }, [slots]);
+
+  const isBagReady = slots.length >= MIN_BAG_PACKS;
 
   // Add custom bag to cart
   const handleAddBoxToCart = () => {
-    if (slots.length < selectedSize) {
-      setToastMsg(`Please fill all ${selectedSize} slots before adding to cart! (${selectedSize - slots.length} left)`);
+    if (!isBagReady) {
+      setToastMsg(`Please add at least ${MIN_BAG_PACKS} packs (${MIN_BAG_PACKS - slots.length} more needed).`);
       setTimeout(() => setToastMsg(null), 3000);
       return;
     }
@@ -334,21 +247,19 @@ export default function BuildABoxPage() {
       .join(", ");
 
     const customItem = {
-      variantId: 900000 + selectedSize * 100 + Math.floor(Math.random() * 90),
-      slug: `custom-bag-${selectedSize}`,
-      name: `CUSTOM ${selectedSize}-PACK BAG`,
+      variantId: 900000 + slots.length * 100 + Math.floor(Math.random() * 90),
+      slug: `custom-bag-${slots.length}`,
+      name: `CUSTOM ${slots.length}-PACK BAG`,
       variantLabel: parts,
       price: totalBoxPrice,
       originalPrice: totalBoxPrice,
-      image: FLAVOURS.find((f) => f.id === slots[0])?.image || "/packets/peri peri.svg",
+      image: FLAVOURS.find((f) => f.id === slots[0])?.image || "/packets/peri-peri.png",
     };
 
     addItem(customItem, 1, true);
-    setToastMsg(`Custom ${selectedSize}-Pack Bag (₹${totalBoxPrice}) added to your cart! 🎁`);
+    setToastMsg(`Custom ${slots.length}-Pack Bag (₹${totalBoxPrice}) added to your cart! 🎁`);
     setTimeout(() => setToastMsg(null), 3000);
   };
-
-  const isBoxFull = slots.length === selectedSize;
 
   return (
     <div className="min-h-screen bg-[#FFF8EE] text-[#522C28] font-sans antialiased selection:bg-[#D73B3A] selection:text-white">
@@ -511,75 +422,18 @@ export default function BuildABoxPage() {
       {/* Main Container */}
       <main id="bag-builder-steps" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-32 sm:pb-40">
 
-        {/* STEP 1: Select Bag Size */}
-        <div className="mb-10">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-xs sm:text-sm font-black uppercase tracking-wider text-[#522C28]/80 flex items-center gap-2">
-              <span className="w-5 h-5 rounded-full bg-[#25100E] text-[#FFF8EE] inline-flex items-center justify-center text-[10px]">1</span>
-              <span>Select Bag Size</span>
-            </h2>
-            <span className="text-[11px] font-bold text-[#E53925]">
-              Pick Your Bag Size
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
-            {(Object.values(BOX_TIERS) as BoxTierConfig[]).map((t) => {
-              const active = selectedSize === t.size;
-              return (
-                <button
-                  key={t.size}
-                  onClick={() => handleSizeChange(t.size)}
-                  className={`p-4 sm:p-5 rounded-2xl border-2 transition-all duration-200 text-left cursor-pointer relative overflow-hidden flex flex-col justify-between ${
-                    active
-                      ? "bg-[#25100E] text-[#FFF8EE] border-[#25100E] shadow-xl scale-[1.02]"
-                      : "bg-white text-[#522C28] border-[#522C28]/15 hover:border-[#25100E]/40 hover:bg-[#FFFDF9]"
-                  }`}
-                >
-                  {t.isPopular && (
-                    <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-[#E53925] text-white text-[9px] font-black uppercase tracking-wider shadow-xs">
-                      MOST POPULAR
-                    </span>
-                  )}
-
-                  <div>
-                    <span className={`text-[11px] font-black uppercase tracking-wider ${active ? "text-[#FFCD3C]" : "text-[#E53925]"}`}>
-                      {t.savings}
-                    </span>
-                    <h3 className="font-display text-lg sm:text-xl font-black uppercase mt-0.5">
-                      {t.title}
-                    </h3>
-                    <p className={`text-[11px] mt-1 ${active ? "text-white/70" : "text-[#522C28]/70"}`}>
-                      {t.perks}
-                    </p>
-                  </div>
-
-                  <div className="mt-4 pt-3 border-t border-current/10 flex items-baseline justify-between">
-                    <span className="text-xl sm:text-2xl font-black">
-                      {active ? `₹${totalBoxPrice}` : `From ₹${t.price}`}
-                    </span>
-                    <span className="text-[11px] font-bold opacity-80">
-                      {active && (counts["raw-makhana"] || 0) > 0 ? "Includes 250g Raw" : "₹149 / pack"}
-                    </span>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* STEP 2: Interactive Bag Stage & Flavour Persona */}
+        {/* STEP 1: Interactive Bag Stage (Starts Empty, Min. 4 Packs) */}
         <div className="mb-12 bg-white rounded-3xl border-2 border-[#522C28]/15 p-5 sm:p-8 shadow-sm">
           
           {/* Header of Stage */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-[#522C28]/10">
             <div>
               <h2 className="text-xs sm:text-sm font-black uppercase tracking-wider text-[#522C28]/80 flex items-center gap-2">
-                <span className="w-5 h-5 rounded-full bg-[#25100E] text-[#FFF8EE] inline-flex items-center justify-center text-[10px]">2</span>
+                <span className="w-5 h-5 rounded-full bg-[#25100E] text-[#FFF8EE] inline-flex items-center justify-center text-[10px]">1</span>
                 <span>Your Custom Snack Bag</span>
               </h2>
               <p className="text-xs font-bold text-[#522C28]/70 mt-0.5">
-                {slots.length} of {selectedSize} slots packed ({selectedSize - slots.length} remaining)
+                {slots.length} {slots.length === 1 ? "pack" : "packs"} added • Minimum {MIN_BAG_PACKS} packs required
               </p>
             </div>
 
@@ -612,45 +466,12 @@ export default function BuildABoxPage() {
                 </p>
               </div>
             </div>
-
-            {/* Quick Presets */}
-            <div className="flex flex-wrap items-center gap-1.5 pt-2 sm:pt-0 sm:border-l sm:border-[#522C28]/10 sm:pl-4">
-              <span className="text-[10px] font-black uppercase tracking-wider text-[#522C28]/50 block sm:inline">
-                Presets:
-              </span>
-              <button
-                onClick={() => handleApplyPreset("balanced")}
-                className="px-2.5 py-1 rounded-full bg-white border border-[#522C28]/15 text-[10px] font-black uppercase hover:bg-[#25100E] hover:text-[#FFCD3C] transition-colors cursor-pointer"
-              >
-                Explorer
-              </button>
-              <button
-                onClick={() => handleApplyPreset("spicy-cheddar")}
-                className="px-2.5 py-1 rounded-full bg-white border border-[#522C28]/15 text-[10px] font-black uppercase hover:bg-[#25100E] hover:text-[#FFCD3C] transition-colors cursor-pointer"
-              >
-                Spicy + Melt
-              </button>
-              <button
-                onClick={() => handleApplyPreset("clean")}
-                className="px-2.5 py-1 rounded-full bg-white border border-[#522C28]/15 text-[10px] font-black uppercase hover:bg-[#25100E] hover:text-[#FFCD3C] transition-colors cursor-pointer"
-              >
-                Zen Pure
-              </button>
-            </div>
           </div>
 
           {/* Interactive Box Visual Slots Grid */}
           <div className="mt-6">
-            <div
-              className={`grid gap-3 sm:gap-4 ${
-                selectedSize === 4
-                  ? "grid-cols-2 sm:grid-cols-4"
-                  : selectedSize === 6
-                  ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-6"
-                  : "grid-cols-3 sm:grid-cols-4 lg:grid-cols-6"
-              }`}
-            >
-              {[...Array(selectedSize)].map((_, index) => {
+            <div className="grid gap-3 sm:gap-4 grid-cols-2 sm:grid-cols-4 lg:grid-cols-6">
+              {[...Array(Math.max(MIN_BAG_PACKS, slots.length))].map((_, index) => {
                 const flavourId = slots[index];
                 const flavour = flavourId
                   ? FLAVOURS.find((f) => f.id === flavourId)
@@ -726,38 +547,16 @@ export default function BuildABoxPage() {
           </div>
         </div>
 
-        {/* STEP 3: Flavour Picker Deck */}
+        {/* STEP 2: Flavour Picker Deck */}
         <div id="flavour-picker" className="mb-12 scroll-mt-24">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
             <h2 className="text-xs sm:text-sm font-black uppercase tracking-wider text-[#522C28]/80 flex items-center gap-2">
-              <span className="w-5 h-5 rounded-full bg-[#25100E] text-[#FFF8EE] inline-flex items-center justify-center text-[10px]">3</span>
+              <span className="w-5 h-5 rounded-full bg-[#25100E] text-[#FFF8EE] inline-flex items-center justify-center text-[10px]">2</span>
               <span>Pick Your Flavours</span>
             </h2>
-            <div className="flex items-center gap-2">
-              {slots.length < selectedSize && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    const defaults = ["peri-peri", "cheddar-cheese", "pink-salt", "raw-makhana"];
-                    setSlots((prev) => {
-                      const next = [...prev];
-                      let i = 0;
-                      while (next.length < selectedSize) {
-                        next.push(defaults[i % defaults.length]);
-                        i++;
-                      }
-                      return next;
-                    });
-                  }}
-                  className="px-3 py-1 rounded-full bg-[#FFCD3C] hover:bg-[#F79E1B] text-[#25100E] text-[10px] font-black uppercase tracking-wider transition-all cursor-pointer shadow-xs active:scale-95 flex items-center gap-1"
-                >
-                  <span>⚡ Auto-Fill Remaining</span>
-                </button>
-              )}
-              <span className="text-[11px] font-bold text-[#522C28]/60">
-                Tap any card to add
-              </span>
-            </div>
+            <span className="text-[11px] font-bold text-[#522C28]/60">
+              Tap any card to add to your bag
+            </span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -766,14 +565,7 @@ export default function BuildABoxPage() {
               return (
                 <div
                   key={f.id}
-                  onClick={() => {
-                    if (!isBoxFull) {
-                      handleAddFlavour(f.id);
-                    } else {
-                      setToastMsg(`Bag is full! Remove a pack from above to add ${f.name}.`);
-                      setTimeout(() => setToastMsg(null), 2500);
-                    }
-                  }}
+                  onClick={() => handleAddFlavour(f.id)}
                   className={`bg-white rounded-3xl border-2 p-4 sm:p-5 flex flex-col justify-between shadow-sm hover:shadow-md transition-all cursor-pointer hover:-translate-y-1 ${
                     currentCount > 0
                       ? "border-[#25100E]/40 ring-2 ring-[#FFCD3C]/40"
@@ -862,9 +654,8 @@ export default function BuildABoxPage() {
                       <button
                         type="button"
                         onClick={() => handleAddFlavour(f.id)}
-                        disabled={isBoxFull}
                         aria-label={`Increase ${f.name}`}
-                        className="w-8 h-8 rounded-full bg-[#25100E] text-[#FFF8EE] flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[#1A0A09] active:scale-95 transition-all cursor-pointer"
+                        className="w-8 h-8 rounded-full bg-[#25100E] text-[#FFF8EE] flex items-center justify-center hover:bg-[#1A0A09] active:scale-95 transition-all cursor-pointer"
                       >
                         <Plus className="w-3.5 h-3.5 stroke-[3]" />
                       </button>
@@ -876,8 +667,7 @@ export default function BuildABoxPage() {
                         e.stopPropagation();
                         handleAddFlavour(f.id);
                       }}
-                      disabled={isBoxFull}
-                      className="px-3.5 py-1.5 rounded-full text-[11px] font-black uppercase tracking-wider text-white bg-[#E53925] hover:bg-[#C92328] disabled:opacity-40 disabled:cursor-not-allowed transition-all active:scale-95 cursor-pointer shadow-xs"
+                      className="px-3.5 py-1.5 rounded-full text-[11px] font-black uppercase tracking-wider text-white bg-[#E53925] hover:bg-[#C92328] transition-all active:scale-95 cursor-pointer shadow-xs"
                     >
                       + Add
                     </button>
@@ -896,13 +686,13 @@ export default function BuildABoxPage() {
                 ✦ BAG SUMMARY &amp; PRICING ✦
               </span>
               <h3 className="font-display text-lg sm:text-2xl font-black uppercase text-[#25100E] mt-0.5">
-                {tier.title} Breakdown
+                {slots.length > 0 ? `${slots.length}-Pack Custom Bag` : "Custom Bag"} Breakdown
               </h3>
             </div>
             <div className="flex items-center gap-2 bg-[#FFF8EE] px-4 py-1.5 rounded-full border border-[#25100E]/10">
-              <span className="text-xs font-bold text-[#522C28]/70">Flavours:</span>
+              <span className="text-xs font-bold text-[#522C28]/70">Minimum:</span>
               <span className="font-display text-base font-black text-[#E53925]">
-                {(counts["raw-makhana"] || 0) > 0 ? `Roasted ₹149 | Raw ₹399` : `₹149 / pack`}
+                {MIN_BAG_PACKS} Packs
               </span>
             </div>
           </div>
@@ -911,10 +701,10 @@ export default function BuildABoxPage() {
             <div className="bg-[#FFF8EE]/60 p-3.5 rounded-2xl border border-[#25100E]/08">
               <span className="text-[10px] font-bold uppercase text-[#522C28]/60 block">Packs Chosen</span>
               <span className="font-display text-base sm:text-lg font-black text-[#25100E] mt-0.5 block">
-                {slots.length} / {selectedSize} Packs
+                {slots.length} {slots.length === 1 ? "Pack" : "Packs"}
               </span>
               <span className="text-[10px] text-[#522C28]/70">
-                {isBoxFull ? "✅ Bag fully packed!" : `Remaining to pack: ${selectedSize - slots.length}`}
+                {isBagReady ? "✅ Ready to add to cart" : `Add ${MIN_BAG_PACKS - slots.length} more (min. ${MIN_BAG_PACKS})`}
               </span>
             </div>
             <div className="bg-[#FFF8EE]/60 p-3.5 rounded-2xl border border-[#25100E]/08">
@@ -923,16 +713,16 @@ export default function BuildABoxPage() {
                 {counts["raw-makhana"] || 0} × 250g
               </span>
               <span className="text-[10px] text-[#522C28]/70">
-                {(counts["raw-makhana"] || 0) > 0 ? `Adds ₹${(counts["raw-makhana"] || 0) * 399} (@ ₹399)` : "None added yet"}
+                {(counts["raw-makhana"] || 0) > 0 ? `Adds ₹${(counts["raw-makhana"] || 0) * 449}` : "None added yet"}
               </span>
             </div>
             <div className="bg-[#FFF8EE]/60 p-3.5 rounded-2xl border border-[#25100E]/08">
               <span className="text-[10px] font-bold uppercase text-[#522C28]/60 block">Shipping</span>
               <span className="font-display text-base sm:text-lg font-black text-[#3CA837] mt-0.5 block">
-                {selectedSize >= 6 ? "FREE" : "Standard"}
+                {totalBoxPrice >= 699 ? "FREE" : slots.length > 0 ? "₹80" : "Free ₹699+"}
               </span>
               <span className="text-[10px] text-[#522C28]/70">
-                {selectedSize >= 6 ? "FREE express shipping" : "Standard delivery"}
+                {totalBoxPrice >= 699 ? "Free delivery unlocked" : "Free delivery above ₹699"}
               </span>
             </div>
             <div className="bg-[#25100E] p-3.5 rounded-2xl text-white">
@@ -941,9 +731,7 @@ export default function BuildABoxPage() {
                 ₹{totalBoxPrice}
               </span>
               <span className="text-[10px] text-white/80">
-                {(counts["raw-makhana"] || 0) > 0
-                  ? `${slots.length - (counts["raw-makhana"] || 0)}×₹149 + ${counts["raw-makhana"]}×₹399`
-                  : `${selectedSize} × ₹149`}
+                {slots.length === 0 ? "Add packs to see total" : `${slots.length} packs selected`}
               </span>
             </div>
           </div>
@@ -965,9 +753,9 @@ export default function BuildABoxPage() {
           <div className="flex items-center gap-3 shrink-0">
             <div className="text-right">
               <span className="text-[10px] font-black uppercase tracking-widest text-[#FFCD3C]">
-                ZERO OIL FRYING
+                ZERO PALM OIL
               </span>
-              <p className="text-xs font-bold text-white">100% Guilt-Free Snacking</p>
+              <p className="text-xs font-bold text-white">Slow-Roasted, Never Fried</p>
             </div>
           </div>
         </div>
@@ -992,14 +780,14 @@ export default function BuildABoxPage() {
                 )}
               </div>
               <p className="text-[11px] text-[#522C28]/70 font-semibold mt-0.5">
-                {slots.length} of {selectedSize} packs chosen • {(counts["raw-makhana"] || 0) > 0 ? "Dynamic crate pricing" : "₹149 / pack"} • {tier.title}
+                {slots.length} {slots.length === 1 ? "pack" : "packs"} chosen • Min. {MIN_BAG_PACKS} packs
               </p>
             </div>
 
-            {/* Visual slots progress meter */}
+            {/* Visual minimum-4 progress meter */}
             <div className="flex flex-col items-end sm:items-start gap-1">
               <div className="flex items-center gap-1">
-                {[...Array(selectedSize)].map((_, i) => (
+                {[...Array(Math.max(MIN_BAG_PACKS, Math.min(slots.length, 12)))].map((_, i) => (
                   <span
                     key={i}
                     className={`w-2.5 h-2.5 rounded-full transition-colors duration-300 ${
@@ -1009,38 +797,16 @@ export default function BuildABoxPage() {
                 ))}
               </div>
               <span className="text-[9px] font-mono font-bold text-[#522C28]/60">
-                {Math.round((slots.length / selectedSize) * 100)}% packed
+                {isBagReady ? `${slots.length} packs ready` : `${slots.length}/${MIN_BAG_PACKS} min`}
               </span>
             </div>
           </div>
 
-          {/* Right Action CTA & Auto-Fill */}
+          {/* Right Action CTA */}
           <div className="flex items-center gap-2 sm:gap-3 w-full sm:w-auto">
-            {!isBoxFull && (
-              <button
-                type="button"
-                onClick={() => {
-                  const defaults = ["peri-peri", "cheddar-cheese", "pink-salt", "raw-makhana"];
-                  setSlots((prev) => {
-                    const next = [...prev];
-                    let i = 0;
-                    while (next.length < selectedSize) {
-                      next.push(defaults[i % defaults.length]);
-                      i++;
-                    }
-                    return next;
-                  });
-                }}
-                className="px-3 sm:px-4 py-2.5 rounded-full bg-[#FFF8EE] hover:bg-[#FFEECB] border border-[#25100E]/20 text-[#25100E] font-black text-xs uppercase tracking-wider transition-all duration-200 cursor-pointer whitespace-nowrap active:scale-95 hidden min-[440px]:inline-flex items-center gap-1"
-                title="Fill remaining slots automatically with best-selling flavours"
-              >
-                <span>⚡ Auto-Fill</span>
-              </button>
-            )}
-
             <button
               onClick={
-                isBoxFull
+                isBagReady
                   ? handleAddBoxToCart
                   : () => {
                       const el = document.getElementById("flavour-picker");
@@ -1048,16 +814,16 @@ export default function BuildABoxPage() {
                     }
               }
               className={`w-full sm:w-auto px-6 sm:px-8 py-2.5 sm:py-3 rounded-full font-black text-xs sm:text-sm uppercase tracking-wider transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer shadow-lg active:scale-95 ${
-                isBoxFull
+                isBagReady
                   ? "bg-[#25100E] text-[#FFCD3C] hover:bg-[#1A0A09] hover:scale-105 ring-2 ring-[#FFCD3C]/70 shadow-[0_6px_20px_rgba(37,16,14,0.35)]"
                   : "bg-[#E53925] text-white hover:bg-[#C92328] hover:scale-102 shadow-[0_4px_16px_rgba(229,57,37,0.3)]"
               }`}
             >
               <ShoppingBag className="w-4 h-4" />
               <span>
-                {isBoxFull
+                {isBagReady
                   ? `Add Custom Bag to Cart • ₹${totalBoxPrice}`
-                  : `Pack ${selectedSize - slots.length} More Pack${selectedSize - slots.length > 1 ? "s" : ""} (₹${totalBoxPrice})`}
+                  : `Add ${MIN_BAG_PACKS - slots.length} More Pack${MIN_BAG_PACKS - slots.length > 1 ? "s" : ""} (Min. ${MIN_BAG_PACKS})`}
               </span>
             </button>
           </div>

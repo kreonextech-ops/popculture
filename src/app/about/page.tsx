@@ -28,11 +28,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 type FounderKey = "nikhil" | "priyaank";
 
-type StoryLine = {
-  words: string[];
-  accentWords?: string[];
-};
-
 type FounderProfile = {
   id: FounderKey;
   name: string;
@@ -42,16 +37,7 @@ type FounderProfile = {
   avatarColor: string;
   badge: string;
   tagline: string;
-  hookLine1: string[];
-  hookLine2: string[];
-  storyLines: StoryLine[];
-  chapters: {
-    number: string;
-    tag: string;
-    title: string;
-    paragraphs: string[];
-    callout?: { title: string; desc: string };
-  }[];
+  storyParagraphs: string[];
   quote: string;
   signoff: string;
 };
@@ -60,164 +46,43 @@ const FOUNDER_DATA: Record<FounderKey, FounderProfile> = {
   nikhil: {
     id: "nikhil",
     name: "Nikhil Raj",
-    role: "Founder & Vision Lead",
+    role: "Co-Founder",
     location: "From Khagaria, Bihar • Based in Siliguri HQ",
     initials: "NR",
     avatarColor: "bg-[#25100E] text-[#FAC537]",
-    badge: "Vision & Brand Strategy",
+    badge: "Co-Founder",
     tagline: "Building a modern snack brand for young India from the ground up.",
-    hookLine1: ["THE", "STORY", "OF"],
-    hookLine2: ["NIKHIL", "RAJ"],
-    storyLines: [
-      {
-        words: ["IT", "BEGAN", "IN", "KHAGARIA,", "BIHAR,"],
-        accentWords: ["KHAGARIA,", "BIHAR,"],
-      },
-      {
-        words: ["WHERE", "BIG", "DREAMS", "DIDN'T", "COME", "WITH", "BIG", "RESOURCES."],
-      },
-      {
-        words: ["IN", "HIS", "FAMILY'S", "TRADE,", "HE", "LEARNED", "FROM", "THE", "GROUND", "UP:"],
-        accentWords: ["GROUND", "UP:"],
-      },
-      {
-        words: ["HONEST", "DEALINGS,", "REAL", "QUALITY,", "AND", "EARNING", "TRUST", "ONE", "CUSTOMER", "AT", "A", "TIME."],
-      },
-      {
-        words: ["BUT", "EVERY", "INDIAN", "SNACK", "SHELF", "HAD", "THE", "SAME", "FLAW:"],
-        accentWords: ["SAME", "FLAW:"],
-      },
-      {
-        words: ["TASTY", "BUT", "DEEP-FRIED", "IN", "PALM", "OIL,", "OR", "HEALTHY", "BUT", "LIFELESS."],
-        accentWords: ["DEEP-FRIED", "LIFELESS."],
-      },
-      {
-        words: ["NOBODY", "WAS", "MAKING", "CLEAN", "SNACKING", "FEEL", "EXCITING,", "BOLD,", "AND", "MODERN."],
-      },
-      {
-        words: ["SO", "WE", "REWROTE", "THE", "STORY", "WITH", "POP", "CULTURE."],
-        accentWords: ["POP", "CULTURE."],
-      },
-      {
-        words: ["MAKING", "SLOW-ROASTED", "LOTUS", "SEEDS", "THE", "DEFAULT", "CLEAN", "CRUNCH", "ACROSS", "INDIA."],
-        accentWords: ["SLOW-ROASTED", "CLEAN", "CRUNCH"],
-      },
+    storyParagraphs: [
+      "Nikhil Raj’s story starts in Khagaria, a small town in Bihar, where big dreams didn’t come with big resources. Growing up, he learned early that value comes from hard work, honest dealings, and showing up every single day.",
+      "He began in the family business, learning the craft from the ground up: how to deal with suppliers, understand customers, manage cash flow, and earn trust one sale at a time. Those years gave him something no classroom could: a deep respect for quality and an instinct for what people actually want.",
+      "But Nikhil felt a pull toward something more. Running a business was one thing. Building a brand people love was another. He kept noticing the same gap on every shelf: snacks were either tasty but unhealthy, or healthy but boring. Nobody was making healthy snacking feel exciting.",
+      "That gap became Pop Culture.",
+      "Pop Culture was built from scratch on a simple belief: healthy snacking should be the coolest thing on your shelf. Every pack is designed to taste great, look bold, and fit naturally into how young India lives, eats, and shares.",
+      "From a small town in Khagaria to building a brand for a new generation, Nikhil’s journey is proof that where you start doesn’t decide where you go. Today, he and his co-founders are on a mission to change how India snacks, one crunchy, guilt-free bite at a time.",
+      "Pop Culture. Snack Smart. Snack Cool.",
     ],
-    chapters: [
-      {
-        number: "01",
-        tag: "ORIGIN & EARLY GRIT",
-        title: "Where You Start Doesn't Decide Where You Go",
-        paragraphs: [
-          "Nikhil Raj’s story starts in Khagaria, a small town in Bihar, where big dreams didn’t come with big resources. Growing up, he learned early that value comes from honest dealings, hard work, and showing up every single day.",
-          "He began in the family business, learning the craft from the ground up: how to deal with suppliers, manage inventory, and earn trust one customer at a time. Those years gave him a deep respect for quality and an instinct for what people actually crave.",
-        ],
-      },
-      {
-        number: "02",
-        tag: "THE TURNING POINT",
-        title: "Tasty But Unhealthy, Or Healthy But Boring",
-        paragraphs: [
-          "Running a business was one thing. Building a brand people genuinely love was another. Nikhil kept noticing the exact same problem on every Indian snack shelf: snacks were either tasty but deep-fried in palm oil, or healthy but completely lifeless.",
-          "Nobody was making clean snacking feel exciting, bold, and modern. That missing link became Pop Culture.",
-        ],
-        callout: {
-          title: "Built on One Simple Conviction",
-          desc: "Healthy snacking should be the coolest thing on your shelf. Every pack is designed to deliver explosive crunch and honest nutrition that fits effortlessly into how young India lives, works, and shares.",
-        },
-      },
-      {
-        number: "03",
-        tag: "THE MISSION",
-        title: "Changing How India Snacks",
-        paragraphs: [
-          "From a small town in Bihar to building a nationwide snack movement, Nikhil’s journey is proof that origin doesn’t cap ambition.",
-          "Today, he and his team are on an uncompromising mission: making hand-sorted, slow-roasted lotus seeds the default choice across India for every desk snack, midnight study session, and weekend road trip.",
-        ],
-      },
-    ],
-    quote: "Healthy snacking doesn’t have to taste like medicine. We made it the coolest crunch in the room.",
-    signoff: "— Nikhil Raj, Founder & Vision Lead",
+    quote: "Pop Culture. Snack Smart. Snack Cool.",
+    signoff: "— Nikhil Raj, Co-Founder",
   },
   priyaank: {
     id: "priyaank",
     name: "Priyaank Sinhal",
-    role: "Co-Founder & Craft Lead",
+    role: "Co-Founder",
     location: "Siliguri Roastery Base",
     initials: "PS",
     avatarColor: "bg-[#D73B3A] text-white",
-    badge: "Craft & Quality Lead",
+    badge: "Co-Founder",
     tagline: "Obsessed with 360° even masala dusting and zero compromises.",
-    hookLine1: ["THE", "CRAFT", "OF"],
-    hookLine2: ["PRIYAANK", "SINHAL"],
-    storyLines: [
-      {
-        words: ["PRIYAANK", "STARTED", "AT", "JUST", "21", "WITH", "AN", "IRON", "CONVICTION:"],
-        accentWords: ["JUST", "21"],
-      },
-      {
-        words: ["BUILD", "SOMETHING", "WORLD-CLASS", "FROM", "THE", "GROUND", "UP."],
-      },
-      {
-        words: ["DOING", "A", "FEW", "THINGS", "EXCEPTIONALLY", "WELL", "BEATS", "DOING", "TWENTY", "HALFWAY."],
-        accentWords: ["EXCEPTIONALLY", "WELL"],
-      },
-      {
-        words: ["IN", "OUR", "SILIGURI", "ROASTERY,", "CRAFT", "IS", "AN", "IRON", "LAW:"],
-        accentWords: ["SILIGURI", "ROASTERY,"],
-      },
-      {
-        words: ["PROPRIETARY", "360°", "EVEN", "SPICE", "DUSTING", "AND", "PERFECT", "AIRY", "CRUNCH."],
-        accentWords: ["360°", "EVEN", "SPICE", "DUSTING"],
-      },
-      {
-        words: ["IF", "A", "BATCH", "HAS", "A", "STICKY", "CLUMP,", "IT", "GETS", "REJECTED", "ON", "THE", "SPOT."],
-        accentWords: ["REJECTED"],
-      },
-      {
-        words: ["ZERO", "PALM", "OIL.", "NEVER", "DEEP-FRIED.", "100%", "HONEST", "INGREDIENTS."],
-        accentWords: ["ZERO", "PALM", "OIL.", "NEVER", "DEEP-FRIED."],
-      },
-      {
-        words: ["EVERY", "PACK", "IS", "PURE", "FOOD", "CRAFTED", "WITH", "GENUINE", "PRIDE", "FOR", "OUR", "FAMILIES."],
-        accentWords: ["PURE", "FOOD", "GENUINE", "PRIDE"],
-      },
+    storyParagraphs: [
+      "Priyaank Sinhal started young. At just 21, while most people his age were still figuring out what to do next, he had already chosen his path: build something of his own.",
+      "What set him apart early on was a refusal to follow the usual playbook. Many founders chase everything at once: more products, more categories, more noise. Priyaank went the other way. He believed that doing a few things exceptionally well beats doing many things halfway. Quality over quantity wasn’t a slogan for him. It was a rule.",
+      "That mindset shows up in the smallest details. From the texture of a snack to the finish on a pack, Priyaank has an eye that catches what others miss, and a standard that doesn’t bend. If something isn’t right, it doesn’t ship. Simple as that.",
+      "And he loves the work. Not the title, not the spotlight, but the daily grind of making a good product better. He’s usually the first one in and the last one thinking about what could be improved.",
+      "As co-founder of Pop Culture, Priyaank is the force behind the craft, making sure every bite lives up to the promise of being the coolest way to snack healthy.",
+      "Pop Culture. Snack Smart. Snack Cool.",
     ],
-    chapters: [
-      {
-        number: "01",
-        tag: "STARTING YOUNG",
-        title: "The 21-Year-Old Catalyst",
-        paragraphs: [
-          "Priyaank Sinhal started young. At just 21, while most people his age were still figuring out their next step, he had already chosen his path: build something world-class of his own.",
-          "What set him apart was an instinct to reject the easy shortcut. While others chased endless product catalogs, Priyaank believed that doing a few things exceptionally well beats doing many things halfway.",
-        ],
-      },
-      {
-        number: "02",
-        tag: "THE UNBENDING STANDARD",
-        title: "Quality Over Quantity Is A Rule, Not A Slogan",
-        paragraphs: [
-          "That mindset shows up in every micro-detail of our product line. From the acoustic resonance of a slow-roasted lotus seed to our proprietary 360° even spice dusting, Priyaank catches what others overlook.",
-          "If a batch doesn't achieve the exact airy crunch or has even a single sticky clump, it gets rejected on the spot. Quality isn’t marketing here — it is an iron law.",
-        ],
-        callout: {
-          title: "The Relentless Daily Grind",
-          desc: "Not the titles, not the spotlight, but the daily craft of roasting, seasoning, and testing until every bite meets our gold standard.",
-        },
-      },
-      {
-        number: "03",
-        tag: "THE PROMISE",
-        title: "Zero Palm Oil. 100% Honest Ingredients.",
-        paragraphs: [
-          "As Co-Founder and Craft Lead, Priyaank ensures every foil pouch carries the hallmark of Siliguri’s finest roasting technology.",
-          "We never blend inferior filler seeds, we never deep-fry, and we never add artificial colourings. Every handful is pure food crafted with genuine pride.",
-        ],
-      },
-    ],
-    quote: "Doing a few things exceptionally well beats doing twenty things halfway. Quality over quantity is our rule.",
-    signoff: "— Priyaank Sinhal, Co-Founder & Craft Lead",
+    quote: "Pop Culture. Snack Smart. Snack Cool.",
+    signoff: "— Priyaank Sinhal, Co-Founder",
   },
 };
 
@@ -268,14 +133,14 @@ export default function AboutPage() {
       ro.observe(container);
       if (container.parentElement) ro.observe(container.parentElement);
 
-      const allLetters = gsap.utils.toArray<HTMLElement>(".story-cascade-letter");
+      const allParagraphs = gsap.utils.toArray<HTMLElement>(".story-line-row");
       const quoteBox = document.querySelector<HTMLElement>(".story-quote-box");
 
-      // Initial state: letters masked below, quote box hidden, scroll container at 0
-      gsap.set(allLetters, { yPercent: 115, scale: 0.92, autoAlpha: 0 });
+      // Initial state: paragraphs hidden slightly below, quote box hidden, scroll container at 0
+      gsap.set(allParagraphs, { y: 18, autoAlpha: 0 });
       gsap.set(scrollContent, { y: 0 });
       if (quoteBox) {
-        gsap.set(quoteBox, { autoAlpha: 0, y: 30, scale: 0.95 });
+        gsap.set(quoteBox, { autoAlpha: 0, y: 24, scale: 0.96 });
       }
 
       // Master Pinned Timeline with scrub (balanced height so Lenis never runs out of scroll)
@@ -283,7 +148,7 @@ export default function AboutPage() {
         scrollTrigger: {
           trigger: container,
           start: "top top",
-          end: "+=2200",
+          end: "+=1800",
           pin: true,
           pinSpacing: true,
           scrub: 0.65,
@@ -298,22 +163,19 @@ export default function AboutPage() {
         },
       });
 
-      const numLines = FOUNDER_DATA[selectedFounder].storyLines.length;
-      const stepDuration = 0.65;
+      const numLines = FOUNDER_DATA[selectedFounder].storyParagraphs.length;
+      const stepDuration = 0.55;
 
-      // Animate each line with the letter-by-letter scrub cascade (all lines stay 100% visible)
       for (let i = 0; i < numLines; i++) {
-        const lineLetters = gsap.utils.toArray<HTMLElement>(`.story-line-${i}-letter`);
-        if (lineLetters.length > 0) {
+        const para = document.querySelector<HTMLElement>(`.story-line-row-${i}`);
+        if (para) {
           masterTl.fromTo(
-            lineLetters,
-            { yPercent: 115, scale: 0.92, autoAlpha: 0 },
+            para,
+            { y: 18, autoAlpha: 0 },
             {
-              yPercent: 0,
-              scale: 1,
+              y: 0,
               autoAlpha: 1,
-              duration: 0.68,
-              stagger: 0.02,
+              duration: 0.5,
               ease: "power2.out",
               force3D: true,
             },
@@ -591,87 +453,42 @@ export default function AboutPage() {
                   : "border-[#522C28]/12 hover:border-[#25100E]/30 hover:shadow-lg"
               }`}
             >
-              {/* Professional Photographic Frame */}
-              <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden bg-gradient-to-b from-[#2E1614] via-[#25100E] to-[#180A09] border border-[#25100E]/15 shadow-inner">
+              {/* Simple Photographic Frame */}
+              <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden bg-gradient-to-b from-[#2E1614] via-[#25100E] to-[#180A09] border border-[#25100E]/15 shadow-inner flex flex-col items-center justify-center">
                 {/* Real Photo (Loads automatically if /about/nikhil.jpg is placed) */}
                 <img
                   src="/about/nikhil.jpg"
-                  alt="Nikhil Raj — Founder &amp; Vision Lead"
-                  className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                  alt="Nikhil Raj — Co-Founder"
+                  className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
                   onError={(e) => {
                     (e.currentTarget as HTMLElement).style.display = "none";
                   }}
                 />
-
-                {/* Editorial Studio Fallback & Viewfinder Overlay */}
-                <div className="absolute inset-0 flex flex-col justify-between p-4 sm:p-5 pointer-events-none select-none">
-                  <div className="flex items-center justify-between">
-                    <span className="px-2.5 py-1 rounded-md bg-white/10 backdrop-blur-md text-[10px] font-mono font-bold tracking-widest text-[#FAC537] border border-white/15 uppercase">
-                      01 / FOUNDER
-                    </span>
-                    <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-black/40 backdrop-blur-sm border border-white/10">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#3CA837] animate-pulse" />
-                      <span className="text-[10px] font-mono text-white/80 tracking-wider">FOUNDER</span>
-                    </div>
-                  </div>
-
-                  {/* Studio Mark & Placeholder */}
-                  <div className="flex flex-col items-center justify-center my-auto py-6">
-                    <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-white/20 flex items-center justify-center bg-white/5 backdrop-blur-sm shadow-inner group-hover:border-[#FAC537]/60 group-hover:scale-105 transition-all duration-300">
-                      <Camera className="w-6 h-6 sm:w-7 sm:h-7 text-white/50 group-hover:text-[#FAC537] transition-colors" />
-                    </div>
-                    <span className="text-white/85 font-display text-base uppercase tracking-wider mt-3">
-                      Nikhil Raj
-                    </span>
-                    <span className="text-white/40 text-[10px] font-mono mt-0.5">
-                      Khagaria Roots
-                    </span>
-                  </div>
-
-                  {/* Bottom Studio Captions */}
-                  <div className="flex items-center justify-between text-[10px] font-mono text-white/70 pt-2.5 border-t border-white/15">
-                    <span>ORIGIN: BIHAR</span>
-                    <span>BASE: SILIGURI HQ</span>
-                  </div>
+                <div className="relative z-10 flex flex-col items-center justify-end h-full w-full p-5 bg-gradient-to-t from-black/75 via-black/15 to-transparent text-center">
+                  <span className="text-[11px] font-bold uppercase tracking-widest text-[#FAC537]">
+                    Co-Founder
+                  </span>
+                  <span className="text-white font-display text-xl sm:text-2xl uppercase tracking-wide mt-0.5">
+                    Nikhil Raj
+                  </span>
                 </div>
-
-                {/* Corner guide crop marks */}
-                <div className="absolute top-2.5 left-2.5 text-white/25 text-xs font-mono pointer-events-none">┌</div>
-                <div className="absolute top-2.5 right-2.5 text-white/25 text-xs font-mono pointer-events-none">┐</div>
-                <div className="absolute bottom-2.5 left-2.5 text-white/25 text-xs font-mono pointer-events-none">└</div>
-                <div className="absolute bottom-2.5 right-2.5 text-white/25 text-xs font-mono pointer-events-none">┘</div>
               </div>
 
-              {/* Founder Information & Bio */}
+              {/* Founder Information */}
               <div className="mt-5 px-1 flex flex-col flex-grow justify-between">
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-display text-2xl sm:text-3xl font-black uppercase text-[#25100E] tracking-tight">
-                      Nikhil Raj
-                    </h3>
-                    <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-[#D73B3A] bg-[#D73B3A]/10 px-2.5 py-0.5 rounded-full border border-[#D73B3A]/20">
-                      Founder
-                    </span>
-                  </div>
-
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#D73B3A] mt-1">
-                    Founder &amp; Vision Lead
-                  </p>
-
-                  <div className="mt-2.5 flex items-center gap-1.5 text-xs text-[#522C28]/70 font-medium">
-                    <MapPin className="w-3.5 h-3.5 text-[#D73B3A] shrink-0" />
-                    <span>From Khagaria, Bihar • Based in Siliguri HQ</span>
-                  </div>
-
-                  <p className="mt-3 text-xs sm:text-sm text-[#522C28]/85 font-medium leading-relaxed">
-                    Learned business from the ground up in Bihar. Passionate about turning clean snacking into the coolest crunch in India.
-                  </p>
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="font-display text-2xl sm:text-3xl font-black uppercase text-[#25100E] tracking-tight">
+                    Nikhil Raj
+                  </h3>
+                  <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-[#855D00] bg-[#FAC537]/20 px-2.5 py-0.5 rounded-full border border-[#FAC537]/40">
+                    Co-Founder
+                  </span>
                 </div>
 
                 {/* Sleek CTA Button */}
-                <div className="mt-6 pt-4 border-t border-[#522C28]/10 flex items-center justify-between">
+                <div className="mt-5 pt-4 border-t border-[#522C28]/10 flex items-center justify-between">
                   <span className="text-xs font-black uppercase tracking-wider text-[#25100E] group-hover:text-[#D73B3A] transition-colors flex items-center gap-1.5">
-                    {selectedFounder === "nikhil" ? "Viewing Story" : "Read Founder Story"}
+                    {selectedFounder === "nikhil" ? "Viewing Story" : "Read Story"}
                     <ArrowRight className={`w-3.5 h-3.5 transition-transform duration-300 ${
                       selectedFounder === "nikhil" ? "rotate-90 text-[#D73B3A]" : "group-hover:translate-x-1"
                     }`} />
@@ -694,87 +511,42 @@ export default function AboutPage() {
                   : "border-[#522C28]/12 hover:border-[#25100E]/30 hover:shadow-lg"
               }`}
             >
-              {/* Professional Photographic Frame */}
-              <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden bg-gradient-to-b from-[#25100E] via-[#1D0C0A] to-[#120504] border border-[#25100E]/15 shadow-inner">
+              {/* Simple Photographic Frame */}
+              <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden bg-gradient-to-b from-[#25100E] via-[#1D0C0A] to-[#120504] border border-[#25100E]/15 shadow-inner flex flex-col items-center justify-center">
                 {/* Real Photo (Loads automatically if /about/priyaank.jpg is placed) */}
                 <img
                   src="/about/priyaank.jpg"
-                  alt="Priyaank Sinhal — Co-Founder &amp; Craft Lead"
-                  className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                  alt="Priyaank Sinhal — Co-Founder"
+                  className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
                   onError={(e) => {
                     (e.currentTarget as HTMLElement).style.display = "none";
                   }}
                 />
-
-                {/* Editorial Studio Fallback & Viewfinder Overlay */}
-                <div className="absolute inset-0 flex flex-col justify-between p-4 sm:p-5 pointer-events-none select-none">
-                  <div className="flex items-center justify-between">
-                    <span className="px-2.5 py-1 rounded-md bg-white/10 backdrop-blur-md text-[10px] font-mono font-bold tracking-widest text-[#FAC537] border border-white/15 uppercase">
-                      02 / CO-FOUNDER
-                    </span>
-                    <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-black/40 backdrop-blur-sm border border-white/10">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#FAC537] animate-pulse" />
-                      <span className="text-[10px] font-mono text-white/80 tracking-wider">CO-FOUNDER</span>
-                    </div>
-                  </div>
-
-                  {/* Studio Mark & Placeholder */}
-                  <div className="flex flex-col items-center justify-center my-auto py-6">
-                    <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-white/20 flex items-center justify-center bg-white/5 backdrop-blur-sm shadow-inner group-hover:border-[#FAC537]/60 group-hover:scale-105 transition-all duration-300">
-                      <Camera className="w-6 h-6 sm:w-7 sm:h-7 text-white/50 group-hover:text-[#FAC537] transition-colors" />
-                    </div>
-                    <span className="text-white/85 font-display text-base uppercase tracking-wider mt-3">
-                      Priyaank Sinhal
-                    </span>
-                    <span className="text-white/40 text-[10px] font-mono mt-0.5">
-                      Craft &amp; Operations
-                    </span>
-                  </div>
-
-                  {/* Bottom Studio Captions */}
-                  <div className="flex items-center justify-between text-[10px] font-mono text-white/70 pt-2.5 border-t border-white/15">
-                    <span>ROLE: CRAFT LEAD</span>
-                    <span>BASE: SILIGURI ROASTERY</span>
-                  </div>
+                <div className="relative z-10 flex flex-col items-center justify-end h-full w-full p-5 bg-gradient-to-t from-black/75 via-black/15 to-transparent text-center">
+                  <span className="text-[11px] font-bold uppercase tracking-widest text-[#FAC537]">
+                    Co-Founder
+                  </span>
+                  <span className="text-white font-display text-xl sm:text-2xl uppercase tracking-wide mt-0.5">
+                    Priyaank Sinhal
+                  </span>
                 </div>
-
-                {/* Corner guide crop marks */}
-                <div className="absolute top-2.5 left-2.5 text-white/25 text-xs font-mono pointer-events-none">┌</div>
-                <div className="absolute top-2.5 right-2.5 text-white/25 text-xs font-mono pointer-events-none">┐</div>
-                <div className="absolute bottom-2.5 left-2.5 text-white/25 text-xs font-mono pointer-events-none">└</div>
-                <div className="absolute bottom-2.5 right-2.5 text-white/25 text-xs font-mono pointer-events-none">┘</div>
               </div>
 
-              {/* Founder Information & Bio */}
+              {/* Founder Information */}
               <div className="mt-5 px-1 flex flex-col flex-grow justify-between">
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-display text-2xl sm:text-3xl font-black uppercase text-[#25100E] tracking-tight">
-                      Priyaank Sinhal
-                    </h3>
-                    <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-[#855D00] bg-[#FAC537]/20 px-2.5 py-0.5 rounded-full border border-[#FAC537]/40">
-                      Co-Founder
-                    </span>
-                  </div>
-
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#E53925] mt-1">
-                    Co-Founder &amp; Craft Lead
-                  </p>
-
-                  <div className="mt-2.5 flex items-center gap-1.5 text-xs text-[#522C28]/70 font-medium">
-                    <Sparkle className="w-3.5 h-3.5 text-[#FAC537] shrink-0" />
-                    <span>Craft Obsession • Siliguri Roastery Base</span>
-                  </div>
-
-                  <p className="mt-3 text-xs sm:text-sm text-[#522C28]/85 font-medium leading-relaxed">
-                    Doing a few things exceptionally well beats doing twenty halfway. The guardian of 360° even spice dusting and zero-compromise roasting.
-                  </p>
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="font-display text-2xl sm:text-3xl font-black uppercase text-[#25100E] tracking-tight">
+                    Priyaank Sinhal
+                  </h3>
+                  <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-[#855D00] bg-[#FAC537]/20 px-2.5 py-0.5 rounded-full border border-[#FAC537]/40">
+                    Co-Founder
+                  </span>
                 </div>
 
                 {/* Sleek CTA Button */}
-                <div className="mt-6 pt-4 border-t border-[#522C28]/10 flex items-center justify-between">
+                <div className="mt-5 pt-4 border-t border-[#522C28]/10 flex items-center justify-between">
                   <span className="text-xs font-black uppercase tracking-wider text-[#25100E] group-hover:text-[#D73B3A] transition-colors flex items-center gap-1.5">
-                    {selectedFounder === "priyaank" ? "Viewing Story" : "Read Founder Story"}
+                    {selectedFounder === "priyaank" ? "Viewing Story" : "Read Story"}
                     <ArrowRight className={`w-3.5 h-3.5 transition-transform duration-300 ${
                       selectedFounder === "priyaank" ? "rotate-90 text-[#D73B3A]" : "group-hover:translate-x-1"
                     }`} />
@@ -849,32 +621,16 @@ export default function AboutPage() {
                 </h2>
               </div>
 
-              {/* The Story Lines (Letter-by-Letter cascade, dynamically wrapping to screen width) */}
-              <div className="space-y-3 sm:space-y-4 font-display uppercase tracking-tight text-left w-full">
-                {activeData.storyLines.map((line, lineIdx) => (
-                  <div
+              {/* Verbatim Founder Story Paragraphs */}
+              <div className="space-y-3.5 sm:space-y-4 text-left w-full max-w-3xl">
+                {activeData.storyParagraphs.map((paragraph, lineIdx) => (
+                  <p
                     key={lineIdx}
                     id={`story-line-row-${lineIdx}`}
-                    className={`story-line-row story-line-row-${lineIdx} flex flex-wrap items-center justify-start leading-[1.2] text-[17px] min-[400px]:text-[20px] sm:text-[24px] md:text-[28px] lg:text-[32px] xl:text-[34px] w-full will-change-transform`}
+                    className={`story-line-row story-line-row-${lineIdx} font-sans text-sm sm:text-base md:text-lg leading-relaxed text-[#25100E] font-medium will-change-transform`}
                   >
-                    {line.words.map((word, wIdx) => {
-                      const isAccent = line.accentWords?.includes(word);
-                      return (
-                        <span key={`${word}-${wIdx}`} className="inline-flex overflow-hidden py-0.5 -my-0.5 mr-[0.24em]">
-                          {word.split("").map((letter, lIdx) => (
-                            <span
-                              key={`${word}-${lIdx}`}
-                              className={`story-cascade-letter story-line-${lineIdx}-letter font-display inline-block will-change-transform ${
-                                isAccent ? "text-[#D73B3A]" : "text-[#25100E]"
-                              }`}
-                            >
-                              {letter}
-                            </span>
-                          ))}
-                        </span>
-                      );
-                    })}
-                  </div>
+                    {paragraph}
+                  </p>
                 ))}
               </div>
 

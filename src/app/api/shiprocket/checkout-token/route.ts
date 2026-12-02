@@ -261,7 +261,7 @@ export async function POST(req: Request) {
     phone: customer.phone || currentUser?.phone || "9999999999",
     email: customer.email || currentUser?.email || "guest@popculture.in",
     shipping_plan: "Express",
-    shipping_charges: 0,
+    shipping_charges: payableAmount >= 699 ? 0 : 80,
     subtotal_price: computedSubtotal,
     coupon_codes: validatedCouponCode ? [validatedCouponCode] : [],
     coupon_discount: couponDiscount,

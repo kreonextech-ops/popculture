@@ -185,10 +185,13 @@ export default function ShopPage() {
     setTimeout(() => setToastMessage(null), 2500);
   };
 
+  const FLAVOUR_ORDER = ["peri-peri", "cheddar-cheese", "cream-and-onion", "pink-salt", "raw-makhana"];
   const sortedProducts = [...productList].sort((a, b) => {
     if (sortBy === "price-asc") return a.pricing.single.price - b.pricing.single.price;
     if (sortBy === "price-desc") return b.pricing.single.price - a.pricing.single.price;
-    return 0;
+    const ia = FLAVOUR_ORDER.indexOf(a.slug);
+    const ib = FLAVOUR_ORDER.indexOf(b.slug);
+    return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
   });
 
   const sortedCombos = [...comboList].sort((a, b) => {
@@ -329,38 +332,11 @@ export default function ShopPage() {
       <section className="sticky top-0 z-30 bg-[#FFF8EE]/95 backdrop-blur-md border-b border-[#522C28]/10 py-3 sm:py-4 transition-[box-shadow] duration-300">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
           
-          {/* Category Tabs */}
+          {/* Category Badge */}
           <div className="inline-flex items-center p-1 rounded-full bg-white border border-[#522C28]/15 shadow-xs w-full sm:w-auto justify-center">
-            <button
-              onClick={() => setActiveFilter("all")}
-              className={`px-4 sm:px-5 py-1.5 rounded-full text-xs font-black uppercase tracking-wider transition-[transform,background-color,color,box-shadow] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-95 cursor-pointer ${
-                activeFilter === "all"
-                  ? "bg-[#25100E] text-[#FAC537] shadow-xs"
-                  : "text-[#522C28] hover:text-[#25100E] hover:bg-[#FFF3E3]"
-              }`}
-            >
-              All Items ({productList.length + comboList.length})
-            </button>
-            <button
-              onClick={() => setActiveFilter("flavours")}
-              className={`px-4 sm:px-5 py-1.5 rounded-full text-xs font-black uppercase tracking-wider transition-[transform,background-color,color,box-shadow] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-95 cursor-pointer ${
-                activeFilter === "flavours"
-                  ? "bg-[#25100E] text-[#FAC537] shadow-xs"
-                  : "text-[#522C28] hover:text-[#25100E] hover:bg-[#FFF3E3]"
-              }`}
-            >
-              Flavours ({productList.length})
-            </button>
-            <button
-              onClick={() => setActiveFilter("combos")}
-              className={`px-4 sm:px-5 py-1.5 rounded-full text-xs font-black uppercase tracking-wider transition-[transform,background-color,color,box-shadow] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-95 cursor-pointer ${
-                activeFilter === "combos"
-                  ? "bg-[#25100E] text-[#FAC537] shadow-xs"
-                  : "text-[#522C28] hover:text-[#25100E] hover:bg-[#FFF3E3]"
-              }`}
-            >
-              Combos & Bundles ({comboList.length})
-            </button>
+            <span className="px-4 sm:px-5 py-1.5 rounded-full text-xs font-black uppercase tracking-wider bg-[#25100E] text-[#FAC537] shadow-xs">
+              All Flavours ({productList.length})
+            </span>
           </div>
 
           {/* Results Summary + Sort Selector */}
@@ -368,11 +344,7 @@ export default function ShopPage() {
             <span>
               Showing{" "}
               <span className="font-black text-[#25100E]">
-                {activeFilter === "all"
-                  ? sortedProducts.length + sortedCombos.length
-                  : activeFilter === "flavours"
-                  ? sortedProducts.length
-                  : sortedCombos.length}
+                {sortedProducts.length}
               </span>{" "}
               tasty picks
             </span>
@@ -398,203 +370,6 @@ export default function ShopPage() {
           ========================================================================= */}
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
         
-        {/* SECTION 1: COMBOS & VALUE BUNDLES (Shown if "all" or "combos") */}
-        {(activeFilter === "all" || activeFilter === "combos") && (
-          <section className="mb-14 sm:mb-20 rounded-3xl p-6 sm:p-8 md:p-10 bg-gradient-to-br from-[#FFF5DE] via-[#FFF8EE] to-[#FFEEC4] border-2 sm:border-3 border-[#FAC537]/60 shadow-xl relative overflow-hidden">
-            {/* Ambient Lighting & Texture */}
-            <div className="absolute top-0 right-0 w-80 h-80 rounded-full bg-[#FAC537]/25 blur-3xl pointer-events-none -mr-16 -mt-16" />
-            <div className="absolute bottom-0 left-0 w-64 h-64 rounded-full bg-[#D73B3A]/10 blur-2xl pointer-events-none -ml-16 -mb-16" />
-
-            <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between mb-8 pb-3 border-b border-[#522C28]/15 gap-3">
-              <div>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D73B3A] text-white text-[11px] font-black uppercase tracking-widest mb-2 shadow-xs">
-                  <span>🎁</span>
-                  <span>VALUE BUNDLES & SAVINGS</span>
-                </span>
-                <h2 className="font-display text-2xl sm:text-4xl font-black uppercase text-[#25100E] mt-0.5 tracking-tight">
-                  Combos & Variety Bundles
-                </h2>
-              </div>
-            </div>
-
-            <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-              {sortedCombos.map((combo) => (
-                <div
-                  key={combo.slug}
-                  onClick={(e) => {
-                    if ((e.target as HTMLElement).closest("button, a")) return;
-                    recordFlavourClick(combo.slug);
-                    router.push(`/product/${combo.slug}`);
-                  }}
-                  className="rounded-3xl bg-white border-2 border-[#522C28]/15 shadow-md hover:shadow-2xl transition-[transform,box-shadow] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col justify-between overflow-hidden group hover:-translate-y-1.5 will-change-transform cursor-pointer"
-                >
-                  {/* Top Badge Strip */}
-                  <div className="p-5 pb-0 flex items-start justify-between relative z-20">
-                    <div className="flex items-center gap-2">
-                      <span className="px-3 py-1 rounded-full bg-[#FFF8EE] text-[#25100E] text-[11px] font-black uppercase tracking-wider border border-[#25100E]/15">
-                        {combo.badge}
-                      </span>
-                      {combo.savingsBadge && (
-                        <span className="px-2.5 py-0.5 rounded-full bg-[#D73B3A] text-white text-[10px] font-black uppercase tracking-wider shadow-xs">
-                          {combo.savingsBadge}
-                        </span>
-                      )}
-                    </div>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        void toggleFavorite(combo.slug);
-                      }}
-                      className="p-1.5 rounded-full bg-[#FFF8EE] border border-[#522C28]/15 hover:border-[#D73B3A] text-[#522C28] hover:text-[#D73B3A] transition-colors cursor-pointer"
-                      title={isFavorite(combo.slug) ? "Remove from favorites" : "Save to favorites"}
-                    >
-                      <Heart
-                        className={`w-4 h-4 ${
-                          isFavorite(combo.slug) ? "fill-[#D73B3A] text-[#D73B3A]" : ""
-                        }`}
-                      />
-                    </button>
-                  </div>
-
-                  {/* Packet Showcase Image Stage with Responsive Background Wave Layer (Mobile + Desktop) */}
-                  <Link
-                    href={`/product/${combo.slug}`}
-                    onClick={() => recordFlavourClick(combo.slug)}
-                    className="relative h-56 sm:h-64 flex items-center justify-center p-4 my-2 overflow-hidden rounded-2xl mx-4 cursor-pointer group/stage block"
-                  >
-                    {/* Responsive Flavour Background Wave Layer (Mobile + Desktop) */}
-                    {combo.bgSvg && (
-                      <div className="absolute inset-0 w-full h-full overflow-hidden">
-                        <picture>
-                          {combo.bgMobileSvg && (
-                            <source
-                              media="(max-width: 640px)"
-                              srcSet={combo.bgMobileSvg}
-                            />
-                          )}
-                          <img
-                            src={combo.bgSvg}
-                            alt={`${combo.name} background`}
-                            className="w-full h-full object-cover opacity-90 transition-transform duration-700 ease-out group-hover:scale-105"
-                          />
-                        </picture>
-                        {/* Soft ambient gradient overlay */}
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-black/10 pointer-events-none" />
-                      </div>
-                    )}
-
-                    <div
-                      style={{ backgroundColor: combo.themeColor }}
-                      className="absolute inset-8 rounded-full opacity-35 blur-2xl group-hover:opacity-50 transition-opacity"
-                    />
-
-                    {/* Accurate Bundle Showcase */}
-                    <div className="relative z-10 flex items-center justify-center h-48 sm:h-56 w-full p-2">
-                      <img
-                        src={combo.packImage}
-                        alt={combo.name}
-                        className="h-full w-auto max-w-[90%] object-contain drop-shadow-[0_15px_30px_rgba(120,40,0,0.25)] group-hover/stage:scale-105 transition-transform duration-300"
-                      />
-                    </div>
-                  </Link>
-
-                  {/* Details & Actions */}
-                  <div className="p-5 sm:p-6 bg-[#FFF8EE]/60 border-t border-[#522C28]/10 flex flex-col flex-1 justify-between">
-                    <div>
-                      <Link href={`/product/${combo.slug}`} onClick={() => recordFlavourClick(combo.slug)}>
-                        <h3 className="font-display text-xl font-black uppercase text-[#25100E] hover:text-[#D73B3A] transition-colors leading-snug">
-                          {combo.name}
-                        </h3>
-                      </Link>
-
-                      <p className="text-xs font-bold text-[#D73B3A] mt-1">
-                        {combo.tagline}
-                      </p>
-
-                      <p className="text-xs text-[#522C28]/80 font-medium mt-2 leading-relaxed line-clamp-2">
-                        {combo.shortDesc}
-                      </p>
-
-                      {/* Included Flavour Pills */}
-                      <div className="mt-3.5 pt-3 border-t border-[#522C28]/10 flex flex-col gap-1">
-                        <span className="text-[10px] font-black uppercase tracking-wider text-[#522C28]/70">
-                          Inside the Box:
-                        </span>
-                        {combo.includedFlavours.map((item, i) => (
-                          <span
-                            key={i}
-                            className="text-[11px] font-bold text-[#25100E] flex items-center gap-1"
-                          >
-                            <span className="text-[#3CA837]">✔</span> {item}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Price & Add to Cart */}
-                    <div className="mt-5 pt-4 border-t border-[#522C28]/15 flex items-center justify-between gap-2">
-                      <div>
-                        <div className="flex items-baseline">
-                          <span className="text-2xl font-black text-[#25100E]">
-                            ₹{combo.price}
-                          </span>
-                        </div>
-                        <span className="text-[10px] text-[#522C28]/70 font-semibold">
-                          {combo.packCountText}
-                        </span>
-                      </div>
-
-                      <div className="flex items-center gap-2">
-                        <button
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleAddToCart({
-                              variantId: combo.variantId,
-                              slug: combo.slug,
-                              name: combo.name,
-                              variantLabel: combo.packCountText,
-                              price: combo.price,
-                              originalPrice: combo.originalPrice,
-                              image: combo.packImage,
-                            });
-                          }}
-                          className="px-4 py-2.5 rounded-full bg-[#25100E] text-[#FAC537] hover:bg-[#1A0A09] font-black text-xs uppercase tracking-wider shadow-sm hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer ring-2 ring-[#FAC537]/50"
-                        >
-                          <Plus className="w-3.5 h-3.5 stroke-[3]" />
-                          <span>Add Box</span>
-                        </button>
-                        <Link
-                          href={`/product/${combo.slug}`}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            recordFlavourClick(combo.slug);
-                          }}
-                          className="px-3 py-2.5 rounded-full bg-white hover:bg-[#FFF8EE] text-[#25100E] border-2 border-[#25100E]/20 hover:border-[#25100E] font-bold text-xs uppercase tracking-wider transition-colors flex items-center gap-1"
-                        >
-                          <span>Details</span>
-                          <ArrowRight className="w-3 h-3" />
-                        </Link>
-                      </div>
-                    </div>
-
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* MID-PAGE INFINITE MARQUEE STRIP (Shown in "all" view to separate Combos & Flavours) */}
-        {activeFilter === "all" && (
-          <div className="my-10 sm:my-14 w-screen relative left-1/2 -translate-x-1/2 overflow-hidden">
-            <InfiniteAssetMarquee text="POP CULTURE" />
-          </div>
-        )}
-
-        {/* SECTION 2: INDIVIDUAL SIGNATURE FLAVOURS (Shown if "all" or "flavours") */}
-        {(activeFilter === "all" || activeFilter === "flavours") && (
           <section className="mb-14 sm:mb-20 rounded-3xl p-6 sm:p-8 md:p-10 bg-gradient-to-br from-[#FFF9F2] via-[#FFF8EE] to-[#FFF1E8] border-2 sm:border-3 border-[#D73B3A]/30 shadow-xl relative overflow-hidden">
             {/* Ambient Lighting */}
             <div className="absolute top-0 right-0 w-80 h-80 rounded-full bg-[#D73B3A]/10 blur-3xl pointer-events-none -mr-16 -mt-16" />
@@ -608,11 +383,11 @@ export default function ShopPage() {
                   <span>✦</span>
                 </span>
                 <h2 className="font-display text-2xl sm:text-4xl font-black uppercase text-[#25100E] mt-0.5 tracking-tight">
-                  Single Flavours & Packs
+                  All Flavours &amp; Packs
                 </h2>
               </div>
               <span className="text-xs font-bold text-[#522C28]/80 bg-white/80 px-3.5 py-1.5 rounded-full border border-[#522C28]/15 shadow-xs self-start sm:self-auto">
-                Pack of 4, 8, or 12 pouches (250g single for Raw Makhana)
+                1 Pouch (55g), Pack of 4, or Pack of 8 (250g for Raw Makhana)
               </span>
             </div>
 
@@ -778,121 +553,6 @@ export default function ShopPage() {
               ))}
             </div>
           </section>
-        )}
-
-        {/* =========================================================================
-            CUSTOM BUNDLE BUILDER TEASER BANNER
-            ========================================================================= */}
-        <section className="mt-16 sm:mt-24 rounded-3xl bg-gradient-to-br from-[#7D1212] via-[#B91C1C] to-[#5A0C0E] text-[#FFF8EE] p-6 sm:p-10 lg:p-12 relative overflow-hidden border-2 sm:border-3 border-[#FAC537] shadow-2xl">
-          {/* Subtle Ambient Lighting and Dot Texture */}
-          <div className="absolute top-0 right-0 w-96 h-96 bg-[#FAC537]/15 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
-          <div className="absolute bottom-0 left-0 w-80 h-80 bg-black/25 rounded-full blur-2xl pointer-events-none -ml-20 -mb-20" />
-          <div
-            className="absolute inset-0 opacity-[0.04] pointer-events-none"
-            style={{
-              backgroundImage:
-                "radial-gradient(circle at 2px 2px, white 1px, transparent 0)",
-              backgroundSize: "24px 24px",
-            }}
-          />
-
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
-            {/* Left Content Column */}
-            <div className="lg:col-span-7 text-center lg:text-left flex flex-col items-center lg:items-start">
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FAC537] text-[#25100E] text-[11px] font-black uppercase tracking-wider shadow-sm mb-4">
-                <Sparkles className="w-3.5 h-3.5 text-[#25100E]" />
-                <span>Build Your Own Crunch Bag</span>
-              </span>
-
-              <h3 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black uppercase text-white leading-tight tracking-tight">
-                Want Custom <span className="text-[#FAC537]">Flavour Ratios?</span>
-              </h3>
-
-              <p className="font-sans text-xs sm:text-sm md:text-base text-white/90 font-medium mt-3 leading-relaxed max-w-lg">
-                Mix and match your favourite pouches in any ratio you love. Handpick 4, 6, or 12 packs into a custom bag—with free delivery on orders ₹699+.
-              </p>
-
-              {/* 3 Value Pillars */}
-              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3 mt-5">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/25 border border-white/15 text-[11px] sm:text-xs font-bold text-white/95">
-                  <span className="text-[#FAC537]">✦</span> Any Flavour Mix
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/25 border border-white/15 text-[11px] sm:text-xs font-bold text-white/95">
-                  <span className="text-[#FAC537]">✦</span> 4, 6, or 12 Packs
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/25 border border-white/15 text-[11px] sm:text-xs font-bold text-white/95">
-                  <span className="text-[#FAC537]">✦</span> Free Delivery ₹699+
-                </span>
-              </div>
-
-              {/* CTAs */}
-              <div className="mt-7 flex flex-wrap gap-3.5 justify-center lg:justify-start w-full sm:w-auto">
-                <Link
-                  href="/build-a-box"
-                  className="px-7 py-3.5 rounded-full bg-[#FAC537] hover:bg-[#FFE07D] text-[#25100E] font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg hover:shadow-xl hover:scale-102 active:scale-98 transition-all inline-flex items-center justify-center gap-2 group w-full sm:w-auto"
-                >
-                  <span>Build Your Bag</span>
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </Link>
-                <button
-                  onClick={() => {
-                    setActiveFilter("combos");
-                    window.scrollTo({ top: 380, behavior: "smooth" });
-                  }}
-                  className="px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm uppercase tracking-wider border border-white/25 hover:border-white/50 backdrop-blur-xs transition-all inline-flex items-center justify-center gap-2 cursor-pointer w-full sm:w-auto"
-                >
-                  <Gift className="w-4 h-4 text-[#FAC537]" />
-                  <span>View Pre-Made Combos</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Right Visual Column: Balanced 4-Flavour Fan Cluster */}
-            <div className="lg:col-span-5 relative flex items-center justify-center pt-4 lg:pt-0">
-              {/* Warm Backlight Halo */}
-              <div className="absolute inset-0 m-auto w-52 sm:w-64 h-52 sm:h-64 bg-[#FAC537]/20 rounded-full blur-2xl pointer-events-none" />
-
-              {/* 4 Balanced Pouches */}
-              <div className="relative flex items-end justify-center h-48 sm:h-56 lg:h-64 w-full max-w-sm sm:max-w-md">
-                {/* 1. Cheddar Cheese */}
-                <div className="relative -mr-6 sm:-mr-8 z-10 -rotate-12 transition-transform duration-300 hover:scale-110 hover:z-40">
-                  <img
-                    src="/packets/cheddar-cheese.png"
-                    alt="Cheddar Cheese"
-                    className="h-32 sm:h-40 lg:h-48 w-auto object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.45)]"
-                  />
-                </div>
-
-                {/* 2. Peri Peri */}
-                <div className="relative -mr-5 sm:-mr-7 z-20 -rotate-4 -translate-y-2 transition-transform duration-300 hover:scale-110 hover:z-40">
-                  <img
-                    src="/packets/peri-peri.png"
-                    alt="Peri Peri"
-                    className="h-36 sm:h-44 lg:h-52 w-auto object-contain drop-shadow-[0_16px_28px_rgba(0,0,0,0.5)]"
-                  />
-                </div>
-
-                {/* 3. Cream & Onion */}
-                <div className="relative -mr-5 sm:-mr-7 z-30 rotate-3 -translate-y-2.5 transition-transform duration-300 hover:scale-110 hover:z-40">
-                  <img
-                    src="/packets/cream-n-onion.png"
-                    alt="Cream & Onion"
-                    className="h-36 sm:h-44 lg:h-52 w-auto object-contain drop-shadow-[0_16px_28px_rgba(0,0,0,0.5)]"
-                  />
-                </div>
-
-                {/* 4. Himalayan Pink Salt */}
-                <div className="relative z-10 rotate-12 transition-transform duration-300 hover:scale-110 hover:z-40">
-                  <img
-                    src="/packets/himalayan-salt.png"
-                    alt="Himalayan Pink Salt"
-                    className="h-32 sm:h-40 lg:h-48 w-auto object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.45)]"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
 
       </main>
 

@@ -503,11 +503,11 @@ export default function Navbar() {
             </Link>
           )}
 
-          {/* Cart Button (Desktop Only) */}
+          {/* Cart Button (Visible on Mobile & Desktop) */}
           <button
             type="button"
             onClick={openCart}
-            className={`hidden md:inline-flex relative px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-full transition-[transform,background-color,box-shadow] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-105 active:scale-95 shadow-sm cursor-pointer items-center gap-1.5 ${t.cartBtn}`}
+            className={`inline-flex relative px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-full transition-[transform,background-color,box-shadow] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-105 active:scale-95 shadow-sm cursor-pointer items-center gap-1.5 shrink-0 ${t.cartBtn}`}
             aria-label="Open Cart"
           >
             <ShoppingBag className="w-3.5 h-3.5 stroke-[2.5]" />

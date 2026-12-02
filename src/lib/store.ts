@@ -196,6 +196,19 @@ export interface StoreGameRun {
   createdAt: string;
 }
 
+export interface StoreReview {
+  id: string;
+  productSlug: string;
+  userId: string;
+  userName: string;
+  rating: number;
+  title: string;
+  comment: string;
+  images: string[];
+  verifiedPurchase?: boolean;
+  createdAt: string;
+}
+
 export interface StoreData {
   products: StoreProduct[];
   collections: StoreCollection[];
@@ -206,6 +219,7 @@ export interface StoreData {
   users: StoreUser[];
   coupons: StoreCoupon[];
   gameRuns: StoreGameRun[];
+  reviews?: StoreReview[];
   flavourClicks?: Record<string, number>; // Global analytics of flavour/product interest
 }
 
@@ -398,6 +412,7 @@ function buildSeedStore(): StoreData {
     users: [],
     coupons: [],
     gameRuns: [],
+    reviews: [],
   };
 }
 
@@ -414,6 +429,7 @@ export function readStore(): StoreData {
     if (!Array.isArray(parsed.users)) parsed.users = [];
     if (!Array.isArray(parsed.coupons)) parsed.coupons = seed.coupons;
     if (!Array.isArray(parsed.gameRuns)) parsed.gameRuns = [];
+    if (!Array.isArray(parsed.reviews)) parsed.reviews = [];
     // Prioritize process.env variables (e.g. from Vercel Production Environment)
     if (process.env.SHIPROCKET_API_KEY) {
       parsed.settings.apiKey = process.env.SHIPROCKET_API_KEY.trim();

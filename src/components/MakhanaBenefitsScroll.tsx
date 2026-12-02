@@ -1,1233 +1,385 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   WheatOff,
-  Sparkles,
   ShieldCheck,
   Check,
   X,
-  Feather,
   Zap,
   Heart,
   Droplets,
   Leaf,
-  Sun,
   Shield,
+  Award,
+  MapPin,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 
-type WordSegment = {
-  text: string;
-  accent?: boolean;
-};
-
-type BenefitCopyProps = {
-  wordClass: string;
-  compareWordClass: string;
-  chipClass: string;
-  inItemClass: string;
-  outItemClass: string;
-  tagRef: React.RefObject<HTMLDivElement>;
-  tagBgClass: string;
-  tagIcon: React.ReactNode;
-  tagText: string;
-  headlineLine1: WordSegment[];
-  headlineLine2: WordSegment[];
-  propsList: { icon: React.ReactNode; label: string }[];
-  compareBoxRef: React.RefObject<HTMLDivElement>;
-  compareWords: WordSegment[];
-  whatsInRef: React.RefObject<HTMLDivElement>;
-  whatsInList: string[];
-  whatsNotRef: React.RefObject<HTMLDivElement>;
-  whatsNotList: string[];
-};
-
-function BenefitCopyColumn({
-  wordClass,
-  compareWordClass,
-  chipClass,
-  inItemClass,
-  outItemClass,
-  tagRef,
-  tagBgClass,
-  tagIcon,
-  tagText,
-  headlineLine1,
-  headlineLine2,
-  propsList,
-  compareBoxRef,
-  compareWords,
-  whatsInRef,
-  whatsInList,
-  whatsNotRef,
-  whatsNotList,
-}: BenefitCopyProps) {
-  return (
-    <div className="w-full md:flex-1 flex flex-col items-center md:items-start text-center md:text-left">
-      <div ref={tagRef} className="mb-1.5 sm:mb-2">
-        <span
-          className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] sm:text-xs font-black uppercase tracking-wider border ${tagBgClass}`}
-        >
-          {tagIcon}
-          <span>{tagText}</span>
-        </span>
-      </div>
-
-      <h3 className="font-display uppercase tracking-tight leading-[1.06]">
-        <span className="inline-flex flex-wrap items-center justify-center md:justify-start gap-x-1.5 min-[400px]:gap-x-2 sm:gap-x-2.5 text-[#522C28] text-[20px] min-[400px]:text-[24px] sm:text-[34px] md:text-[38px] lg:text-[44px]">
-          {headlineLine1.map((w, idx) => (
-            <span key={`${w.text}-${idx}`} className="inline-block overflow-hidden py-1 -my-1">
-              <span
-                className={`${wordClass} font-display inline-block will-change-transform ${
-                  w.accent ? "text-[#D73B3A]" : ""
-                }`}
-              >
-                {w.text}
-              </span>
-            </span>
-          ))}
-        </span>
-        <span className="block" />
-        <span className="inline-flex flex-wrap items-center justify-center md:justify-start gap-x-1.5 min-[400px]:gap-x-2 sm:gap-x-2.5 text-[#D73B3A] text-[20px] min-[400px]:text-[24px] sm:text-[34px] md:text-[38px] lg:text-[44px]">
-          {headlineLine2.map((w, idx) => (
-            <span key={`${w.text}-${idx}`} className="inline-block overflow-hidden py-1 -my-1">
-              <span
-                className={`${wordClass} font-display inline-block will-change-transform ${
-                  w.accent === false ? "text-[#522C28]" : ""
-                }`}
-              >
-                {w.text}
-              </span>
-            </span>
-          ))}
-        </span>
-      </h3>
-
-      <div className="mt-1.5 sm:mt-2.5 flex flex-wrap items-center justify-center md:justify-start gap-1 min-[400px]:gap-1.5 sm:gap-2">
-        {propsList.map((prop) => (
-          <span
-            key={prop.label}
-            className={`${chipClass} inline-flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-[#FFF8EE]/90 border border-[#522C28]/15 text-[#522C28] text-[9.5px] min-[400px]:text-[10px] sm:text-xs font-extrabold uppercase tracking-wide`}
-          >
-            {prop.icon}
-            {prop.label}
-          </span>
-        ))}
-      </div>
-
-      <div ref={compareBoxRef} className="mt-2 sm:mt-3.5 w-full max-w-xl">
-        <div className="font-display uppercase tracking-tight leading-[1.06] mb-1.5 sm:mb-2">
-          <span className="inline-flex flex-wrap items-center justify-center md:justify-start gap-x-1.5 sm:gap-x-2 text-[#522C28] text-[15px] min-[400px]:text-[18px] sm:text-[24px] md:text-[27px]">
-            {compareWords.map((w, idx) => (
-              <span key={`${w.text}-${idx}`} className="inline-block overflow-hidden py-0.5 -my-0.5">
-                <span
-                  className={`${compareWordClass} font-display inline-block will-change-transform ${
-                    w.accent ? "text-[#D73B3A]" : ""
-                  }`}
-                >
-                  {w.text}
-                </span>
-              </span>
-            ))}
-          </span>
-        </div>
-
-        <div className="grid grid-cols-2 gap-1.5 min-[400px]:gap-2 sm:gap-3 text-left">
-          <div
-            ref={whatsInRef}
-            className="rounded-xl sm:rounded-2xl border border-[#3CA837]/30 bg-[#FFF8EE]/85 backdrop-blur-[2px] px-2.5 py-1.5 sm:px-3.5 sm:py-2.5"
-          >
-            <p className="text-[9.5px] sm:text-[11px] font-black uppercase tracking-wider text-[#236B20] mb-0.5 sm:mb-1">
-              What&apos;s In
-            </p>
-            <ul className="space-y-0.5 text-[10px] min-[400px]:text-[11px] sm:text-xs font-bold text-[#522C28] leading-snug">
-              {whatsInList.map((item) => (
-                <li key={item} className={`${inItemClass} flex items-center gap-1 sm:gap-1.5`}>
-                  <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#3CA837] shrink-0 stroke-[3]" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div
-            ref={whatsNotRef}
-            className="rounded-xl sm:rounded-2xl border border-[#D73B3A]/25 bg-[#FFF8EE]/85 backdrop-blur-[2px] px-2.5 py-1.5 sm:px-3.5 sm:py-2.5"
-          >
-            <p className="text-[9.5px] sm:text-[11px] font-black uppercase tracking-wider text-[#D73B3A] mb-0.5 sm:mb-1">
-              What&apos;s Not
-            </p>
-            <ul className="space-y-0.5 text-[10px] min-[400px]:text-[11px] sm:text-xs font-bold text-[#522C28] leading-snug">
-              {whatsNotList.map((item) => (
-                <li key={item} className={`${outItemClass} flex items-center gap-1 sm:gap-1.5`}>
-                  <X className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#D73B3A] shrink-0 stroke-[3]" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
+const SLIDE_TABS = [
+  { id: "makhana-showcase", label: "01 Pure Makhana" },
+  { id: "makhana-benefits", label: "02 All Benefits" },
+  { id: "five-sutta", label: "03 5-Sutta Jumbo" },
+];
 
 export default function MakhanaBenefitsScroll() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const pinSectionRef = useRef<HTMLDivElement>(null);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [touchStartX, setTouchStartX] = useState<number | null>(null);
 
-  // Beat 1: Intro Heading
-  const introLine1OutRef = useRef<HTMLSpanElement>(null);
-  const introLine2OutRef = useRef<HTMLSpanElement>(null);
-
-  // Beat 2: 100% Gluten-Free + Clean HTML Fulcrum Seesaw (Zero svgOrigin!)
-  const beat2StageRef = useRef<HTMLDivElement>(null);
-  const beat2PropsFloatRef = useRef<HTMLDivElement>(null);
-  const seesawBaseRef = useRef<HTMLDivElement>(null);
-  const seesawBeamRef = useRef<HTMLDivElement>(null);
-  const seesawPlankRef = useRef<HTMLDivElement>(null);
-  const leftSeatRef = useRef<HTMLDivElement>(null);
-  const cloudDropRef = useRef<HTMLDivElement>(null);
-  const rightSeatRef = useRef<HTMLDivElement>(null);
-  const beat2MakhanaSpinRef = useRef<HTMLImageElement>(null);
-  const beat2TagRef = useRef<HTMLDivElement>(null);
-  const beat2CompareBoxRef = useRef<HTMLDivElement>(null);
-  const beat2InRef = useRef<HTMLDivElement>(null);
-  const beat2NotRef = useRef<HTMLDivElement>(null);
-
-  // Beat 4: Heart Health + Strictly Bounded HTML Mineral Monitor Card (Benefit 02)
-  const beat4StageRef = useRef<HTMLDivElement>(null);
-  const beat4PropsFloatRef = useRef<HTMLDivElement>(null);
-  const beat4MakhanaDropRef = useRef<HTMLDivElement>(null);
-  const beat4MakhanaSpinRef = useRef<HTMLImageElement>(null);
-  const heartMeterWrapRef = useRef<HTMLDivElement>(null);
-  const ekgPathRef = useRef<SVGPathElement>(null);
-  const barKRef = useRef<HTMLDivElement>(null);
-  const barMgRef = useRef<HTMLDivElement>(null);
-  const beat4TagRef = useRef<HTMLDivElement>(null);
-  const beat4CompareBoxRef = useRef<HTMLDivElement>(null);
-  const beat4InRef = useRef<HTMLDivElement>(null);
-  const beat4NotRef = useRef<HTMLDivElement>(null);
-
-  // Beat 5: Anti-Aging Antioxidants + Bounded Aura Ring & Crest Badge
-  const beat5StageRef = useRef<HTMLDivElement>(null);
-  const beat5PropsFloatRef = useRef<HTMLDivElement>(null);
-  const beat5MakhanaDropRef = useRef<HTMLDivElement>(null);
-  const beat5MakhanaSpinRef = useRef<HTMLImageElement>(null);
-  const shieldWrapRef = useRef<HTMLDivElement>(null);
-  const shieldRingRef = useRef<SVGCircleElement>(null);
-  const shieldBadgeRef = useRef<HTMLDivElement>(null);
-  const beat5TagRef = useRef<HTMLDivElement>(null);
-  const beat5CompareBoxRef = useRef<HTMLDivElement>(null);
-  const beat5InRef = useRef<HTMLDivElement>(null);
-  const beat5NotRef = useRef<HTMLDivElement>(null);
-
-  // Promise Beat (Before Finale Flavours): Genuine 5 Sutta Quality Commitment
-  const promiseStageRef = useRef<HTMLDivElement>(null);
-  const promiseMakhanaDropRef = useRef<HTMLDivElement>(null);
-  const promiseMakhanaSpinRef = useRef<HTMLImageElement>(null);
-  const promiseRingRef = useRef<HTMLDivElement>(null);
-  const promiseSealRef = useRef<HTMLDivElement>(null);
-  const promiseTagRef = useRef<HTMLDivElement>(null);
-  const promiseQuoteRef = useRef<HTMLDivElement>(null);
+  const slideStageRef = useRef<HTMLDivElement>(null);
+  const rotatingMakhanaRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    gsap.registerPlugin(ScrollTrigger);
-    ScrollTrigger.config({ ignoreMobileResize: true });
+    if (isPaused) return;
+    const timer = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % SLIDE_TABS.length);
+    }, 6500);
+    return () => clearInterval(timer);
+  }, [isPaused]);
 
-    const bindLenis = () => {
-      const lenis = window.__lenis;
-      if (lenis) {
-        lenis.on("scroll", ScrollTrigger.update);
-        return () => lenis.off("scroll", ScrollTrigger.update);
-      }
-      return undefined;
-    };
-
-    let unbindLenis = bindLenis();
-    const onLenisReady = () => {
-      unbindLenis?.();
-      unbindLenis = bindLenis();
-    };
-    if (!unbindLenis) {
-      window.addEventListener("lenis:ready", onLenisReady);
-    }
-
-    const container = containerRef.current;
-    const pinSection = pinSectionRef.current;
-    if (!container || !pinSection) return;
+  // GSAP animations for the active slide
+  useEffect(() => {
+    const stage = slideStageRef.current;
+    if (!stage) return;
 
     const ctx = gsap.context(() => {
-      const introWords = gsap.utils.toArray<HTMLElement>(".scroll-intro-word-in");
-      const introExitLines = [introLine1OutRef.current, introLine2OutRef.current].filter(
-        Boolean
-      ) as HTMLSpanElement[];
-
-      const qBeat = (n: number) => ({
-        words: gsap.utils.toArray<HTMLElement>(`.beat${n}-word-in`),
-        compareWords: gsap.utils.toArray<HTMLElement>(`.beat${n}-compare-word-in`),
-        chips: gsap.utils.toArray<HTMLElement>(`.beat${n}-prop-chip`),
-        inItems: gsap.utils.toArray<HTMLElement>(`.beat${n}-in-item`),
-        outItems: gsap.utils.toArray<HTMLElement>(`.beat${n}-out-item`),
-      });
-
-      const b2 = qBeat(2);
-      const b4 = qBeat(4);
-      const b5 = qBeat(5);
-      const promiseWords = gsap.utils.toArray<HTMLElement>(".promise-word-in");
-      const promisePills = gsap.utils.toArray<HTMLElement>(".promise-pill");
-
-      // =====================================================================
-      // 1. Initialize Clean Hidden States
-      // =====================================================================
-      gsap.set(introWords, { yPercent: 115, scale: 0.92, autoAlpha: 0 });
-
-      [
-        beat2StageRef.current,
-        beat4StageRef.current,
-        beat5StageRef.current,
-        promiseStageRef.current,
-      ].forEach((el) => {
-        if (el) gsap.set(el, { autoAlpha: 0, y: 0 });
-      });
-
-      // --- Promise Beat Initial States ---
-      if (promiseMakhanaDropRef.current) {
-        gsap.set(promiseMakhanaDropRef.current, { y: -180, scale: 0.9, autoAlpha: 0 });
-      }
-      if (promiseMakhanaSpinRef.current) gsap.set(promiseMakhanaSpinRef.current, { rotation: -200 });
-      if (promiseRingRef.current) gsap.set(promiseRingRef.current, { autoAlpha: 0, scale: 0.84 });
-      if (promiseSealRef.current) gsap.set(promiseSealRef.current, { autoAlpha: 0, y: 12, scale: 0.85 });
-      if (promiseTagRef.current) gsap.set(promiseTagRef.current, { autoAlpha: 0, y: 16, scale: 0.92 });
-      gsap.set(promiseWords, { yPercent: 115, scale: 0.92, autoAlpha: 0 });
-      gsap.set(promisePills, { autoAlpha: 0, y: 12, scale: 0.9 });
-      if (promiseQuoteRef.current) gsap.set(promiseQuoteRef.current, { autoAlpha: 0, y: 20 });
-
-      // --- Beat 2: Clean HTML Fulcrum Seesaw Initial States ---
-      if (seesawBaseRef.current) gsap.set(seesawBaseRef.current, { autoAlpha: 0, y: 24 });
-      if (seesawPlankRef.current) gsap.set(seesawPlankRef.current, { autoAlpha: 0 });
-      if (seesawBeamRef.current) gsap.set(seesawBeamRef.current, { rotation: 0, transformOrigin: "50% 50%" });
-      if (leftSeatRef.current) gsap.set(leftSeatRef.current, { rotation: 0, transformOrigin: "50% 100%" });
-      if (cloudDropRef.current) gsap.set(cloudDropRef.current, { autoAlpha: 0, y: -56 });
-
-      // Makhana lives inside rightSeatRef on the right seesaw pad; starts centered high for Phase 2A drop!
-      if (rightSeatRef.current) {
-        gsap.set(rightSeatRef.current, {
-          xPercent: -110,
-          yPercent: -35,
-          y: -190,
-          scale: 1.45,
-          rotation: 0,
-          autoAlpha: 0,
-          transformOrigin: "50% 100%",
-        });
-      }
-      if (beat2MakhanaSpinRef.current) gsap.set(beat2MakhanaSpinRef.current, { rotation: -280 });
-      if (beat2PropsFloatRef.current) gsap.set(beat2PropsFloatRef.current, { autoAlpha: 0, scale: 0.86 });
-
-      // --- Beat 4 (Heart Pulse & Bounded HTML Bars - Benefit 02) Initial States ---
-      if (beat4MakhanaDropRef.current) {
-        gsap.set(beat4MakhanaDropRef.current, {
-          xPercent: -50,
-          yPercent: -50,
-          y: -190,
-          scale: 1.24,
-          autoAlpha: 0,
-        });
-      }
-      if (beat4MakhanaSpinRef.current) gsap.set(beat4MakhanaSpinRef.current, { rotation: -240 });
-      if (beat4PropsFloatRef.current) gsap.set(beat4PropsFloatRef.current, { autoAlpha: 0, scale: 0.86 });
-      if (heartMeterWrapRef.current) gsap.set(heartMeterWrapRef.current, { autoAlpha: 0, y: 20 });
-      if (ekgPathRef.current) gsap.set(ekgPathRef.current, { strokeDashoffset: 260 });
-      if (barKRef.current) gsap.set(barKRef.current, { scaleX: 0, transformOrigin: "left center" });
-      if (barMgRef.current) gsap.set(barMgRef.current, { scaleX: 0, transformOrigin: "left center" });
-
-      // --- Beat 5 (Antioxidant Shield - Benefit 03) Initial States ---
-      if (beat5MakhanaDropRef.current) {
-        gsap.set(beat5MakhanaDropRef.current, {
-          xPercent: -50,
-          yPercent: -50,
-          y: -190,
-          scale: 1.2,
-          autoAlpha: 0,
-        });
-      }
-      if (beat5MakhanaSpinRef.current) gsap.set(beat5MakhanaSpinRef.current, { rotation: -240 });
-      if (beat5PropsFloatRef.current) gsap.set(beat5PropsFloatRef.current, { autoAlpha: 0, scale: 0.86 });
-      if (shieldWrapRef.current) gsap.set(shieldWrapRef.current, { autoAlpha: 0, scale: 0.9 });
-      if (shieldRingRef.current) gsap.set(shieldRingRef.current, { strokeDashoffset: 660 });
-      if (shieldBadgeRef.current) gsap.set(shieldBadgeRef.current, { autoAlpha: 0, y: 10, scale: 0.85 });
-
-      // Shared right-column text initial states for Beats 2, 4, 5
-      [
-        { b: b2, tag: beat2TagRef.current, box: beat2CompareBoxRef.current, iR: beat2InRef.current, nR: beat2NotRef.current },
-        { b: b4, tag: beat4TagRef.current, box: beat4CompareBoxRef.current, iR: beat4InRef.current, nR: beat4NotRef.current },
-        { b: b5, tag: beat5TagRef.current, box: beat5CompareBoxRef.current, iR: beat5InRef.current, nR: beat5NotRef.current },
-      ].forEach(({ b, tag, box, iR, nR }) => {
-        if (tag) gsap.set(tag, { autoAlpha: 0, y: 16, scale: 0.92 });
-        gsap.set(b.words, { yPercent: 115, scale: 0.92, autoAlpha: 0 });
-        gsap.set(b.chips, { autoAlpha: 0, y: 14, scale: 0.9 });
-        if (box) gsap.set(box, { autoAlpha: 0 });
-        gsap.set(b.compareWords, { yPercent: 115, scale: 0.92, autoAlpha: 0 });
-        if (iR) gsap.set(iR, { autoAlpha: 0, y: 16 });
-        if (nR) gsap.set(nR, { autoAlpha: 0, y: 16 });
-        gsap.set(b.inItems, { autoAlpha: 0, x: -10 });
-        gsap.set(b.outItems, { autoAlpha: 0, x: -10 });
-      });
-
-      // =====================================================================
-      // Master Pinned Story Timeline (Beats 1 -> 5)
-      // =====================================================================
-      const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: container,
-          start: "top top",
-          end: () => (typeof window !== "undefined" && window.innerWidth < 768 ? "+=4200" : "+=5600"),
-          pin: pinSection,
-          pinSpacing: true,
-          scrub: 0.45,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-        },
-      });
-
-      const scheduleBenefitCopy = (
-        tA: number,
-        tB: number,
-        b: ReturnType<typeof qBeat>,
-        tag: HTMLDivElement | null,
-        box: HTMLDivElement | null,
-        iR: HTMLDivElement | null,
-        nR: HTMLDivElement | null
-      ) => {
-        if (tag) tl.to(tag, { autoAlpha: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(1.3)" }, tA + 0.1);
-        if (b.words.length > 0) {
-          tl.to(b.words, { yPercent: 0, scale: 1, autoAlpha: 1, duration: 0.42, stagger: 0.06, ease: "power3.out", force3D: true }, tA + 0.2);
-        }
-        if (b.chips.length > 0) {
-          tl.to(b.chips, { autoAlpha: 1, y: 0, scale: 1, duration: 0.32, stagger: 0.06, ease: "back.out(1.2)" }, tA + 0.42);
-        }
-        if (box) tl.to(box, { autoAlpha: 1, duration: 0.12 }, tB + 0.18);
-        if (b.compareWords.length > 0) {
-          tl.to(b.compareWords, { yPercent: 0, scale: 1, autoAlpha: 1, duration: 0.4, stagger: 0.06, ease: "power3.out", force3D: true }, tB + 0.24);
-        }
-        if (iR) tl.to(iR, { autoAlpha: 1, y: 0, duration: 0.28, ease: "power2.out" }, tB + 0.44);
-        if (b.inItems.length > 0) {
-          tl.to(b.inItems, { autoAlpha: 1, x: 0, duration: 0.24, stagger: 0.06, ease: "power2.out" }, tB + 0.5);
-        }
-        if (nR) tl.to(nR, { autoAlpha: 1, y: 0, duration: 0.28, ease: "power2.out" }, tB + 0.6);
-        if (b.outItems.length > 0) {
-          tl.to(b.outItems, { autoAlpha: 1, x: 0, duration: 0.24, stagger: 0.06, ease: "power2.out" }, tB + 0.66);
-        }
-      };
-
-      // =====================================================================
-      // BEAT 1: Letters cascade in one by one as user scrolls into pinned section
-      // =====================================================================
-      tl.fromTo(
-        introWords,
-        { yPercent: 110, scale: 0.92, autoAlpha: 0 },
+      gsap.fromTo(
+        stage.querySelectorAll(".gsap-slide-pop"),
+        { y: 22, scale: 0.9, autoAlpha: 0 },
         {
-          yPercent: 0,
+          y: 0,
           scale: 1,
           autoAlpha: 1,
-          duration: 0.8,
-          stagger: 0.032,
+          duration: 0.55,
+          stagger: 0.08,
+          ease: "back.out(1.4)",
+          clearProps: "transform",
+        }
+      );
+
+      gsap.fromTo(
+        stage.querySelectorAll(".gsap-slide-text"),
+        { x: 20, autoAlpha: 0 },
+        {
+          x: 0,
+          autoAlpha: 1,
+          duration: 0.45,
+          stagger: 0.07,
           ease: "power2.out",
-          force3D: true,
-        },
-        0
+          clearProps: "transform",
+        }
       );
 
-      // Hold Beat 1 fully visible on screen so user can comfortably read it
-      tl.to({}, { duration: 1.1 }, 0.8);
-
-      // Smooth Exit of Beat 1 Heading into Beat 2
-      if (introExitLines.length > 0) {
-        tl.to(
-          introExitLines,
-          {
-            y: -44,
-            scale: 0.94,
-            autoAlpha: 0,
-            duration: 0.45,
-            stagger: 0.06,
-            ease: "power2.inOut",
-            force3D: true,
-          },
-          1.9
-        );
-      }
-
-      // =====================================================================
-      // BEAT 2: 100% Gluten-Free + Balanced Cloud Seesaw
-      // =====================================================================
-      const t2A = 2.35;
-      const t2B = t2A + 0.95;
-
-      if (beat2StageRef.current) tl.to(beat2StageRef.current, { autoAlpha: 1, duration: 0.12 }, t2A);
-      if (rightSeatRef.current) {
-        tl.to(rightSeatRef.current, { y: 0, autoAlpha: 1, duration: 0.58, ease: "power2.out" }, t2A);
-      }
-      if (beat2MakhanaSpinRef.current) {
-        tl.to(beat2MakhanaSpinRef.current, { rotation: 0, duration: 0.62, ease: "power2.out" }, t2A);
-      }
-      if (beat2PropsFloatRef.current) {
-        tl.to(beat2PropsFloatRef.current, { autoAlpha: 1, scale: 1, duration: 0.38, ease: "back.out(1.4)" }, t2A + 0.24);
-      }
-
-      scheduleBenefitCopy(
-        t2A,
-        t2B,
-        b2,
-        beat2TagRef.current,
-        beat2CompareBoxRef.current,
-        beat2InRef.current,
-        beat2NotRef.current
-      );
-
-      if (beat2PropsFloatRef.current) {
-        tl.to(beat2PropsFloatRef.current, { autoAlpha: 0, scale: 0.85, duration: 0.22, ease: "power2.in" }, t2B);
-      }
-      if (seesawBaseRef.current) {
-        tl.to(seesawBaseRef.current, { autoAlpha: 1, y: 0, duration: 0.36, ease: "power3.out" }, t2B + 0.05);
-      }
-      if (seesawPlankRef.current) {
-        tl.to(seesawPlankRef.current, { autoAlpha: 1, duration: 0.36, ease: "power2.out" }, t2B + 0.06);
-      }
-
-      // Single makhana slides cleanly onto the right seesaw pad (all transform percentages = 0, scale = 1)
-      if (rightSeatRef.current) {
-        tl.to(rightSeatRef.current, { xPercent: 0, yPercent: 0, y: 0, scale: 1, duration: 0.4, ease: "power2.inOut" }, t2B + 0.06);
-      }
-
-      // Seesaw tilts smoothly +6deg toward Makhana -> Cloud floats softly onto left pad -> Seesaw balances level to 0deg!
-      if (seesawBeamRef.current && leftSeatRef.current && rightSeatRef.current) {
-        tl.to(seesawBeamRef.current, { rotation: 6, duration: 0.25, ease: "sine.inOut" }, t2B + 0.36);
-        tl.to(leftSeatRef.current, { rotation: -6, duration: 0.25, ease: "sine.inOut" }, t2B + 0.36);
-        tl.to(rightSeatRef.current, { rotation: -6, duration: 0.25, ease: "sine.inOut" }, t2B + 0.36);
-      }
-
-      if (cloudDropRef.current) {
-        tl.to(cloudDropRef.current, { autoAlpha: 1, y: 0, duration: 0.35, ease: "power2.out" }, t2B + 0.42);
-      }
-
-      if (seesawBeamRef.current && leftSeatRef.current && rightSeatRef.current) {
-        tl.to(seesawBeamRef.current, { rotation: -2, duration: 0.24, ease: "sine.inOut" }, t2B + 0.72);
-        tl.to(leftSeatRef.current, { rotation: 2, duration: 0.24, ease: "sine.inOut" }, t2B + 0.72);
-        tl.to(rightSeatRef.current, { rotation: 2, duration: 0.24, ease: "sine.inOut" }, t2B + 0.72);
-
-        tl.to(seesawBeamRef.current, { rotation: 0, duration: 0.28, ease: "power2.out" }, t2B + 0.96);
-        tl.to(leftSeatRef.current, { rotation: 0, duration: 0.28, ease: "power2.out" }, t2B + 0.96);
-        tl.to(rightSeatRef.current, { rotation: 0, duration: 0.28, ease: "power2.out" }, t2B + 0.96);
-      }
-
-      if (beat2StageRef.current) {
-        tl.to(beat2StageRef.current, { y: -40, autoAlpha: 0, duration: 0.38, ease: "power2.inOut", force3D: true }, t2B + 1.55);
-      }
-
-      // =====================================================================
-      // BEAT 4: Heart Health + Strictly Bounded HTML Mineral Monitor Card (Benefit 02)
-      // =====================================================================
-      const t4A = t2B + 1.95;
-      const t4B = t4A + 0.95;
-
-      if (beat4StageRef.current) tl.to(beat4StageRef.current, { autoAlpha: 1, duration: 0.12 }, t4A);
-      if (beat4MakhanaDropRef.current) {
-        tl.to(beat4MakhanaDropRef.current, { y: 0, autoAlpha: 1, duration: 0.58, ease: "power2.out", force3D: true }, t4A);
-      }
-      if (beat4MakhanaSpinRef.current) {
-        tl.to(beat4MakhanaSpinRef.current, { rotation: 0, duration: 0.62, ease: "power2.out", force3D: true }, t4A);
-      }
-      if (beat4PropsFloatRef.current) {
-        tl.to(beat4PropsFloatRef.current, { autoAlpha: 1, scale: 1, duration: 0.38, ease: "back.out(1.4)" }, t4A + 0.24);
-      }
-
-      scheduleBenefitCopy(
-        t4A,
-        t4B,
-        b4,
-        beat4TagRef.current,
-        beat4CompareBoxRef.current,
-        beat4InRef.current,
-        beat4NotRef.current
-      );
-
-      if (beat4PropsFloatRef.current) {
-        tl.to(beat4PropsFloatRef.current, { autoAlpha: 0, scale: 0.85, duration: 0.22, ease: "power2.in" }, t4B);
-      }
-      if (beat4MakhanaDropRef.current) {
-        tl.to(beat4MakhanaDropRef.current, { yPercent: -82, y: 0, scale: 0.82, duration: 0.42, ease: "power2.inOut" }, t4B + 0.05);
-      }
-      if (heartMeterWrapRef.current) {
-        tl.to(heartMeterWrapRef.current, { autoAlpha: 1, y: 0, duration: 0.38, ease: "power3.out" }, t4B + 0.08);
-      }
-      if (ekgPathRef.current) {
-        tl.to(ekgPathRef.current, { strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }, t4B + 0.25);
-      }
-      if (barKRef.current) {
-        tl.to(barKRef.current, { scaleX: 1, duration: 0.42, ease: "power3.out" }, t4B + 0.42);
-      }
-      if (barMgRef.current) {
-        tl.to(barMgRef.current, { scaleX: 1, duration: 0.42, ease: "power3.out" }, t4B + 0.56);
-      }
-
-      if (beat4StageRef.current) {
-        tl.to(beat4StageRef.current, { y: -40, autoAlpha: 0, duration: 0.38, ease: "power2.inOut", force3D: true }, t4B + 1.5);
-      }
-
-      // =====================================================================
-      // BEAT 5: Antioxidant Glow + Bounded Protective Ring & Crest Badge
-      // =====================================================================
-      const t5A = t4B + 1.92;
-      const t5B = t5A + 0.95;
-
-      if (beat5StageRef.current) tl.to(beat5StageRef.current, { autoAlpha: 1, duration: 0.12 }, t5A);
-      if (beat5MakhanaDropRef.current) {
-        tl.to(beat5MakhanaDropRef.current, { y: 0, autoAlpha: 1, duration: 0.58, ease: "power2.out", force3D: true }, t5A);
-      }
-      if (beat5MakhanaSpinRef.current) {
-        tl.to(beat5MakhanaSpinRef.current, { rotation: 0, duration: 0.62, ease: "power2.out", force3D: true }, t5A);
-      }
-      if (beat5PropsFloatRef.current) {
-        tl.to(beat5PropsFloatRef.current, { autoAlpha: 1, scale: 1, duration: 0.38, ease: "back.out(1.4)" }, t5A + 0.24);
-      }
-
-      scheduleBenefitCopy(
-        t5A,
-        t5B,
-        b5,
-        beat5TagRef.current,
-        beat5CompareBoxRef.current,
-        beat5InRef.current,
-        beat5NotRef.current
-      );
-
-      if (beat5PropsFloatRef.current) {
-        tl.to(beat5PropsFloatRef.current, { autoAlpha: 0, scale: 0.85, duration: 0.22, ease: "power2.in" }, t5B);
-      }
-      if (beat5MakhanaDropRef.current) {
-        tl.to(beat5MakhanaDropRef.current, { scale: 0.88, duration: 0.42, ease: "power2.inOut" }, t5B + 0.05);
-      }
-      if (shieldWrapRef.current) {
-        tl.to(shieldWrapRef.current, { autoAlpha: 1, scale: 1, duration: 0.35, ease: "power2.out" }, t5B + 0.1);
-      }
-      if (shieldRingRef.current) {
-        tl.to(shieldRingRef.current, { strokeDashoffset: 0, duration: 0.55, ease: "power2.out" }, t5B + 0.22);
-      }
-      if (shieldBadgeRef.current) {
-        tl.to(shieldBadgeRef.current, { autoAlpha: 1, y: 0, scale: 1, duration: 0.34, ease: "back.out(1.4)" }, t5B + 0.52);
-      }
-
-      if (beat5StageRef.current) {
-        tl.to(beat5StageRef.current, { y: -40, autoAlpha: 0, duration: 0.38, ease: "power2.inOut", force3D: true }, t5B + 1.5);
-      }
-
-      // =====================================================================
-      // PROMISE BEAT (Before Flavours): Genuine 5 Sutta Quality Commitment
-      // =====================================================================
-      const tP = t5B + 1.92;
-
-      if (promiseStageRef.current) tl.to(promiseStageRef.current, { autoAlpha: 1, duration: 0.12 }, tP);
-      if (promiseMakhanaDropRef.current) {
-        tl.to(promiseMakhanaDropRef.current, { y: 0, scale: 1, autoAlpha: 1, duration: 0.56, ease: "power2.out", force3D: true }, tP);
-      }
-      if (promiseMakhanaSpinRef.current) {
-        tl.to(promiseMakhanaSpinRef.current, { rotation: 0, duration: 0.6, ease: "power2.out", force3D: true }, tP);
-      }
-      if (promiseRingRef.current) {
-        tl.to(promiseRingRef.current, { autoAlpha: 1, scale: 1, duration: 0.42, ease: "power2.out" }, tP + 0.14);
-      }
-      if (promiseSealRef.current) {
-        tl.to(promiseSealRef.current, { autoAlpha: 1, y: 0, scale: 1, duration: 0.34, ease: "back.out(1.4)" }, tP + 0.32);
-      }
-      if (promiseTagRef.current) {
-        tl.to(promiseTagRef.current, { autoAlpha: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(1.3)" }, tP + 0.1);
-      }
-      if (promiseWords.length > 0) {
-        tl.to(promiseWords, { yPercent: 0, scale: 1, autoAlpha: 1, duration: 0.44, stagger: 0.06, ease: "power3.out", force3D: true }, tP + 0.2);
-      }
-      if (promisePills.length > 0) {
-        tl.to(promisePills, { autoAlpha: 1, y: 0, scale: 1, duration: 0.3, stagger: 0.07, ease: "back.out(1.3)" }, tP + 0.44);
-      }
-      if (promiseQuoteRef.current) {
-        tl.to(promiseQuoteRef.current, { autoAlpha: 1, y: 0, duration: 0.42, ease: "power2.out" }, tP + 0.56);
-      }
-
-      // Finale hold: Promise slide stays 100% visible on screen without fading out!
-      tl.to({}, { duration: 1.2 }, tP + 0.8);
-
-      const refreshTimer = setTimeout(() => {
-        ScrollTrigger.refresh();
-      }, 250);
-      const refreshTimer2 = setTimeout(() => {
-        ScrollTrigger.refresh();
-      }, 1000);
-      let isMounted = true;
-      if (typeof document !== "undefined" && document.fonts?.ready) {
-        void document.fonts.ready.then(() => {
-          if (isMounted) ScrollTrigger.refresh();
+      // Slide 1: Smooth floating & gentle tilt on makhana pieces
+      if (activeSlide === 0) {
+        gsap.to(stage.querySelectorAll(".gsap-float-slow"), {
+          y: -10,
+          rotation: 4,
+          duration: 2.2,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
+          stagger: 0.35,
         });
       }
 
-      return () => {
-        isMounted = false;
-        clearTimeout(refreshTimer);
-        clearTimeout(refreshTimer2);
-      };
-    }, container);
+      // Slide 2: Continuous 360° rotation on center makhana
+      if (activeSlide === 1 && rotatingMakhanaRef.current) {
+        gsap.to(rotatingMakhanaRef.current, {
+          rotation: 360,
+          duration: 14,
+          repeat: -1,
+          ease: "none",
+          transformOrigin: "50% 50%",
+        });
+      }
 
-    return () => {
-      window.removeEventListener("lenis:ready", onLenisReady);
-      unbindLenis?.();
-      ctx.revert();
-    };
-  }, []);
+      // Slide 3: Smooth floating on 5-Sutta makhana cluster
+      if (activeSlide === 2) {
+        gsap.to(stage.querySelectorAll(".gsap-float-five"), {
+          y: -8,
+          scale: 1.03,
+          duration: 2.4,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
+        });
+      }
+    }, stage);
+
+    return () => ctx.revert();
+  }, [activeSlide]);
+
+  const goPrev = () => setActiveSlide((prev) => (prev - 1 + SLIDE_TABS.length) % SLIDE_TABS.length);
+  const goNext = () => setActiveSlide((prev) => (prev + 1) % SLIDE_TABS.length);
 
   return (
     <section
-      ref={containerRef}
-      id="benefits"
-      className="relative w-full bg-[#FCF4E5] text-[#522C28] select-none"
+      id="why-makhana"
+      aria-label="Why Pop Culture Makhana Benefits"
+      className="relative w-full overflow-hidden bg-gradient-to-b from-[#FCF5EB] via-[#FFF8EE] to-[#FFE8C8] py-10 sm:py-14"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onTouchStart={(e) => setTouchStartX(e.touches[0]?.clientX ?? null)}
+      onTouchEnd={(e) => {
+        if (touchStartX === null) return;
+        const dx = (e.changedTouches[0]?.clientX ?? touchStartX) - touchStartX;
+        if (Math.abs(dx) > 40) {
+          if (dx < 0) goNext();
+          else goPrev();
+        }
+        setTouchStartX(null);
+      }}
     >
-      {/* Pinned Viewport Container (Top padding keeps clear of sticky header) */}
-      <div
-        ref={pinSectionRef}
-        className="relative w-full h-screen overflow-hidden flex items-center justify-center pt-14 sm:pt-16 pb-4 [contain:layout_paint]"
-      >
-        {/* Constant Background Artwork Throughout the Entire Scroll Section */}
-        <div className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden">
-          <img
-            src="/scroll/scroll.webp"
-            alt="Pop Culture Desert Landscape Desktop"
-            loading="eager"
-            decoding="async"
-            className="hidden md:block w-full h-full object-cover object-bottom"
-          />
-
-          <img
-            src="/scroll/mobile scroll.webp"
-            alt="Pop Culture Desert Landscape Mobile"
-            loading="eager"
-            decoding="async"
-            className="block md:hidden w-full h-full object-cover object-bottom"
-          />
-        </div>
-
-        {/* =================================================================
-            BEAT 1: Centered Display Heading Stage (Letter-by-Letter Entrance)
-            ================================================================= */}
-        <div className="relative z-20 w-full max-w-5xl mx-auto px-5 sm:px-8 -translate-y-8 sm:-translate-y-10 text-center pointer-events-none">
-          <h2 className="font-display uppercase tracking-tight flex flex-col items-center justify-center gap-1 sm:gap-1.5">
-            <span ref={introLine1OutRef} className="block will-change-transform">
-              <span className="inline-flex flex-wrap items-center justify-center gap-x-2.5 sm:gap-x-3.5 text-[#522C28] text-[28px] min-[420px]:text-[34px] sm:text-[46px] md:text-[56px] lg:text-[64px] leading-[1.04]">
-                {["THE", "STORY", "OF"].map((word) => (
-                  <span key={word} className="inline-flex overflow-hidden py-1.5 -my-1.5">
-                    {word.split("").map((letter, lIdx) => (
-                      <span
-                        key={`${word}-${lIdx}`}
-                        className="scroll-intro-word-in font-display inline-block will-change-transform"
-                      >
-                        {letter}
-                      </span>
-                    ))}
-                  </span>
-                ))}
-              </span>
-            </span>
-
-            <span ref={introLine2OutRef} className="block will-change-transform">
-              <span className="inline-flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-4 text-[#D73B3A] text-[38px] min-[420px]:text-[46px] sm:text-[64px] md:text-[80px] lg:text-[92px] leading-[0.98]">
-                {["THE", "COOLEST", "SNACK"].map((word) => (
-                  <span key={word} className="inline-flex overflow-hidden py-1.5 -my-1.5">
-                    {word.split("").map((letter, lIdx) => (
-                      <span
-                        key={`${word}-${lIdx}`}
-                        className="scroll-intro-word-in font-display inline-block will-change-transform"
-                      >
-                        {letter}
-                      </span>
-                    ))}
-                  </span>
-                ))}
-              </span>
-            </span>
+      <div className="max-w-6xl mx-auto px-4 sm:px-8 lg:px-10">
+        {/* Heading + 3 Slide Tabs */}
+        <div className="flex flex-col items-center text-center mb-6 sm:mb-8">
+          <h2 className="font-display text-3xl sm:text-5xl font-black uppercase tracking-tight text-[#25100E]">
+            WHY <span className="text-[#D73B3A]">POP CULTURE</span> MAKHANA?
           </h2>
-        </div>
 
-        {/* =================================================================
-            BEAT 2: 100% Gluten-Free + Clean HTML Fulcrum Cloud Seesaw
-            ================================================================= */}
-        <div
-          ref={beat2StageRef}
-          className="absolute inset-0 pt-14 sm:pt-16 pb-4 z-20 flex items-center justify-center px-4 sm:px-8 lg:px-12 pointer-events-none"
-        >
-          <div className="w-full max-w-6xl mx-auto -translate-y-1 sm:-translate-y-4 flex flex-col md:flex-row items-center justify-center gap-2 min-[400px]:gap-3 sm:gap-6 md:gap-10 lg:gap-14">
-            <div className="relative w-[225px] min-[400px]:w-[270px] sm:w-[340px] md:w-[385px] lg:w-[410px] shrink-0">
-              <div className="relative w-full aspect-[380/250] flex items-end justify-center pb-5 sm:pb-6">
-                <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[78%] h-[78%] rounded-full bg-[radial-gradient(circle,rgba(255,213,158,0.45)_0%,rgba(255,231,196,0.22)_50%,transparent_75%)]" />
-
-                {/* Phase 2A Orbiting Gluten-Free Props */}
-                <div ref={beat2PropsFloatRef} className="absolute inset-0 z-20">
-                  <div className="absolute left-[4%] top-[12%] inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFF8EE]/95 border-2 border-[#3CA837] text-[#236B20] text-[10px] sm:text-xs font-extrabold uppercase tracking-wide shadow-sm -rotate-6">
-                    <WheatOff className="w-3.5 h-3.5 text-[#3CA837]" />
-                    <span>Zero Wheat</span>
-                  </div>
-                  <div className="absolute right-[4%] top-[16%] inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFF8EE]/95 border-2 border-[#522C28]/80 text-[#522C28] text-[10px] sm:text-xs font-extrabold uppercase tracking-wide shadow-sm rotate-6">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#D73B3A]" />
-                    <span>No Maida</span>
-                  </div>
-                  <div className="absolute left-[14%] bottom-[10%] inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFF8EE]/95 border-2 border-[#E88938] text-[#9A4A0B] text-[10px] sm:text-xs font-extrabold uppercase tracking-wide shadow-sm rotate-3">
-                    <Feather className="w-3.5 h-3.5 text-[#E88938]" />
-                    <span>Water Lily Seed</span>
-                  </div>
-                </div>
-
-                {/* Seesaw Base & Triangle Fulcrum (Clean HTML/SVG) */}
-                <div
-                  ref={seesawBaseRef}
-                  className="absolute bottom-1 sm:bottom-2 left-1/2 -translate-x-1/2 w-24 sm:w-28 flex flex-col items-center z-0 will-change-transform"
+          <div className="mt-4 inline-flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 p-1.5 rounded-full bg-white/80 border border-[#522C28]/15 shadow-xs">
+            {SLIDE_TABS.map((tab, idx) => {
+              const isActive = idx === activeSlide;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveSlide(idx)}
+                  className={`px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-black uppercase tracking-wide transition-all cursor-pointer ${
+                    isActive
+                      ? "bg-[#25100E] text-[#FFCD3C] shadow-sm"
+                      : "text-[#522C28]/75 hover:text-[#25100E] hover:bg-[#FFF8EE]"
+                  }`}
                 >
-                  <svg viewBox="0 0 110 56" fill="none" className="w-full h-auto overflow-visible">
-                    <path d="M55 6 L82 48 L28 48 Z" fill="#E88938" stroke="#522C28" strokeWidth="4" strokeLinejoin="round" />
-                    <rect x="10" y="45" width="90" height="9" rx="4.5" fill="#522C28" />
-                    <circle cx="55" cy="11" r="6" fill="#FAC537" stroke="#522C28" strokeWidth="3" />
-                  </svg>
-                </div>
-
-                {/* Single HTML Seesaw Beam (Holds Cloud on Left & Real Makhana on Right — Zero Desync!) */}
-                <div
-                  ref={seesawBeamRef}
-                  className="relative w-[92%] h-5 sm:h-6 mb-7 sm:mb-8 z-10 will-change-transform"
-                >
-                  {/* Visible Seesaw Plank & Pad Trays */}
-                  <div ref={seesawPlankRef} className="absolute inset-0">
-                    <div className="w-full h-3 sm:h-3.5 mt-1 rounded-full bg-[#FAC537] border-[3px] border-[#522C28] shadow-xs" />
-                    <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-[#FFF8EE] border-[3px] border-[#522C28]" />
-                    <div className="absolute left-1.5 -top-1 w-16 min-[400px]:w-20 sm:w-24 h-2 rounded-full bg-[#E88938] border-2 border-[#522C28]" />
-                    <div className="absolute right-1.5 -top-1 w-16 min-[400px]:w-20 sm:w-24 h-2 rounded-full bg-[#E88938] border-2 border-[#522C28]" />
-                  </div>
-
-                  {/* Left Seat: Crisp Pop-Art Feather SVG (Genuinely Feather-Light!) */}
-                  <div
-                    ref={leftSeatRef}
-                    className="absolute left-[4%] bottom-[85%] w-[31%] aspect-[10/7] flex items-end justify-center will-change-transform"
-                  >
-                    <div ref={cloudDropRef} className="w-full h-full will-change-transform">
-                      <svg
-                        viewBox="0 0 110 74"
-                        fill="none"
-                        className="w-full h-full drop-shadow-[0_6px_8px_rgba(82,44,40,0.14)]"
-                        aria-label="Illustrated light feather"
-                      >
-                        {/* Outer Feather Silhouette */}
-                        <path
-                          d="M14 64 C22 50 32 34 50 20 C67 7 86 6 98 11 C96 24 88 37 74 47 L64 47 L69 52 C58 59 44 62 31 61 L22 65 Z"
-                          fill="#FFF8EE"
-                          stroke="#522C28"
-                          strokeWidth="3.8"
-                          strokeLinejoin="round"
-                        />
-                        {/* Warm Golden Accent Shading */}
-                        <path
-                          d="M28 57 C45 45 64 31 86 18 C80 30 68 42 52 50 C43 55 34 57 28 57 Z"
-                          fill="#FAC537"
-                          fillOpacity="0.65"
-                        />
-                        {/* Center Quill Shaft */}
-                        <path
-                          d="M10 66 C30 50 56 32 90 14"
-                          stroke="#E88938"
-                          strokeWidth="3"
-                          strokeLinecap="round"
-                        />
-                        {/* Crisp Inner Barb Details */}
-                        <path
-                          d="M46 31 L42 22 M62 21 L59 12 M56 39 L67 40"
-                          stroke="#522C28"
-                          strokeWidth="2.4"
-                          strokeLinecap="round"
-                        />
-                      </svg>
-                    </div>
-                  </div>
-
-                  {/* Right Seat: Real Makhana Image (Starts Centered High for Drop -> Glides Right onto Pad) */}
-                  <div
-                    ref={rightSeatRef}
-                    className="absolute right-[5%] bottom-[82%] w-[28%] aspect-square flex items-end justify-center will-change-transform"
-                  >
-                    <img
-                      ref={beat2MakhanaSpinRef}
-                      src="/scroll/asset/09_large_single_makhana.png"
-                      alt="Single Roasted Makhana Puff"
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-contain drop-shadow-[0_10px_14px_rgba(82,44,40,0.22)] will-change-transform"
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <BenefitCopyColumn
-              wordClass="beat2-word-in"
-              compareWordClass="beat2-compare-word-in"
-              chipClass="beat2-prop-chip"
-              inItemClass="beat2-in-item"
-              outItemClass="beat2-out-item"
-              tagRef={beat2TagRef}
-              tagBgClass="bg-[#3CA837]/15 border-[#3CA837]/35 text-[#236B20]"
-              tagIcon={<Sparkles className="w-3.5 h-3.5 text-[#3CA837]" />}
-              tagText="BENEFIT 01 • 100% GLUTEN-FREE"
-              headlineLine1={[{ text: "PURE" }, { text: "LOTUS" }, { text: "SEED." }]}
-              headlineLine2={[{ text: "100%" }, { text: "GLUTEN-FREE." }]}
-              propsList={[
-                { icon: <WheatOff className="w-3 h-3 text-[#3CA837]" />, label: "Wheat-Free" },
-                { icon: <ShieldCheck className="w-3 h-3 text-[#D73B3A]" />, label: "No Maida" },
-                { icon: <Feather className="w-3 h-3 text-[#E88938]" />, label: "100% Non-GMO" },
-              ]}
-              compareBoxRef={beat2CompareBoxRef}
-              compareWords={[
-                { text: "LIGHT" },
-                { text: "AS" },
-                { text: "A" },
-                { text: "FEATHER,", accent: true },
-                { text: "EASY" },
-                { text: "ON" },
-                { text: "YOUR" },
-                { text: "STOMACH." },
-              ]}
-              whatsInRef={beat2InRef}
-              whatsInList={["Pure Water Lily Seeds", "Airy Easy Digestion", "All-Day Light Energy"]}
-              whatsNotRef={beat2NotRef}
-              whatsNotList={["Zero Wheat or Maida", "Zero Palm Oil", "Zero Gluten"]}
-            />
+                  {tab.label}
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* =================================================================
-            BEAT 4: Heart Health + Strictly Bounded HTML Mineral Bars Card (Benefit 02)
-            ================================================================= */}
+        {/* Seamless Single-Section Slide Stage (No Separate White Box) */}
         <div
-          ref={beat4StageRef}
-          className="absolute inset-0 pt-14 sm:pt-16 pb-4 z-20 flex items-center justify-center px-4 sm:px-8 lg:px-12 pointer-events-none"
+          ref={slideStageRef}
+          className="py-2 sm:py-4 min-h-[380px] sm:min-h-[410px] flex items-center"
         >
-          <div className="w-full max-w-6xl mx-auto -translate-y-1 sm:-translate-y-4 flex flex-col md:flex-row items-center justify-center gap-2 min-[400px]:gap-3 sm:gap-6 md:gap-10 lg:gap-14">
-            <div className="relative w-[235px] min-[400px]:w-[275px] sm:w-[340px] md:w-[385px] lg:w-[410px] shrink-0">
-              <div className="relative w-full aspect-[380/275] sm:aspect-[380/265]">
-                <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[78%] h-[78%] rounded-full bg-[radial-gradient(circle,rgba(255,213,158,0.45)_0%,rgba(255,231,196,0.22)_50%,transparent_75%)]" />
-
-                <div ref={beat4PropsFloatRef} className="absolute inset-0 z-10">
-                  <div className="absolute left-[4%] top-[12%] inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFF8EE]/95 border-2 border-[#D73B3A] text-[#B82928] text-[10px] sm:text-xs font-extrabold uppercase tracking-wide shadow-sm -rotate-6">
-                    <Heart className="w-3.5 h-3.5 text-[#D73B3A]" />
-                    <span>Zero Palm Oil</span>
-                  </div>
-                  <div className="absolute right-[4%] top-[16%] inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFF8EE]/95 border-2 border-[#3CA837] text-[#236B20] text-[10px] sm:text-xs font-extrabold uppercase tracking-wide shadow-sm rotate-6">
-                    <Zap className="w-3.5 h-3.5 text-[#3CA837]" />
-                    <span>Rich Potassium</span>
-                  </div>
-                  <div className="absolute left-[18%] bottom-[8%] inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFF8EE]/95 border-2 border-[#E88938] text-[#9A4A0B] text-[10px] sm:text-xs font-extrabold uppercase tracking-wide shadow-sm rotate-3">
-                    <Droplets className="w-3.5 h-3.5 text-[#E88938]" />
-                    <span>Light &amp; Crunchy</span>
-                  </div>
-                </div>
-
-                {/* Three Makhana Cluster */}
-                <div
-                  ref={beat4MakhanaDropRef}
-                  className="absolute left-1/2 top-[43%] w-[35%] aspect-square z-10 will-change-transform"
-                >
-                  <img
-                    ref={beat4MakhanaSpinRef}
-                    src="/scroll/asset/02_three_makhana_cluster.png"
-                    alt="Cluster of Three Roasted Makhanas"
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-contain drop-shadow-[0_10px_14px_rgba(82,44,40,0.22)] will-change-transform"
-                  />
-                </div>
-
-                {/* Phase 4B Strictly Contained Heart & Mineral Bars HTML Card */}
-                <div
-                  ref={heartMeterWrapRef}
-                  className="absolute left-1.5 right-1.5 sm:left-2 sm:right-2 bottom-1 rounded-2xl border-[3px] border-[#522C28] bg-[#FFF8EE]/95 px-2.5 py-2 sm:px-4 sm:py-3 shadow-sm overflow-hidden will-change-transform"
-                >
-                  <div className="flex items-center gap-2 sm:gap-2.5 mb-1.5 sm:mb-2">
-                    <Heart className="w-4 h-4 sm:w-5 sm:h-5 text-[#D73B3A] fill-[#D73B3A] shrink-0" />
-                    <svg viewBox="0 0 180 34" fill="none" className="flex-1 h-5 sm:h-7">
-                      <path
-                        ref={ekgPathRef}
-                        d="M4 18 L52 18 L64 4 L76 30 L88 9 L98 18 L174 18"
-                        stroke="#D73B3A"
-                        strokeWidth="3.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeDasharray="260"
-                      />
-                    </svg>
-                    <span className="px-2 py-0.5 sm:px-2.5 rounded-full bg-[#FCE4EC] border-2 border-[#D73B3A] text-[#B82928] text-[8.5px] sm:text-[10px] font-black uppercase tracking-wide shrink-0">
-                      0mg Chol
-                    </span>
-                  </div>
-
-                  {/* Contained HTML Bars (Overflow-Hidden Guarantees Zero Escaping!) */}
-                  <div className="space-y-1 sm:space-y-1.5">
-                    <div className="flex items-center gap-2">
-                      <span className="w-16 sm:w-20 text-[8.5px] sm:text-[10px] font-black text-[#522C28] uppercase tracking-wider shrink-0">
-                        Potassium
-                      </span>
-                      <div className="flex-1 h-2.5 sm:h-3 rounded-full bg-[#522C28]/10 overflow-hidden">
-                        <div ref={barKRef} className="h-full w-[88%] rounded-full bg-[#3CA837]" />
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="w-16 sm:w-20 text-[8.5px] sm:text-[10px] font-black text-[#522C28] uppercase tracking-wider shrink-0">
-                        Magnesium
-                      </span>
-                      <div className="flex-1 h-2.5 sm:h-3 rounded-full bg-[#522C28]/10 overflow-hidden">
-                        <div ref={barMgRef} className="h-full w-[80%] rounded-full bg-[#E88938]" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <BenefitCopyColumn
-              wordClass="beat4-word-in"
-              compareWordClass="beat4-compare-word-in"
-              chipClass="beat4-prop-chip"
-              inItemClass="beat4-in-item"
-              outItemClass="beat4-out-item"
-              tagRef={beat4TagRef}
-              tagBgClass="bg-[#FCE4EC] border-[#D73B3A]/30 text-[#B82928]"
-              tagIcon={<Heart className="w-3.5 h-3.5 text-[#D73B3A]" />}
-              tagText="BENEFIT 02 • CLEAN ROAST"
-              headlineLine1={[{ text: "ZERO" }, { text: "PALM OIL." }]}
-              headlineLine2={[{ text: "PURE" }, { text: "CLEAN" }, { text: "CRUNCH." }]}
-              propsList={[
-                { icon: <Heart className="w-3 h-3 text-[#D73B3A]" />, label: "Zero Palm Oil" },
-                { icon: <Droplets className="w-3 h-3 text-[#1976D2]" />, label: "Light Crunch" },
-                { icon: <Zap className="w-3 h-3 text-[#3CA837]" />, label: "K & Mg Rich" },
-              ]}
-              compareBoxRef={beat4CompareBoxRef}
-              compareWords={[
-                { text: "ROASTED" },
-                { text: "CLEAN," },
-                { text: "ZERO" },
-                { text: "TRANS" },
-                { text: "FATS.", accent: true },
-              ]}
-              whatsInRef={beat4InRef}
-              whatsInList={["5-Sutta Jumbo Seeds", "Slow-Roasted Crunch", "Balanced Seasoning"]}
-              whatsNotRef={beat4NotRef}
-              whatsNotList={["Zero Palm Oil", "Zero Trans Fats", "Never Deep-Fried"]}
-            />
-          </div>
-        </div>
-
-        {/* =================================================================
-            BEAT 5: Antioxidant Glow + Bounded Aura Ring & Crest Badge (Benefit 03)
-            ================================================================= */}
-        <div
-          ref={beat5StageRef}
-          className="absolute inset-0 pt-14 sm:pt-16 pb-4 z-20 flex items-center justify-center px-4 sm:px-8 lg:px-12 pointer-events-none"
-        >
-          <div className="w-full max-w-6xl mx-auto -translate-y-1 sm:-translate-y-4 flex flex-col md:flex-row items-center justify-center gap-2 min-[400px]:gap-3 sm:gap-6 md:gap-10 lg:gap-14">
-            <div className="relative w-[225px] min-[400px]:w-[270px] sm:w-[330px] md:w-[375px] lg:w-[400px] shrink-0">
-              <div className="relative w-full aspect-[360/265] flex items-center justify-center">
-                <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[76%] h-[76%] rounded-full bg-[radial-gradient(circle,rgba(243,229,245,0.7)_0%,rgba(255,213,158,0.28)_50%,transparent_75%)]" />
-
-                <div ref={beat5PropsFloatRef} className="absolute inset-0 z-10">
-                  <div className="absolute left-[4%] top-[12%] inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFF8EE]/95 border-2 border-[#7B1FA2] text-[#6A1B9A] text-[10px] sm:text-xs font-extrabold uppercase tracking-wide shadow-sm -rotate-6">
-                    <Shield className="w-3.5 h-3.5 text-[#7B1FA2]" />
-                    <span>Flavonoids</span>
-                  </div>
-                  <div className="absolute right-[4%] top-[16%] inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFF8EE]/95 border-2 border-[#3CA837] text-[#236B20] text-[10px] sm:text-xs font-extrabold uppercase tracking-wide shadow-sm rotate-6">
-                    <Leaf className="w-3.5 h-3.5 text-[#3CA837]" />
-                    <span>Gallic Acid</span>
-                  </div>
-                  <div className="absolute left-[18%] bottom-[8%] inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFF8EE]/95 border-2 border-[#E88938] text-[#9A4A0B] text-[10px] sm:text-xs font-extrabold uppercase tracking-wide shadow-sm rotate-3">
-                    <Sun className="w-3.5 h-3.5 text-[#E88938]" />
-                    <span>Crisp &amp; Light</span>
-                  </div>
-                </div>
-
-                {/* Lotus Leaf & Makhana Cluster */}
-                <div
-                  ref={beat5MakhanaDropRef}
-                  className="absolute left-1/2 top-[48%] w-[40%] aspect-square z-10 will-change-transform"
-                >
-                  <img
-                    ref={beat5MakhanaSpinRef}
-                    src="/scroll/asset/08_makhana_leaf_cluster.png"
-                    alt="Lotus Leaf and Roasted Makhana Cluster"
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-contain drop-shadow-[0_12px_18px_rgba(82,44,40,0.2)] will-change-transform"
-                  />
-                </div>
-
-                {/* Bounded Antioxidant Ring SVG */}
-                <div ref={shieldWrapRef} className="absolute inset-0 pointer-events-none will-change-transform">
-                  <svg viewBox="0 0 360 265" fill="none" className="w-full h-full">
-                    <circle cx="180" cy="126" r="108" stroke="#FAC537" strokeWidth="2.5" strokeDasharray="8 8" />
-                    <circle
-                      ref={shieldRingRef}
-                      cx="180"
-                      cy="126"
-                      r="96"
-                      stroke="#7B1FA2"
-                      strokeWidth="4.5"
-                      strokeLinecap="round"
-                      strokeDasharray="660"
-                      transform="rotate(-90 180 126)"
-                    />
-                  </svg>
-                </div>
-
-                {/* Crest Badge Strictly Anchored Below Left Stage Ring (Zero Text Overlap!) */}
-                <div
-                  ref={shieldBadgeRef}
-                  className="absolute bottom-0 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF8EE] border-[2.5px] border-[#7B1FA2] shadow-sm whitespace-nowrap"
-                >
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#7B1FA2]" />
-                  <span className="text-[10px] sm:text-xs font-black uppercase tracking-wider text-[#522C28]">
-                    Clean Roasted Snack
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <BenefitCopyColumn
-              wordClass="beat5-word-in"
-              compareWordClass="beat5-compare-word-in"
-              chipClass="beat5-prop-chip"
-              inItemClass="beat5-in-item"
-              outItemClass="beat5-out-item"
-              tagRef={beat5TagRef}
-              tagBgClass="bg-[#F3E5F5] border-[#7B1FA2]/30 text-[#6A1B9A]"
-              tagIcon={<ShieldCheck className="w-3.5 h-3.5 text-[#7B1FA2]" />}
-              tagText="BENEFIT 03 • ANTIOXIDANT DEFENSE"
-              headlineLine1={[{ text: "BOTANICAL" }, { text: "DEFENSE." }]}
-              headlineLine2={[{ text: "CELLULAR" }, { text: "GLOW." }]}
-              propsList={[
-                { icon: <Shield className="w-3 h-3 text-[#7B1FA2]" />, label: "Flavonoids" },
-                { icon: <Leaf className="w-3 h-3 text-[#3CA837]" />, label: "Gallic Acid" },
-                { icon: <Sun className="w-3 h-3 text-[#E88938]" />, label: "Slow-Roasted" },
-              ]}
-              compareBoxRef={beat5CompareBoxRef}
-              compareWords={[
-                { text: "PROTECT" },
-                { text: "YOUR" },
-                { text: "NATURAL" },
-                { text: "RADIANCE.", accent: true },
-              ]}
-              whatsInRef={beat5InRef}
-              whatsInList={["Whole Lotus Seeds", "Light & Crispy Texture", "5-Sutta Jumbo Grade"]}
-              whatsNotRef={beat5NotRef}
-              whatsNotList={["Zero Artificial Colors", "Zero Palm Oil", "Never Deep-Fried"]}
-            />
-          </div>
-        </div>
-
-        {/* =================================================================
-            PROMISE BEAT (Before Flavours): Genuine 5 Sutta Quality Belief
-            ================================================================= */}
-        <div
-          ref={promiseStageRef}
-          className="absolute inset-0 pt-14 sm:pt-16 pb-4 z-20 flex items-center justify-center px-4 sm:px-8 lg:px-12 pointer-events-none"
-        >
-          <div className="w-full max-w-6xl mx-auto -translate-y-1 sm:-translate-y-4 flex flex-col md:flex-row items-center justify-center gap-2.5 min-[400px]:gap-4 sm:gap-6 md:gap-10 lg:gap-14">
-            {/* Jumbo 5 Sutta Makhana Visual + Grade Seal */}
-            <div className="relative w-[175px] min-[400px]:w-[215px] sm:w-[300px] md:w-[350px] lg:w-[380px] aspect-square shrink-0 flex items-center justify-center">
-              <div
-                ref={promiseRingRef}
-                className="absolute inset-4 rounded-full border-[3px] border-dashed border-[#E88938]/75 bg-[radial-gradient(circle,rgba(255,213,158,0.48)_0%,rgba(255,231,196,0.2)_55%,transparent_75%)] will-change-transform"
-              />
-
-              <div ref={promiseMakhanaDropRef} className="relative z-10 w-[72%] aspect-square will-change-transform">
+          {/* SLIDE 1: Makhana Images Showcase with Smooth Float */}
+          {activeSlide === 0 && (
+            <div className="w-full flex flex-col md:flex-row items-center justify-center gap-6 sm:gap-10 lg:gap-14">
+              <div className="relative w-[260px] sm:w-[350px] md:w-[390px] aspect-square shrink-0 flex items-center justify-center">
+                <div className="absolute inset-6 rounded-full bg-[radial-gradient(circle,rgba(255,213,158,0.55)_0%,rgba(255,231,196,0.2)_60%,transparent_80%)]" />
                 <img
-                  ref={promiseMakhanaSpinRef}
-                  src="/scroll/asset/06_large_makhana_with_crumbs.png"
-                  alt="Genuine 5 Sutta Grade Hand-Sorted Makhana"
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-contain drop-shadow-[0_14px_22px_rgba(82,44,40,0.24)] will-change-transform"
+                  src="/scroll/asset/09_large_single_makhana.png"
+                  alt="Pure Slow-Roasted Makhana Puff"
+                  className="gsap-slide-pop gsap-float-slow relative z-10 w-[56%] aspect-square object-contain drop-shadow-[0_16px_26px_rgba(82,44,40,0.26)]"
+                />
+                <img
+                  src="/scroll/asset/02_three_makhana_cluster.png"
+                  alt="Roasted Makhana Cluster"
+                  className="gsap-slide-pop gsap-float-slow absolute top-1 left-2 w-[30%] aspect-square object-contain drop-shadow-[0_10px_14px_rgba(82,44,40,0.2)]"
+                />
+                <img
+                  src="/scroll/asset/08_makhana_leaf_cluster.png"
+                  alt="Lotus Leaf & Makhana"
+                  className="gsap-slide-pop gsap-float-slow absolute bottom-1 right-2 w-[32%] aspect-square object-contain drop-shadow-[0_10px_14px_rgba(82,44,40,0.2)]"
                 />
               </div>
 
-              <div
-                ref={promiseSealRef}
-                className="absolute bottom-1 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FFF8EE] border-[2.5px] border-[#522C28] shadow-sm whitespace-nowrap"
-              >
-                <Sparkles className="w-3.5 h-3.5 text-[#D73B3A]" />
-                <span className="text-[10px] sm:text-xs font-black uppercase tracking-wider text-[#522C28]">
-                  Genuine 5 Sutta Grade
-                </span>
-              </div>
-            </div>
-
-            {/* Right Column: Promise Tag, Display Headline, 3 Pillars, & Exact Brand Quote */}
-            <div className="w-full md:flex-1 flex flex-col items-center md:items-start text-center md:text-left">
-              <div ref={promiseTagRef} className="mb-1.5 sm:mb-2">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF3E0] border border-[#E88938]/40 text-[#9A4A0B] text-[10px] sm:text-xs font-black uppercase tracking-wider">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#D73B3A]" />
-                  <span>OUR PROMISE • 5 SUTTA STANDARD</span>
-                </span>
-              </div>
-
-              <h3 className="font-display uppercase tracking-tight leading-[1.05]">
-                <span className="inline-flex flex-wrap items-center justify-center md:justify-start gap-x-2 sm:gap-x-2.5 text-[#522C28] text-[24px] min-[400px]:text-[28px] sm:text-[36px] md:text-[42px] lg:text-[48px]">
-                  {["QUALITY", "SHOULD", "BE", "REAL,"].map((w) => (
-                    <span key={w} className="inline-block overflow-hidden py-1 -my-1">
-                      <span className="promise-word-in font-display inline-block will-change-transform">{w}</span>
-                    </span>
-                  ))}
-                </span>
-                <span className="block" />
-                <span className="inline-flex flex-wrap items-center justify-center md:justify-start gap-x-2 sm:gap-x-2.5 text-[#D73B3A] text-[24px] min-[400px]:text-[28px] sm:text-[36px] md:text-[42px] lg:text-[48px]">
-                  {["NOT", "JUST", "PROMISED."].map((w) => (
-                    <span key={w} className="inline-block overflow-hidden py-1 -my-1">
-                      <span className="promise-word-in font-display inline-block will-change-transform">{w}</span>
-                    </span>
-                  ))}
-                </span>
-              </h3>
-
-              <div className="mt-2.5 flex flex-wrap items-center justify-center md:justify-start gap-1.5 sm:gap-2">
-                <span className="promise-pill inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFF8EE]/95 border border-[#522C28]/15 text-[#522C28] text-[10px] sm:text-xs font-extrabold uppercase tracking-wide">
-                  <Check className="w-3 h-3 text-[#3CA837] stroke-[3]" />
-                  Purity
-                </span>
-                <span className="promise-pill inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFF8EE]/95 border border-[#522C28]/15 text-[#522C28] text-[10px] sm:text-xs font-extrabold uppercase tracking-wide">
-                  <Check className="w-3 h-3 text-[#E88938] stroke-[3]" />
-                  Consistency
-                </span>
-                <span className="promise-pill inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFF8EE]/95 border border-[#522C28]/15 text-[#522C28] text-[10px] sm:text-xs font-extrabold uppercase tracking-wide">
-                  <Check className="w-3 h-3 text-[#D73B3A] stroke-[3]" />
-                  Transparency
-                </span>
-              </div>
-
-              <div
-                ref={promiseQuoteRef}
-                className="mt-2 sm:mt-4 max-w-xl rounded-2xl border border-[#522C28]/15 border-l-4 border-l-[#D73B3A] bg-[#FFF8EE]/85 backdrop-blur-[2px] px-3 py-2 sm:px-5 sm:py-3.5 shadow-xs text-left"
-              >
-                <p className="text-[11px] min-[400px]:text-xs sm:text-sm md:text-[15px] font-bold text-[#522C28] leading-snug sm:leading-relaxed">
-                  We bring genuine 5 sutta makhana and thoughtfully curated flavours to the market with a commitment to purity, consistency, and transparency. Every pack reflects our belief that quality should be real, not just promised.
+              <div className="w-full md:flex-1 flex flex-col items-center md:items-start text-center md:text-left">
+                <h3 className="gsap-slide-text font-display uppercase tracking-tight leading-[1.05] text-2xl sm:text-4xl lg:text-[44px] text-[#25100E]">
+                  PURE SLOW-ROASTED <span className="text-[#D73B3A]">MAKHANA.</span>
+                </h3>
+                <p className="gsap-slide-text mt-3 text-xs sm:text-sm md:text-base text-[#522C28]/85 font-medium max-w-xl leading-relaxed">
+                  Popped from natural water lily seeds and slow-roasted in small batches for an airy, melt-in-mouth crunch — never deep-fried, never weighed down by palm oil.
                 </p>
+                <div className="gsap-slide-text mt-5 flex flex-wrap items-center justify-center md:justify-start gap-2">
+                  {[
+                    { icon: <WheatOff className="w-3.5 h-3.5 text-[#3CA837]" />, label: "100% Gluten-Free" },
+                    { icon: <Heart className="w-3.5 h-3.5 text-[#D73B3A]" />, label: "Zero Palm Oil" },
+                    { icon: <ShieldCheck className="w-3.5 h-3.5 text-[#E88938]" />, label: "Never Deep-Fried" },
+                  ].map((chip) => (
+                    <span
+                      key={chip.label}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/85 border border-[#522C28]/15 text-[#25100E] text-[11px] sm:text-xs font-extrabold uppercase tracking-wide shadow-2xs"
+                    >
+                      {chip.icon}
+                      {chip.label}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
-          </div>
+          )}
+
+          {/* SLIDE 2: Rotating Makhana + All Benefits */}
+          {activeSlide === 1 && (
+            <div className="w-full flex flex-col md:flex-row items-center justify-center gap-6 sm:gap-10 lg:gap-14">
+              <div className="relative w-[250px] sm:w-[330px] md:w-[370px] aspect-square shrink-0 flex items-center justify-center">
+                <div className="absolute inset-4 rounded-full border-2 border-dashed border-[#FAC537]" />
+                <div className="absolute inset-9 rounded-full bg-[radial-gradient(circle,rgba(255,213,158,0.55)_0%,rgba(255,231,196,0.2)_65%,transparent_80%)]" />
+                <img
+                  ref={rotatingMakhanaRef}
+                  src="/scroll/asset/09_large_single_makhana.png"
+                  alt="Rotating Makhana Puff"
+                  className="gsap-slide-pop relative z-10 w-[56%] aspect-square object-contain drop-shadow-[0_14px_20px_rgba(82,44,40,0.24)]"
+                />
+                <span className="gsap-slide-pop absolute top-2 left-4 px-2.5 py-1 rounded-full bg-[#FFF8EE] border-2 border-[#3CA837] text-[#236B20] text-[10px] sm:text-xs font-black uppercase shadow-xs">
+                  0mg Chol
+                </span>
+                <span className="gsap-slide-pop absolute top-4 right-2 px-2.5 py-1 rounded-full bg-[#FFF8EE] border-2 border-[#D73B3A] text-[#B82928] text-[10px] sm:text-xs font-black uppercase shadow-xs">
+                  Low Calorie
+                </span>
+                <span className="gsap-slide-pop absolute bottom-4 left-2 px-2.5 py-1 rounded-full bg-[#FFF8EE] border-2 border-[#7B1FA2] text-[#6A1B9A] text-[10px] sm:text-xs font-black uppercase shadow-xs">
+                  Antioxidants
+                </span>
+                <span className="gsap-slide-pop absolute bottom-2 right-4 px-2.5 py-1 rounded-full bg-[#FFF8EE] border-2 border-[#E88938] text-[#9A4A0B] text-[10px] sm:text-xs font-black uppercase shadow-xs">
+                  K &amp; Mg Rich
+                </span>
+              </div>
+
+              <div className="w-full md:flex-1 flex flex-col items-center md:items-start text-center md:text-left">
+                <h3 className="gsap-slide-text font-display uppercase tracking-tight leading-[1.05] text-2xl sm:text-4xl lg:text-[42px] text-[#25100E]">
+                  LIGHT ON STOMACH. <span className="text-[#D73B3A]">BIG ON NUTRITION.</span>
+                </h3>
+
+                <div className="gsap-slide-text mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full max-w-xl text-left">
+                  {[
+                    { icon: <WheatOff className="w-4 h-4 text-[#3CA837]" />, title: "100% Gluten-Free", desc: "Pure water lily seed, zero wheat or maida" },
+                    { icon: <Heart className="w-4 h-4 text-[#D73B3A]" />, title: "Heart-Friendly", desc: "0mg cholesterol & zero trans fats" },
+                    { icon: <Zap className="w-4 h-4 text-[#E88938]" />, title: "Rich in Minerals", desc: "Natural source of Potassium & Magnesium" },
+                    { icon: <Shield className="w-4 h-4 text-[#7B1FA2]" />, title: "Antioxidant Defense", desc: "Flavonoids & gallic acid for cellular glow" },
+                    { icon: <Droplets className="w-4 h-4 text-[#1976D2]" />, title: "Zero Palm Oil", desc: "Slow-roasted light crunch, never greasy" },
+                    { icon: <Leaf className="w-4 h-4 text-[#3CA837]" />, title: "Easy Digestion", desc: "Airy & guilt-free for all-day snacking" },
+                  ].map((b) => (
+                    <div
+                      key={b.title}
+                      className="flex items-start gap-2.5 p-2.5 rounded-2xl bg-white/75 border border-[#522C28]/12"
+                    >
+                      <div className="mt-0.5 shrink-0">{b.icon}</div>
+                      <div>
+                        <p className="text-xs font-black uppercase text-[#25100E]">{b.title}</p>
+                        <p className="text-[11px] font-medium text-[#522C28]/75 leading-snug">{b.desc}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* SLIDE 3: 5-Sutta Jumbo Makhana */}
+          {activeSlide === 2 && (
+            <div className="w-full flex flex-col md:flex-row items-center justify-center gap-6 sm:gap-10 lg:gap-14">
+              <div className="relative w-[250px] sm:w-[330px] md:w-[370px] aspect-[360/270] shrink-0 flex items-center justify-center">
+                <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] rounded-full bg-[radial-gradient(circle,rgba(250,197,55,0.38)_0%,rgba(255,213,158,0.18)_60%,transparent_80%)]" />
+                <img
+                  src="/scroll/asset/08_makhana_leaf_cluster.png"
+                  alt="5-Sutta Jumbo Makhana Grade"
+                  className="gsap-slide-pop gsap-float-five relative z-10 w-[56%] aspect-square object-contain drop-shadow-[0_14px_20px_rgba(82,44,40,0.22)]"
+                />
+                <div className="gsap-slide-pop absolute top-2 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#25100E] text-[#FAC537] text-[10px] sm:text-xs font-black uppercase tracking-wider shadow-md">
+                  <Award className="w-3.5 h-3.5" />
+                  <span>5-Sutta Jumbo Grade</span>
+                </div>
+                <div className="gsap-slide-pop absolute bottom-1 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border-2 border-[#D73B3A] text-[#25100E] text-[10px] sm:text-xs font-black uppercase tracking-wider whitespace-nowrap shadow-sm">
+                  <MapPin className="w-3.5 h-3.5 text-[#D73B3A]" />
+                  <span>Hand-Sorted in Khagaria, Bihar</span>
+                </div>
+              </div>
+
+              <div className="w-full md:flex-1 flex flex-col items-center md:items-start text-center md:text-left">
+                <h3 className="gsap-slide-text font-display uppercase tracking-tight leading-[1.05] text-2xl sm:text-4xl lg:text-[42px] text-[#25100E]">
+                  ONLY <span className="text-[#D73B3A]">5-SUTTA JUMBO</span> SEEDS.
+                </h3>
+                <p className="gsap-slide-text mt-3 text-xs sm:text-sm md:text-base text-[#522C28]/85 font-medium max-w-xl leading-relaxed">
+                  Directly sourced from the historic wetlands of Khagaria, Bihar. We pick only the largest, airiest 5-sutta jumbo pops — never small or hard filler seeds — then roast and nitrogen-flush every pouch for lasting crunch.
+                </p>
+
+                <div className="gsap-slide-text mt-4 grid grid-cols-2 gap-2.5 w-full max-w-xl text-left">
+                  <div className="rounded-2xl border border-[#3CA837]/30 bg-white/75 p-3">
+                    <p className="text-[10px] sm:text-[11px] font-black uppercase tracking-wider text-[#236B20] mb-1">
+                      What Makes 5-Sutta Special
+                    </p>
+                    <ul className="space-y-1 text-[11px] sm:text-xs font-bold text-[#522C28]">
+                      <li className="flex items-center gap-1.5">
+                        <Check className="w-3.5 h-3.5 text-[#3CA837] shrink-0 stroke-[3]" />
+                        <span>Extra-Large Airy Puffs</span>
+                      </li>
+                      <li className="flex items-center gap-1.5">
+                        <Check className="w-3.5 h-3.5 text-[#3CA837] shrink-0 stroke-[3]" />
+                        <span>360° Even Spice Coating</span>
+                      </li>
+                      <li className="flex items-center gap-1.5">
+                        <Check className="w-3.5 h-3.5 text-[#3CA837] shrink-0 stroke-[3]" />
+                        <span>Nitrogen-Flushed Freshness</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div className="rounded-2xl border border-[#D73B3A]/25 bg-white/75 p-3">
+                    <p className="text-[10px] sm:text-[11px] font-black uppercase tracking-wider text-[#D73B3A] mb-1">
+                      Zero Compromises
+                    </p>
+                    <ul className="space-y-1 text-[11px] sm:text-xs font-bold text-[#522C28]">
+                      <li className="flex items-center gap-1.5">
+                        <X className="w-3.5 h-3.5 text-[#D73B3A] shrink-0 stroke-[3]" />
+                        <span>Zero Filler Seeds</span>
+                      </li>
+                      <li className="flex items-center gap-1.5">
+                        <X className="w-3.5 h-3.5 text-[#D73B3A] shrink-0 stroke-[3]" />
+                        <span>Zero Sticky Clumps</span>
+                      </li>
+                      <li className="flex items-center gap-1.5">
+                        <X className="w-3.5 h-3.5 text-[#D73B3A] shrink-0 stroke-[3]" />
+                        <span>Zero Artificial Colors</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
 
-              </div>
+        {/* Prev / Next Controls + Dots */}
+        <div className="mt-4 flex items-center justify-center gap-4">
+          <button
+            type="button"
+            onClick={goPrev}
+            aria-label="Previous slide"
+            className="w-9 h-9 rounded-full bg-white border border-[#522C28]/20 text-[#25100E] hover:bg-[#25100E] hover:text-[#FFCD3C] flex items-center justify-center shadow-xs transition-colors cursor-pointer"
+          >
+            <ChevronLeft className="w-4 h-4 stroke-[2.5]" />
+          </button>
+
+          <div className="flex items-center gap-2">
+            {SLIDE_TABS.map((tab, idx) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveSlide(idx)}
+                aria-label={`Go to ${tab.label}`}
+                className={`h-2.5 rounded-full transition-all cursor-pointer ${
+                  idx === activeSlide ? "w-7 bg-[#D73B3A]" : "w-2.5 bg-[#522C28]/25 hover:bg-[#522C28]/45"
+                }`}
+              />
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={goNext}
+            aria-label="Next slide"
+            className="w-9 h-9 rounded-full bg-white border border-[#522C28]/20 text-[#25100E] hover:bg-[#25100E] hover:text-[#FFCD3C] flex items-center justify-center shadow-xs transition-colors cursor-pointer"
+          >
+            <ChevronRight className="w-4 h-4 stroke-[2.5]" />
+          </button>
+        </div>
+      </div>
     </section>
   );
 }

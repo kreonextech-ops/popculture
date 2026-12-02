@@ -322,9 +322,9 @@ export const PRODUCTS: Record<string, ProductDetails> = {
       { label: "Sodium", amount: "600mg", dailyValue: "6.0%", isBold: true },
     ],
     pricing: {
-      single: { label: "Pack of 4 (4pcs)", count: "4 × 55g Pouches (220g)", price: 596, originalPrice: 596, badge: "MIN. 4 PACKS" },
-      trio: { label: "Pack of 8 (8pcs)", count: "8 × 55g Pouches (440g)", price: 1192, originalPrice: 1192, badge: "POPULAR" },
-      party: { label: "Party Box (12pcs)", count: "12 × 55g Pouches (660g)", price: 1788, originalPrice: 1788 },
+      single: { label: "1 Pouch (55g)", count: "1 × 55g Pouch", price: 149, originalPrice: 149, badge: "SINGLE POUCH" },
+      trio: { label: "Pack of 4 (4pcs)", count: "4 × 55g Pouches (220g)", price: 596, originalPrice: 596, badge: "POPULAR" },
+      party: { label: "Pack of 8 (8pcs)", count: "8 × 55g Pouches (440g)", price: 1192, originalPrice: 1192 },
     },
     faqs: [
       {
@@ -420,9 +420,9 @@ export const PRODUCTS: Record<string, ProductDetails> = {
       { label: "Sodium", amount: "290mg", dailyValue: "2.90%", isBold: true },
     ],
     pricing: {
-      single: { label: "Pack of 4 (4pcs)", count: "4 × 55g Pouches (220g)", price: 596, originalPrice: 596, badge: "MIN. 4 PACKS" },
-      trio: { label: "Pack of 8 (8pcs)", count: "8 × 55g Pouches (440g)", price: 1192, originalPrice: 1192, badge: "POPULAR" },
-      party: { label: "Party Box (12pcs)", count: "12 × 55g Pouches (660g)", price: 1788, originalPrice: 1788 },
+      single: { label: "1 Pouch (55g)", count: "1 × 55g Pouch", price: 149, originalPrice: 149, badge: "SINGLE POUCH" },
+      trio: { label: "Pack of 4 (4pcs)", count: "4 × 55g Pouches (220g)", price: 596, originalPrice: 596, badge: "POPULAR" },
+      party: { label: "Pack of 8 (8pcs)", count: "8 × 55g Pouches (440g)", price: 1192, originalPrice: 1192 },
     },
     faqs: [
       {
@@ -519,9 +519,9 @@ export const PRODUCTS: Record<string, ProductDetails> = {
       { label: "Sodium", amount: "315.0mg", dailyValue: "3.9%", isBold: true },
     ],
     pricing: {
-      single: { label: "Pack of 4 (4pcs)", count: "4 × 55g Pouches (220g)", price: 596, originalPrice: 596, badge: "MIN. 4 PACKS" },
-      trio: { label: "Pack of 8 (8pcs)", count: "8 × 55g Pouches (440g)", price: 1192, originalPrice: 1192, badge: "POPULAR" },
-      party: { label: "Party Box (12pcs)", count: "12 × 55g Pouches (660g)", price: 1788, originalPrice: 1788 },
+      single: { label: "1 Pouch (55g)", count: "1 × 55g Pouch", price: 149, originalPrice: 149, badge: "SINGLE POUCH" },
+      trio: { label: "Pack of 4 (4pcs)", count: "4 × 55g Pouches (220g)", price: 596, originalPrice: 596, badge: "POPULAR" },
+      party: { label: "Pack of 8 (8pcs)", count: "8 × 55g Pouches (440g)", price: 1192, originalPrice: 1192 },
     },
     faqs: [
       {
@@ -613,9 +613,9 @@ export const PRODUCTS: Record<string, ProductDetails> = {
       { label: "Sodium", amount: "120mg", dailyValue: "1.20%", isBold: true },
     ],
     pricing: {
-      single: { label: "1 Pouch (250g)", count: "250g Jumbo Pouch", price: 399, originalPrice: 399, badge: "SINGLE POUCH" },
-      trio: { label: "Pack of 2 (500g)", count: "2 × 250g (500g)", price: 798, originalPrice: 798 },
-      party: { label: "Pack of 3 (750g)", count: "3 × 250g (750g)", price: 1197, originalPrice: 1197 },
+      single: { label: "1 Pouch (250g)", count: "250g Jumbo Pouch", price: 449, originalPrice: 449, badge: "SINGLE POUCH" },
+      trio: { label: "Pack of 2 (500g)", count: "2 × 250g (500g)", price: 898, originalPrice: 898 },
+      party: { label: "Pack of 3 (750g)", count: "3 × 250g (750g)", price: 1347, originalPrice: 1347 },
     },
     faqs: [
       {
@@ -709,9 +709,9 @@ export const PRODUCTS: Record<string, ProductDetails> = {
       { label: "Sodium", amount: "567.29mg", dailyValue: "2.90%", isBold: true },
     ],
     pricing: {
-      single: { label: "Pack of 4 (4pcs)", count: "4 × 55g Pouches (220g)", price: 596, originalPrice: 596, badge: "MIN. 4 PACKS" },
-      trio: { label: "Pack of 8 (8pcs)", count: "8 × 55g Pouches (440g)", price: 1192, originalPrice: 1192, badge: "POPULAR" },
-      party: { label: "Party Box (12pcs)", count: "12 × 55g Pouches (660g)", price: 1788, originalPrice: 1788 },
+      single: { label: "1 Pouch (55g)", count: "1 × 55g Pouch", price: 149, originalPrice: 149, badge: "SINGLE POUCH" },
+      trio: { label: "Pack of 4 (4pcs)", count: "4 × 55g Pouches (220g)", price: 596, originalPrice: 596, badge: "POPULAR" },
+      party: { label: "Pack of 8 (8pcs)", count: "8 × 55g Pouches (440g)", price: 1192, originalPrice: 1192 },
     },
     faqs: [
       {

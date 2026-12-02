@@ -33,7 +33,7 @@ export default function ShippingReturnsPage() {
               facility via Shiprocket courier partners. Typical delivery takes 2–4 business days in
               metro cities, 4–6 business days pan-India, and 5–8 business days for special/remote
               locations (North-East, J&amp;K, Andaman &amp; Nicobar). Orders of ₹699 or more ship free;
-              orders below ₹699 carry a flat ₹70 delivery charge.
+              orders below ₹699 carry a flat ₹80 delivery charge.
             </p>
           </section>
 

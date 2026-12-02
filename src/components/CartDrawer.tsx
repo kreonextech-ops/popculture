@@ -176,7 +176,7 @@ export default function CartDrawer() {
     loadShiprocket();
   }, []);
 
-  const deliveryFee = subtotal >= 699 ? 0 : 70;
+  const deliveryFee = subtotal >= 699 ? 0 : 80;
   const finalTotal = subtotal + deliveryFee;
 
   const handleShiprocketCheckout = async (e?: React.MouseEvent, authenticatedUser?: AuthUser | null) => {
@@ -368,7 +368,7 @@ export default function CartDrawer() {
                 ) : (
                   <span>
                     Add ₹{699 - subtotal} more for{" "}
-                    <span className="text-[#D73B3A]">FREE delivery</span> (₹70 delivery below ₹699)
+                    <span className="text-[#D73B3A]">FREE delivery</span> (₹80 delivery below ₹699)
                   </span>
                 )}
               </span>

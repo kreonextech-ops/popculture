@@ -26,16 +26,17 @@ import {
 import { PRODUCTS, COMBOS, ProductDetails } from "@/data/products";
 import { useCart } from "@/components/CartContext";
 import Navbar from "@/components/Navbar";
+import ProductReviews from "@/components/ProductReviews";
 import type { StoreProduct } from "@/lib/store";
 
 const COMBO_FLAVOUR_SLUGS: Record<string, string[]> = {
-  "all-4-flavours-box": ["cheddar-cheese", "peri-peri", "cream-and-onion", "pink-salt"],
-  "bestseller-crunch-bundle": ["cheddar-cheese", "peri-peri", "cream-and-onion", "pink-salt"],
-  "cheese-and-spice-fiesta": ["cheddar-cheese", "peri-peri"],
-  "mega-crunch-party-stash": ["cheddar-cheese", "peri-peri", "cream-and-onion", "pink-salt"],
-  "ultimate-trio-pack": ["cheddar-cheese", "peri-peri", "cream-and-onion"],
-  "party-crunch-box": ["cheddar-cheese", "peri-peri", "cream-and-onion", "pink-salt"],
-  "mega-muncher-stash": ["cheddar-cheese", "peri-peri", "cream-and-onion", "pink-salt"],
+  "all-4-flavours-box": ["peri-peri", "cheddar-cheese", "cream-and-onion", "pink-salt"],
+  "bestseller-crunch-bundle": ["peri-peri", "cheddar-cheese", "cream-and-onion", "pink-salt"],
+  "cheese-and-spice-fiesta": ["peri-peri", "cheddar-cheese"],
+  "mega-crunch-party-stash": ["peri-peri", "cheddar-cheese", "cream-and-onion", "pink-salt"],
+  "ultimate-trio-pack": ["peri-peri", "cheddar-cheese", "cream-and-onion"],
+  "party-crunch-box": ["peri-peri", "cheddar-cheese", "cream-and-onion", "pink-salt"],
+  "mega-muncher-stash": ["peri-peri", "cheddar-cheese", "cream-and-onion", "pink-salt"],
 };
 
 export default function ProductDetailPage() {
@@ -984,6 +985,11 @@ export default function ProductDetailPage() {
           </div>
         </div>
       </section>
+
+      {/* =========================================================================
+          CUSTOMER REVIEWS & PHOTO UPLOADS
+          ========================================================================= */}
+      <ProductReviews productSlug={product.slug} productName={product.name} />
 
       {/* =========================================================================
           FAQ ACCORDION

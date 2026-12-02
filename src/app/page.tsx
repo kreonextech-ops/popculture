@@ -655,26 +655,9 @@ export default function BiteJoyPage() {
       accentBg: "#F37D20",
     },
     {
-      id: "pinksalt",
-      slug: "pink-salt",
-      code: "03 / 05",
-      name: "HIMALAYAN PINK SALT",
-      tagline: "",
-      description: "",
-      packImage: "/packets/himalayan-salt.png",
-      bgSvg: "/product-bg/pink-salt.webp",
-      bgMobileSvg: "/product-bg/mobile-pink-salt.webp",
-      themeBg: "#FFF3F5",
-      themeColor: "#E1366C",
-      planetGradient: "radial-gradient(circle at 35% 30%, #FFB3C7 0%, #E1366C 55%, #7A1238 100%)",
-      glowColor: "rgba(225, 54, 108, 0.45)",
-      badge: "🧂 PINK SALT",
-      accentBg: "#E1366C",
-    },
-    {
       id: "cream-onion",
       slug: "cream-and-onion",
-      code: "04 / 05",
+      code: "03 / 05",
       name: "CREAM & ONION",
       tagline: "",
       description: "",
@@ -687,6 +670,23 @@ export default function BiteJoyPage() {
       glowColor: "rgba(139, 30, 63, 0.45)",
       badge: "🧅 CREAM & ONION",
       accentBg: "#8B1E3F",
+    },
+    {
+      id: "pinksalt",
+      slug: "pink-salt",
+      code: "04 / 05",
+      name: "HIMALAYAN PINK SALT",
+      tagline: "",
+      description: "",
+      packImage: "/packets/himalayan-salt.png",
+      bgSvg: "/product-bg/pink-salt.webp",
+      bgMobileSvg: "/product-bg/mobile-pink-salt.webp",
+      themeBg: "#FFF3F5",
+      themeColor: "#E1366C",
+      planetGradient: "radial-gradient(circle at 35% 30%, #FFB3C7 0%, #E1366C 55%, #7A1238 100%)",
+      glowColor: "rgba(225, 54, 108, 0.45)",
+      badge: "🧂 PINK SALT",
+      accentBg: "#E1366C",
     },
     {
       id: "plain",
@@ -806,21 +806,21 @@ export default function BiteJoyPage() {
             {/* Right/Bottom Column: Pouches resting on marquee floor */}
             <div className="relative w-full lg:w-[54%] flex items-end justify-center lg:justify-end self-end mt-auto pt-1 sm:pt-4 lg:pt-8 pb-5 min-[400px]:pb-6 sm:pb-14 lg:pb-14">
               <div className="relative flex items-end justify-center max-w-full pr-1 sm:pr-3 lg:pr-4">
-                {/* Base Flow Container (4 Signature Flavours in Symmetrical Balanced Arc) */}
+                {/* Base Flow Container (4 Signature Flavours: Peri Peri, Cheddar Cheese, Cream & Onion, Pink Salt) */}
                 <div className="relative z-10 flex items-end justify-center pointer-events-none scale-[0.92] min-[380px]:scale-[0.96] min-[440px]:scale-100 origin-bottom -translate-y-3 sm:-translate-y-6 lg:-translate-y-8">
-                  {/* 1. Left Wing: Cheddar Cheese */}
+                  {/* 1. Left Wing: Peri Peri */}
                   <button
                     type="button"
-                    aria-label="Preview Cheddar Cheese"
+                    aria-label="Preview Peri Peri"
                     onClick={() => {
-                      changeFlavour(1);
+                      changeFlavour(0);
                       instantJumpTo("#flavours");
                     }}
                     className="relative z-20 pointer-events-auto cursor-pointer translate-y-[2px] -rotate-[6.5deg] hover:-translate-y-3 transition-transform duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] origin-bottom shrink-0 will-change-transform"
                   >
                     <img
-                      src="/packets/cheddar-cheese.png"
-                      alt="Cheddar Cheese Makhana Pouch"
+                      src="/packets/peri-peri.png"
+                      alt="Peri Peri Makhana Pouch"
                       loading="eager"
                       fetchPriority="high"
                       decoding="async"
@@ -828,19 +828,19 @@ export default function BiteJoyPage() {
                     />
                   </button>
 
-                  {/* 2. Center-Left Hero: Peri Peri Punch */}
+                  {/* 2. Center-Left Hero: Cheddar Cheese */}
                   <button
                     type="button"
-                    aria-label="Preview Peri Peri Punch"
+                    aria-label="Preview Cheddar Cheese"
                     onClick={() => {
-                      changeFlavour(0);
+                      changeFlavour(1);
                       instantJumpTo("#flavours");
                     }}
                     className="relative z-30 pointer-events-auto cursor-pointer -ml-[24px] min-[380px]:-ml-[28px] min-[440px]:-ml-[34px] sm:-ml-[42px] md:-ml-[48px] lg:-ml-[54px] xl:-ml-[62px] -translate-y-[4px] sm:-translate-y-[6px] -rotate-[2deg] hover:-translate-y-4 transition-transform duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] origin-bottom shrink-0 will-change-transform"
                   >
                     <img
-                      src="/packets/peri-peri.png"
-                      alt="Peri Peri Makhana Pouch"
+                      src="/packets/cheddar-cheese.png"
+                      alt="Cheddar Cheese Makhana Pouch"
                       loading="eager"
                       fetchPriority="high"
                       decoding="async"
@@ -853,7 +853,7 @@ export default function BiteJoyPage() {
                     type="button"
                     aria-label="Preview Cream & Onion"
                     onClick={() => {
-                      changeFlavour(3);
+                      changeFlavour(2);
                       instantJumpTo("#flavours");
                     }}
                     className="relative z-30 pointer-events-auto cursor-pointer -ml-[24px] min-[380px]:-ml-[28px] min-[440px]:-ml-[34px] sm:-ml-[42px] md:-ml-[48px] lg:-ml-[54px] xl:-ml-[62px] -translate-y-[4px] sm:-translate-y-[6px] rotate-[2deg] hover:-translate-y-4 transition-transform duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] origin-bottom shrink-0 will-change-transform"
@@ -873,7 +873,7 @@ export default function BiteJoyPage() {
                     type="button"
                     aria-label="Preview Himalayan Pink Salt"
                     onClick={() => {
-                      changeFlavour(2);
+                      changeFlavour(3);
                       instantJumpTo("#flavours");
                     }}
                     className="relative z-20 pointer-events-auto cursor-pointer -ml-[24px] min-[380px]:-ml-[28px] min-[440px]:-ml-[34px] sm:-ml-[42px] md:-ml-[48px] lg:-ml-[54px] xl:-ml-[62px] translate-y-[2px] rotate-[6.5deg] hover:-translate-y-3 transition-transform duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] origin-bottom shrink-0 will-change-transform"
@@ -1071,9 +1071,9 @@ export default function BiteJoyPage() {
             </h3>
           </Link>
 
-          {/* 2. Premium Tactile Flavour Switcher Dock */}
-          <div className="mt-2 sm:mt-2.5 z-30 max-w-full px-2">
-            <div className="inline-flex flex-nowrap max-w-full overflow-x-auto no-scrollbar justify-center items-center gap-1 sm:gap-2 p-1 sm:p-1.5 rounded-full bg-white/95 shadow-[0_4px_16px_rgba(37,16,14,0.12)] border border-[#25100E]/15">
+          {/* 2. Premium Tactile Flavour Switcher Dock (2-line wrap on mobile, 1-line pill on desktop) */}
+          <div className="mt-2 sm:mt-2.5 z-30 max-w-full px-1 sm:px-2">
+            <div className="inline-flex flex-wrap sm:flex-nowrap max-w-[340px] sm:max-w-full justify-center items-center gap-1.5 sm:gap-2 p-1.5 sm:p-1.5 rounded-3xl sm:rounded-full bg-white/95 shadow-[0_4px_16px_rgba(37,16,14,0.12)] border border-[#25100E]/15">
               {flavourPlanets.map((flavour, idx) => {
                 const isActive = activePlanetIndex === idx;
                 const activeClasses =
@@ -1542,7 +1542,7 @@ export default function BiteJoyPage() {
                   name: "What are the shipping charges and delivery times across India?",
                   acceptedAnswer: {
                     "@type": "Answer",
-                    text: "Orders of ₹699 or more ship free across India. Orders below ₹699 carry a flat ₹70 delivery charge. Delivery typically takes 2–4 business days in metro cities and 4–6 business days pan-India.",
+                    text: "Orders of ₹699 or more ship free across India. Orders below ₹699 carry a flat ₹80 delivery charge. Delivery typically takes 2–4 business days in metro cities and 4–6 business days pan-India.",
                   },
                 },
                 {
@@ -1582,7 +1582,7 @@ export default function BiteJoyPage() {
               },
               {
                 q: "What are the shipping charges and delivery times?",
-                a: "Orders ₹699+ ship free pan-India; orders below ₹699 have a flat ₹70 delivery fee. Typical transit is 2–4 business days in metros and 4–6 business days pan-India.",
+                a: "Orders ₹699+ ship free pan-India; orders below ₹699 have a flat ₹80 delivery fee. Typical transit is 2–4 business days in metros and 4–6 business days pan-India.",
               },
               {
                 q: "Where are your lotus seeds sourced from?",

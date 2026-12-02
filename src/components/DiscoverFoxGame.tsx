@@ -44,8 +44,14 @@ const ALL_SPRITES = [
 export default function DiscoverFoxGame() {
   const { user, refreshUser } = useAuth();
   const userRef = useRef(user);
+  const [highScore, setHighScore] = useState(0);
   useEffect(() => {
     userRef.current = user;
+    if (user) {
+      setHighScore((prev) => Math.max(prev, Number(user.gameHighScore) || 0));
+    } else {
+      setHighScore(0);
+    }
   }, [user]);
 
   // Sky Theme State
@@ -58,7 +64,6 @@ export default function DiscoverFoxGame() {
   const [gameStarted, setGameStarted] = useState(false);
   const [gameOver, setGameOver] = useState(false);
   const [finalScore, setFinalScore] = useState(0);
-  const [highScore, setHighScore] = useState(0);
   const [earnedPoints, setEarnedPoints] = useState<number | null>(null);
   const [savingScore, setSavingScore] = useState(false);
   const [showLeaderboard, setShowLeaderboard] = useState(false);
@@ -589,7 +594,7 @@ export default function DiscoverFoxGame() {
             distanceRef.current += gameSpeedRef.current * timeFactor;
             const baseSpeed = isDesktop ? 6.2 : 4.8;
             const dynamicSpeed = Math.min(
-              isDesktop ? 13.5 : 9.8,
+              baseSpeed * 10,
               baseSpeed + (distanceRef.current / 3600) * (isDesktop ? 2.2 : 1.5)
             );
             gameSpeedRef.current = dynamicSpeed;
@@ -887,6 +892,9 @@ export default function DiscoverFoxGame() {
     night: "from-[#1B1A47] via-[#482868] to-[#8C3E7B]",
   };
 
+  const loggedInBest = user ? Math.max(highScore, Number(user.gameHighScore) || 0) : null;
+  const topScorer = leaderboard[0] || null;
+
   return (
     <div
       ref={arenaRef}
@@ -940,7 +948,7 @@ export default function DiscoverFoxGame() {
           /* =========================================================================
              IDLE / LANDING TOP CTA BADGE (Decluttered, minimal, engaging)
              ========================================================================= */
-          <div className="flex items-center justify-center">
+          <div className="flex flex-col items-center gap-2">
             <button
               type="button"
               onClick={triggerJump}
@@ -952,6 +960,38 @@ export default function DiscoverFoxGame() {
               </span>
               <span className="text-sm sm:text-base">🍿</span>
             </button>
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="flex flex-wrap items-center justify-center gap-2"
+            >
+              <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/40 backdrop-blur-md border border-white/20 text-white text-[11px] sm:text-xs font-bold shadow-md">
+                <span className="text-white/80 uppercase">Your Top Score:</span>
+                {user ? (
+                  <span className="font-mono font-black text-[#FFCD3C]">{loggedInBest}m</span>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setShowAuthModal(true)}
+                    className="font-black text-[#FFCD3C] underline cursor-pointer"
+                  >
+                    Sign in
+                  </button>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowLeaderboard(true)}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FAC537] hover:bg-[#ffcf4f] text-[#522C28] text-[11px] sm:text-xs font-black shadow-md transition-colors cursor-pointer"
+              >
+                <span>🏆</span>
+                <span className="uppercase">Top Scorer</span>
+                {topScorer && (
+                  <span className="font-mono text-[10px] sm:text-xs opacity-90 truncate max-w-[140px] sm:max-w-[190px]">
+                    ({topScorer.name} • {topScorer.highScore}m)
+                  </span>
+                )}
+              </button>
+            </div>
           </div>
         ) : (
           /* =========================================================================
@@ -973,9 +1013,9 @@ export default function DiscoverFoxGame() {
                   </span>
                 </div>
                 <div className="flex items-center gap-1">
-                  <span className="text-white/70 uppercase text-[10px] sm:text-xs">Best:</span>
+                  <span className="text-white/70 uppercase text-[10px] sm:text-xs">Your Top Score:</span>
                   <span ref={bestTextRef} className="font-mono text-[11px] sm:text-sm text-white/90">
-                    {highScore}m
+                    {user ? `${loggedInBest}m` : `${highScore}m`}
                   </span>
                 </div>
                 <div className="flex items-center gap-1 px-1.5 sm:px-2.5 py-0.5 rounded-md bg-white/15 border border-white/10">
@@ -1007,9 +1047,9 @@ export default function DiscoverFoxGame() {
               <button
                 type="button"
                 onClick={() => setShowLeaderboard(true)}
-                className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-white/15 hover:bg-white/25 text-white text-[10px] sm:text-[11px] font-black uppercase tracking-wide cursor-pointer"
+                className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-[#FAC537] hover:bg-[#ffcf4f] text-[#522C28] text-[10px] sm:text-[11px] font-black uppercase tracking-wide cursor-pointer"
               >
-                🏆 Top Runs
+                🏆 Top Scorer
               </button>
               {/* Mobile-Only Fullscreen Landscape Toggle Button */}
               {!isLandscapeMode ? (
@@ -1402,15 +1442,27 @@ export default function DiscoverFoxGame() {
                 <p className="text-[11px] sm:text-xs text-[#522C28]/80 font-sans mt-0.5">
                   You tripped over a street snack!
                 </p>
-                <div className="mt-2.5 flex items-center justify-center gap-4 sm:gap-5 py-2 px-5 rounded-2xl bg-[#FFF8EE] border border-[#522C28]/10">
+                <div className="mt-2.5 grid grid-cols-3 items-center gap-2 py-2 px-3 rounded-2xl bg-[#FFF8EE] border border-[#522C28]/10">
                   <div className="text-center">
                     <span className="text-[9px] sm:text-[10px] uppercase font-bold text-[#522C28]/60 block">Distance</span>
-                    <span className="font-mono text-lg sm:text-xl font-black text-[#522C28]">{finalScore}m</span>
+                    <span className="font-mono text-base sm:text-lg font-black text-[#522C28]">{finalScore}m</span>
                   </div>
-                  <div className="w-[1px] h-7 bg-[#522C28]/15" />
+                  <div className="text-center border-x border-[#522C28]/15 px-1">
+                    <span className="text-[9px] sm:text-[10px] uppercase font-bold text-[#522C28]/60 block">Your Top Score</span>
+                    <span className="font-mono text-base sm:text-lg font-black text-[#D73B3A]">
+                      {user ? `${loggedInBest}m` : `${highScore}m`}
+                    </span>
+                  </div>
                   <div className="text-center">
-                    <span className="text-[9px] sm:text-[10px] uppercase font-bold text-[#522C28]/60 block">Best</span>
-                    <span className="font-mono text-lg sm:text-xl font-black text-[#FFCD3C]">{highScore}m</span>
+                    <span className="text-[9px] sm:text-[10px] uppercase font-bold text-[#522C28]/60 block">Top Scorer</span>
+                    <span className="font-mono text-base sm:text-lg font-black text-[#F37D20] block leading-tight">
+                      {topScorer ? `${topScorer.highScore}m` : "—"}
+                    </span>
+                    {topScorer && (
+                      <span className="text-[9px] font-bold text-[#522C28]/70 truncate block max-w-[85px] mx-auto">
+                        {topScorer.name}
+                      </span>
+                    )}
                   </div>
                 </div>
 
@@ -1448,9 +1500,19 @@ export default function DiscoverFoxGame() {
                     setEarnedPoints(null);
                     resetToRun();
                   }}
-                  className="w-full py-2.5 sm:py-3 rounded-2xl bg-[#D73B3A] hover:bg-[#FB0008] active:scale-95 text-white font-display text-xs sm:text-sm uppercase tracking-wider shadow-lg transition-all"
+                  className="w-full py-2.5 sm:py-3 rounded-2xl bg-[#D73B3A] hover:bg-[#FB0008] active:scale-95 text-white font-display text-xs sm:text-sm uppercase tracking-wider shadow-lg transition-all cursor-pointer"
                 >
                   Sprint Again
+                </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setShowLeaderboard(true);
+                  }}
+                  className="w-full py-2 rounded-2xl bg-[#FAC537]/25 hover:bg-[#FAC537]/40 border border-[#FAC537] text-[#522C28] font-display text-xs uppercase tracking-wider transition-all cursor-pointer"
+                >
+                  🏆 Top Scorer (Top 10)
                 </button>
                 {isLandscapeMode && (
                   <button
@@ -1486,7 +1548,7 @@ export default function DiscoverFoxGame() {
               <div className="flex items-center justify-between mb-3">
                 <div>
                   <h4 className="font-display text-xl uppercase text-[#25100E]">
-                    🏆 Monthly Hamper Contest
+                    🏆 Top Scorer (Top 10)
                   </h4>
                   <p className="text-[10px] font-bold text-[#D73B3A]">
                     🎁 Longest runner each month wins a curated Snack Hamper!
@@ -1495,10 +1557,24 @@ export default function DiscoverFoxGame() {
                 <button
                   type="button"
                   onClick={() => setShowLeaderboard(false)}
-                  className="text-xs font-black px-2 py-1 rounded-full bg-[#FFF8EE]"
+                  className="text-xs font-black px-2 py-1 rounded-full bg-[#FFF8EE] cursor-pointer"
                 >
                   ✕
                 </button>
+              </div>
+              <div className="grid grid-cols-2 gap-2 mb-3">
+                <div className="p-2.5 rounded-xl bg-[#FFF8EE] border border-[#522C28]/15">
+                  <span className="text-[9px] uppercase font-bold text-[#522C28]/60 block">Your Top Score</span>
+                  <span className="font-mono text-sm font-black text-[#D73B3A]">
+                    {user ? `${loggedInBest}m` : "Sign in to save"}
+                  </span>
+                </div>
+                <div className="p-2.5 rounded-xl bg-[#FFF3DC] border border-[#FAC537]/60">
+                  <span className="text-[9px] uppercase font-bold text-[#522C28]/60 block">👑 #1 Top Scorer</span>
+                  <span className="text-xs font-black text-[#25100E] truncate block">
+                    {topScorer ? `${topScorer.name} (${topScorer.highScore}m)` : "No runs yet"}
+                  </span>
+                </div>
               </div>
               {leaderboard.length === 0 ? (
                 <p className="text-xs font-semibold text-[#522C28]/70 py-6 text-center">
