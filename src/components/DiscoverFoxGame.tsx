@@ -77,6 +77,7 @@ export default function DiscoverFoxGame() {
   const [isGuestMode, setIsGuestMode] = useState(false);
   const isGuestModeRef = useRef(false);
   const [showAuthModal, setShowAuthModal] = useState(false);
+  const startRunOnAuthRef = useRef(false);
   const showAuthModalRef = useRef(false);
   useEffect(() => {
     showAuthModalRef.current = showAuthModal;
@@ -221,8 +222,8 @@ export default function DiscoverFoxGame() {
       setIsDesktopScreen(isDesktop);
       isDesktopRef.current = isDesktop;
 
-      // Auto-switch to landscape mode only if user physically turns phone sideways (and not mid-exit)
-      if (!isDesktop && !isPortrait && !exitingLandscapeRef.current) {
+      // Auto-switch to landscape mode only if user physically turns phone sideways while playing (and not mid-exit)
+      if (!isDesktop && !isPortrait && !exitingLandscapeRef.current && gameStartedRef.current) {
         setIsLandscapeMode(true);
       } else if (
         !isDesktop &&
@@ -440,7 +441,7 @@ export default function DiscoverFoxGame() {
   }, []);
 
   const handleTouchStart = useCallback((e: React.TouchEvent) => {
-    if (showLeaderboardRef.current || showAuthModalRef.current) return;
+    if (!gameStartedRef.current || showLeaderboardRef.current || showAuthModalRef.current) return;
     if ((e.target as HTMLElement)?.closest("button, a, input, select")) return;
     if (e.touches.length !== 1) return;
     const t = e.touches[0];
@@ -448,7 +449,7 @@ export default function DiscoverFoxGame() {
   }, []);
 
   const handleTouchMove = useCallback((e: React.TouchEvent) => {
-    if (!touchStartRef.current) return;
+    if (!gameStartedRef.current || !touchStartRef.current) return;
     const t = e.touches[0];
     const { dx, dy } = getGameDelta(touchStartRef.current.x, touchStartRef.current.y, t.clientX, t.clientY);
 
@@ -464,17 +465,13 @@ export default function DiscoverFoxGame() {
   }, [triggerSlide, triggerJump, getGameDelta]);
 
   const handleTouchEnd = useCallback((e: React.TouchEvent) => {
-    if (showLeaderboardRef.current || showAuthModalRef.current) return;
+    if (!gameStartedRef.current || showLeaderboardRef.current || showAuthModalRef.current) return;
     if ((e.target as HTMLElement)?.closest("button, a, input, select")) return;
     if (!touchStartRef.current) return;
     const start = touchStartRef.current;
     touchStartRef.current = null;
 
     if (modeRef.current === "crash" || showLeaderboardRef.current || showAuthModalRef.current) return;
-    if (!gameStartedRef.current) {
-      triggerJump();
-      return;
-    }
 
     const end = e.changedTouches[0];
     if (!end) return;
@@ -490,7 +487,7 @@ export default function DiscoverFoxGame() {
   }, [triggerJump, triggerSlide, getGameDelta]);
 
   const handleArenaClick = useCallback((e: React.MouseEvent) => {
-    if (showLeaderboardRef.current || showAuthModalRef.current) return;
+    if (!gameStartedRef.current || showLeaderboardRef.current || showAuthModalRef.current) return;
     if ((e.target as HTMLElement)?.closest("button, a, input, select")) return;
     triggerJump();
   }, [triggerJump]);
@@ -1008,7 +1005,10 @@ export default function DiscoverFoxGame() {
                 ) : (
                   <button
                     type="button"
-                    onClick={() => setShowAuthModal(true)}
+                    onClick={() => {
+                      startRunOnAuthRef.current = false;
+                      setShowAuthModal(true);
+                    }}
                     className="font-black text-[#FFCD3C] underline cursor-pointer"
                   >
                     Sign in
@@ -1410,6 +1410,7 @@ export default function DiscoverFoxGame() {
                   onClick={(e) => {
                     e.stopPropagation();
                     if (!user) {
+                      startRunOnAuthRef.current = true;
                       setShowAuthModal(true);
                       return;
                     }
@@ -1659,7 +1660,10 @@ export default function DiscoverFoxGame() {
           setShowAuthModal(false);
           isGuestModeRef.current = false;
           setIsGuestMode(false);
-          resetToRun();
+          if (startRunOnAuthRef.current) {
+            startRunOnAuthRef.current = false;
+            resetToRun();
+          }
         }}
       />
     </div>
