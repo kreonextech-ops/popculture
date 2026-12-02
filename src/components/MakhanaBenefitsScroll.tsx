@@ -21,7 +21,7 @@ import {
 const SLIDE_TABS = [
   { id: "makhana-showcase", label: "01 Pure Makhana" },
   { id: "makhana-benefits", label: "02 All Benefits" },
-  { id: "five-sutta", label: "03 5-Sutta Jumbo" },
+  { id: "five-sutta", label: "03 5-Sutta Makhana" },
 ];
 
 export default function MakhanaBenefitsScroll() {
@@ -269,19 +269,19 @@ export default function MakhanaBenefitsScroll() {
             </div>
           )}
 
-          {/* SLIDE 3: 5-Sutta Jumbo Makhana */}
+          {/* SLIDE 3: 5-Sutta Makhana */}
           {activeSlide === 2 && (
             <div className="w-full flex flex-col md:flex-row items-center justify-center gap-3 sm:gap-10 lg:gap-14">
               <div className="relative w-[190px] sm:w-[330px] md:w-[370px] aspect-[360/270] shrink-0 flex items-center justify-center">
                 <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] rounded-full bg-[radial-gradient(circle,rgba(250,197,55,0.38)_0%,rgba(255,213,158,0.18)_60%,transparent_80%)]" />
                 <img
                   src="/scroll/asset/08_makhana_leaf_cluster.png"
-                  alt="5-Sutta Jumbo Makhana Grade"
+                  alt="5-Sutta Makhana Grade"
                   className="gsap-slide-pop gsap-float-five relative z-10 w-[56%] aspect-square object-contain drop-shadow-[0_14px_20px_rgba(82,44,40,0.22)]"
                 />
                 <div className="gsap-slide-pop absolute top-2 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#25100E] text-[#FAC537] text-[10px] sm:text-xs font-black uppercase tracking-wider shadow-md">
                   <Award className="w-3.5 h-3.5" />
-                  <span>5-Sutta Jumbo Grade</span>
+                  <span>5-Sutta Grade</span>
                 </div>
                 <div className="gsap-slide-pop absolute bottom-1 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border-2 border-[#D73B3A] text-[#25100E] text-[10px] sm:text-xs font-black uppercase tracking-wider whitespace-nowrap shadow-sm">
                   <MapPin className="w-3.5 h-3.5 text-[#D73B3A]" />
@@ -291,10 +291,10 @@ export default function MakhanaBenefitsScroll() {
 
               <div className="w-full md:flex-1 flex flex-col items-center md:items-start text-center md:text-left">
                 <h3 className="gsap-slide-text font-display uppercase tracking-tight leading-[1.05] text-2xl sm:text-4xl lg:text-[42px] text-[#25100E]">
-                  ONLY <span className="text-[#D73B3A]">5-SUTTA JUMBO</span> SEEDS.
+                  ONLY <span className="text-[#D73B3A]">5-SUTTA</span> SEEDS.
                 </h3>
                 <p className="gsap-slide-text mt-3 text-xs sm:text-sm md:text-base text-[#522C28]/85 font-medium max-w-xl leading-relaxed">
-                  Directly sourced from Bihar. We pick only the largest, airiest 5-sutta jumbo pops — never small or hard filler seeds — then roast and nitrogen-flush every pouch for lasting crunch.
+                  Directly sourced from Bihar. We pick only the largest, airiest 5-sutta pops — never small or hard filler seeds — then roast and nitrogen-flush every pouch for lasting crunch.
                 </p>
 
                 <div className="gsap-slide-text mt-4 grid grid-cols-2 gap-2.5 w-full max-w-xl text-left">

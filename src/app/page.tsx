@@ -1201,7 +1201,7 @@ export default function BiteJoyPage() {
                   name: "Where are Pop Culture lotus seeds sourced from?",
                   acceptedAnswer: {
                     "@type": "Answer",
-                    text: "We source handpicked 5-sutta jumbo lotus seeds from Bihar and roast and pack them at our facility in West Bengal.",
+                    text: "We source handpicked 5-sutta lotus seeds from Bihar and roast and pack them at our facility in West Bengal.",
                   },
                 },
                 {
@@ -1237,7 +1237,7 @@ export default function BiteJoyPage() {
               },
               {
                 q: "Where are your lotus seeds sourced from?",
-                a: "We source handpicked 5-sutta jumbo lotus seeds from Bihar, then slow-roast and nitrogen-flush them for lasting crunch.",
+                a: "We source handpicked 5-sutta lotus seeds from Bihar, then slow-roast and nitrogen-flush them for lasting crunch.",
               },
               {
                 q: "How does the Fox Runner monthly contest work?",

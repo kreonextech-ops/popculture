@@ -91,16 +91,16 @@ const FLAVOURS: FlavourOption[] = [
   },
   {
     id: "raw-makhana",
-    name: "100% Raw Foxnuts (250g Jumbo)",
-    tagline: "Handpicked Premium 5-Suta Jumbo Seeds",
+    name: "100% Raw Foxnuts (250g)",
+    tagline: "Handpicked Premium 5-Suta Seeds",
     emoji: "🍃",
     image: "/packets/raw-makhana-pouch.png",
     themeColor: "#2D6A4F",
     accentBg: "#52B788",
-    badge: "🍃 250G JUMBO • ₹449",
+    badge: "🍃 250G • ₹449",
     price: 449,
-    weight: "250g Jumbo Pouch",
-    notes: ["Jumbo 5-Suta Grade (250g)", "Naturally Sun-Dried", "250g Pack • ₹449"],
+    weight: "250g Pouch",
+    notes: ["5-Suta Grade (250g)", "Naturally Sun-Dried", "250g Pack • ₹449"],
   },
 ];
 

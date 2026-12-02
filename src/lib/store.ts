@@ -240,7 +240,7 @@ function buildSeedStore(): StoreData {
       id: 200001,
       title: "Signature Flavours",
       handle: "signature-flavours",
-      body_html: "<p>Slow-roasted jumbo foxnuts tossed in bold signature seasonings.</p>",
+      body_html: "<p>Slow-roasted foxnuts tossed in bold signature seasonings.</p>",
       image: "/packets/peri peri.svg",
       created_at: ts,
       updated_at: ts,

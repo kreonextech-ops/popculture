@@ -358,7 +358,7 @@ export default function AboutPage() {
                 <div className="flex items-start gap-3">
                   <span className="text-[#D73B3A] font-black text-xs sm:text-sm tracking-wider">01</span>
                   <p className="text-xs sm:text-sm text-[#522C28]/85 font-medium">
-                    <strong className="text-[#25100E] font-bold">Jumbo 5-Sutta Seeds</strong> sourced from Bihar
+                    <strong className="text-[#25100E] font-bold">5-Sutta Seeds</strong> sourced from Bihar
                   </p>
                 </div>
                 <div className="flex items-start gap-3">
@@ -745,13 +745,13 @@ export default function AboutPage() {
                   Bihar Wetland Origin
                 </span>
                 <h3 className="font-display text-xl sm:text-2xl md:text-3xl font-black uppercase text-[#25100E] tracking-tight leading-snug group-hover:text-[#D73B3A] transition-colors">
-                  Genuine 5-Sutta Jumbo Lotus Seeds
+                  Genuine 5-Sutta Lotus Seeds
                 </h3>
               </div>
               
               <div className="lg:col-span-5 flex flex-col justify-between">
                 <p className="text-xs sm:text-sm text-[#522C28]/85 font-normal leading-relaxed">
-                  Directly sourced from Bihar. We strictly reject smaller, dense filler seeds and pick only airy, jumbo pops that deliver that signature acoustic melt-in-mouth crunch.
+                  Directly sourced from Bihar. We strictly reject smaller, dense filler seeds and pick only airy pops that deliver that signature acoustic melt-in-mouth crunch.
                 </p>
                 <div className="mt-4 pt-3 border-t border-[#522C28]/10 flex items-center justify-between text-[11px] font-mono font-bold">
                   <span className="text-[#25100E] uppercase tracking-wider">Direct Farmer Sourced</span>
@@ -857,7 +857,7 @@ export default function AboutPage() {
             <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-mono font-semibold">
               <span className="inline-flex items-center gap-1.5 text-white/90">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#FAC537]" />
-                Jumbo 5-Sutta
+                5-Sutta
               </span>
               <span className="inline-flex items-center gap-1.5 text-white/90">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#D73B3A]" />

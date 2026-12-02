@@ -213,8 +213,8 @@ export default function ProductDetailPage() {
                 packImage: found.image || "/packets/peri peri.svg",
                 pricing: {
                   single: {
-                    label: v0?.title || (found.slug === "raw-makhana" ? "1 Pouch (250g)" : "Pack of 4 (4pcs)"),
-                    count: found.slug === "raw-makhana" ? "250g Jumbo Pouch" : "4 × 55g (220g)",
+                    label: v0?.title || (found.slug === "raw-makhana" ? "1 Pouch (250g)" : "1 Pouch (55g)"),
+                    count: found.slug === "raw-makhana" ? "250g Pouch" : "1 × 55g Pouch",
                     price: singlePrice,
                     originalPrice: singleOrig,
                   },
@@ -350,26 +350,6 @@ export default function ProductDetailPage() {
               <Link href="/#flavours" className="hover:text-[#25100E]">Flavours</Link>
               <span>/</span>
               <span className="text-[#25100E] font-black">{product.name}</span>
-            </div>
-
-            {/* Quick Switch Flavour Pills */}
-            <div className="inline-flex items-center p-1 rounded-full bg-white/90 shadow-sm border border-[#25100E]/15">
-              {Object.values(PRODUCTS).map((p) => {
-                const isCurrent = p.slug === product.slug;
-                return (
-                  <Link
-                    key={p.slug}
-                    href={`/product/${p.slug}`}
-                    className={`px-3 py-1 rounded-full text-[11px] sm:text-xs font-black uppercase tracking-wider transition-all duration-200 flex items-center gap-1.5 ${
-                      isCurrent
-                        ? "bg-[#25100E] text-[#FFCD3C] shadow-sm scale-102"
-                        : "text-[#522C28] hover:text-[#25100E] hover:bg-[#FFF3E3]"
-                    }`}
-                  >
-                    <span>{p.badge}</span>
-                  </Link>
-                );
-              })}
             </div>
           </div>
 
@@ -619,53 +599,29 @@ export default function ProductDetailPage() {
                 {product.shortDesc}
               </p>
 
-              {/* Pack Size Selector */}
+              {/* Pack Size Info (Minimum 1 Pouch) */}
               <div className="mb-6">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-black uppercase tracking-wider text-[#25100E]">
-                    Select Pack Size:
+                    Pack Size:
                   </span>
                   <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
                     Free delivery above ₹699+
                   </span>
                 </div>
 
-                <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
-                  {(["single", "trio", "party"] as const).map((packKey) => {
-                    const option = product.pricing[packKey];
-                    const isSelected = selectedPack === packKey;
-                    return (
-                      <button
-                        key={packKey}
-                        type="button"
-                        onClick={() => setSelectedPack(packKey)}
-                        className={`relative p-3 sm:p-3.5 rounded-2xl border-2 text-left transition-[transform,border-color,background-color,box-shadow] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-98 cursor-pointer flex flex-col justify-between ${
-                          isSelected
-                            ? "border-[#25100E] bg-white shadow-md ring-2 ring-[#FFCD3C]/60 scale-102"
-                            : "border-[#522C28]/20 bg-white/70 hover:bg-white hover:border-[#522C28]/40"
-                        }`}
-                      >
-                        {option.badge && (
-                          <span className="absolute -top-2.5 right-2 px-1.5 py-0.5 rounded-full bg-[#E53925] text-white text-[9px] font-black uppercase tracking-wider shadow-xs">
-                            {option.badge}
-                          </span>
-                        )}
-                        <div>
-                          <p className="text-xs sm:text-sm font-black uppercase text-[#25100E]">
-                            {option.label}
-                          </p>
-                          <p className="text-[10px] text-[#522C28]/70 font-semibold mt-0.5">
-                            {option.count}
-                          </p>
-                        </div>
-                        <div className="mt-2 flex items-baseline">
-                          <span className="text-sm sm:text-base font-black text-[#25100E]">
-                            ₹{option.price}
-                          </span>
-                        </div>
-                      </button>
-                    );
-                  })}
+                <div className="p-3.5 rounded-2xl border-2 border-[#25100E] bg-white shadow-sm flex items-center justify-between">
+                  <div>
+                    <p className="text-sm font-black uppercase text-[#25100E]">
+                      {product.pricing.single.label}
+                    </p>
+                    <p className="text-[11px] text-[#522C28]/70 font-semibold mt-0.5">
+                      {product.pricing.single.count} • Min. order qty: 1
+                    </p>
+                  </div>
+                  <span className="text-lg font-black text-[#25100E]">
+                    ₹{product.pricing.single.price}
+                  </span>
                 </div>
               </div>
 

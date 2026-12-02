@@ -512,7 +512,7 @@ export default function ShopPage() {
                             </span>
                           </div>
                           <span className="text-[10px] text-[#522C28]/70 font-semibold">
-                            {product.pricing.single.count} • {product.pricing.trio.label}: ₹{product.pricing.trio.price}
+                            {product.pricing.single.count}
                           </span>
                         </div>
                       </div>

@@ -270,7 +270,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     emoji: "🌶️",
     tagline: "Fiery, Tangy & Irresistibly Crunchy",
     shortDesc:
-      "Sun-ripened red chillies, aromatic dried garlic, and authentic African peri-peri zest slow-tossed over jumbo handpicked foxnuts. A bold kick that explodes with every crunch.",
+      "Sun-ripened red chillies, aromatic dried garlic, and authentic African peri-peri zest slow-tossed over handpicked foxnuts. A bold kick that explodes with every crunch.",
     flavorProfile: {
       crunch: 5,
       spice: 4,
@@ -466,7 +466,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     emoji: "🧂",
     tagline: "Crisp, Mineral-Rich & Effortlessly Savoury",
     shortDesc:
-      "Handpicked jumbo foxnuts slow-roasted in rice bran & olive oil and dusted with pure Himalayan pink rock salt. Clean, mineral-rich crunch made for everyday snacking.",
+      "Handpicked foxnuts slow-roasted in rice bran & olive oil and dusted with pure Himalayan pink rock salt. Clean, mineral-rich crunch made for everyday snacking.",
     flavorProfile: {
       crunch: 5,
       spice: 0,
@@ -526,7 +526,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     faqs: [
       {
         q: "What kind of salt is used in Pink Salt Makhana?",
-        a: "We use pure Himalayan Pink Rock Salt gently tossed with slow-roasted jumbo foxnuts for a clean, balanced savoury finish.",
+        a: "We use pure Himalayan Pink Rock Salt gently tossed with slow-roasted foxnuts for a clean, balanced savoury finish.",
       },
       {
         q: "Is there any added sugar or trans fat?",
@@ -565,7 +565,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     emoji: "🌱",
     tagline: "100% Pure, Unseasoned & Handpicked",
     shortDesc:
-      "Handpicked 5-sutta jumbo raw foxnuts (makhana) with zero added oil, zero added salt, and zero flavourings. Clean, versatile, and ready to roast or enjoy your way.",
+      "Handpicked 5-sutta raw foxnuts (makhana) with zero added oil, zero added salt, and zero flavourings. Clean, versatile, and ready to roast or enjoy your way.",
     flavorProfile: {
       crunch: 5,
       spice: 0,
@@ -594,7 +594,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     nutritionColumn1: "Amount per 100g*",
     nutritionColumn2: "%Daily Value**",
     ingredients:
-      "Foxnut (Makhana) [100% Handpicked Jumbo Lotus Seeds (5-Suta Grade)].\nCONTAINS NO OIL, ZERO ADDED SALT, ZERO ADDITIVES, ZERO PRESERVATIVES.",
+      "Foxnut (Makhana) [100% Handpicked Lotus Seeds (5-Suta Grade)].\nCONTAINS NO OIL, ZERO ADDED SALT, ZERO ADDITIVES, ZERO PRESERVATIVES.",
     allergen: "ALLERGEN: MAY CONTAIN NUTS. GLUTEN FREE.",
     disclaimer:
       "*%RDA Values Are Based On A 2000 Kcal Diet As Per Fssai Guidelines. Actual Needs May Vary Based On Individual Dietary Requirements.",
@@ -613,7 +613,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
       { label: "Sodium", amount: "120mg", dailyValue: "1.20%", isBold: true },
     ],
     pricing: {
-      single: { label: "1 Pouch (250g)", count: "250g Jumbo Pouch", price: 449, originalPrice: 449, badge: "SINGLE POUCH" },
+      single: { label: "1 Pouch (250g)", count: "250g Pouch", price: 449, originalPrice: 449, badge: "SINGLE POUCH" },
       trio: { label: "Pack of 2 (500g)", count: "2 × 250g (500g)", price: 898, originalPrice: 898 },
       party: { label: "Pack of 3 (750g)", count: "3 × 250g (750g)", price: 1347, originalPrice: 1347 },
     },
@@ -636,7 +636,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
         name: "Dr. Vikram S.",
         rating: 5,
         title: "Cleanest snack on the market",
-        comment: "Great quality jumbo seeds, evenly roasted with no burnt bits. Perfect daily health snack.",
+        comment: "Great quality seeds, evenly roasted with no burnt bits. Perfect daily health snack.",
         date: "5 days ago",
       },
       {
@@ -659,7 +659,7 @@ export const PRODUCTS: Record<string, ProductDetails> = {
     emoji: "🧅",
     tagline: "Smooth, Tangy & Irresistibly Creamy",
     shortDesc:
-      "A velvety swirl of rich sour cream, sweet white onion powder, and garden parsley gently dusted over slow-roasted jumbo lotus pops. Classic comfort with a modern crunch.",
+      "A velvety swirl of rich sour cream, sweet white onion powder, and garden parsley gently dusted over slow-roasted lotus pops. Classic comfort with a modern crunch.",
     flavorProfile: {
       crunch: 5,
       spice: 1,
