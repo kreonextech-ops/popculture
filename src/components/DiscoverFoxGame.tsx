@@ -224,7 +224,13 @@ export default function DiscoverFoxGame() {
       // Auto-switch to landscape mode only if user physically turns phone sideways (and not mid-exit)
       if (!isDesktop && !isPortrait && !exitingLandscapeRef.current) {
         setIsLandscapeMode(true);
-      } else if (!isDesktop && isPortrait && !document.fullscreenElement && !exitingLandscapeRef.current) {
+      } else if (
+        !isDesktop &&
+        isPortrait &&
+        !document.fullscreenElement &&
+        !exitingLandscapeRef.current &&
+        !gameStartedRef.current
+      ) {
         setIsLandscapeMode(false);
       }
 
@@ -354,6 +360,9 @@ export default function DiscoverFoxGame() {
   const triggerJump = useCallback(() => {
     if (modeRef.current === "crash" || showLeaderboardRef.current || showAuthModalRef.current) return;
     if (!gameStartedRef.current) {
+      if (!isDesktopRef.current && !isLandscapeModeRef.current) {
+        void enterLandscape();
+      }
       gameStartedRef.current = true;
       setGameStarted(true);
       modeRef.current = "run";
@@ -383,6 +392,9 @@ export default function DiscoverFoxGame() {
   const triggerSlide = useCallback(() => {
     if (modeRef.current === "crash" || showLeaderboardRef.current || showAuthModalRef.current) return;
     if (!gameStartedRef.current) {
+      if (!isDesktopRef.current && !isLandscapeModeRef.current) {
+        void enterLandscape();
+      }
       gameStartedRef.current = true;
       setGameStarted(true);
       modeRef.current = "run";
@@ -487,7 +499,7 @@ export default function DiscoverFoxGame() {
   // CRASH / GAME OVER
   // =========================================================================
   const triggerCrash = useCallback(() => {
-    if (modeRef.current === "crash") return;
+    if (!gameStartedRef.current || modeRef.current === "crash") return;
 
     modeRef.current = "crash";
     setCurrentMode("crash");
@@ -504,6 +516,9 @@ export default function DiscoverFoxGame() {
   // RESET / REPLAY
   // =========================================================================
   const resetToRun = useCallback(() => {
+    if (!isDesktopRef.current && !isLandscapeModeRef.current) {
+      void enterLandscape();
+    }
     gameStartedRef.current = true;
     setGameStarted(true);
     modeRef.current = "run";
@@ -549,6 +564,10 @@ export default function DiscoverFoxGame() {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.repeat) return;
 
+      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
       if (showLeaderboardRef.current) {
         if (e.code === "Escape") {
           setShowLeaderboard(false);
@@ -571,10 +590,6 @@ export default function DiscoverFoxGame() {
         if (modeRef.current !== "crash" && !showLeaderboardRef.current && !showAuthModalRef.current) {
           triggerSlide();
         }
-      } else if (e.code === "KeyC") {
-        triggerCrash();
-      } else if (e.code === "KeyR") {
-        resetToRun();
       } else if (e.code === "Escape" && isLandscapeMode) {
         exitLandscape();
       }
@@ -816,7 +831,7 @@ export default function DiscoverFoxGame() {
 
           activeObstaclesRef.current = survivingObstacles;
 
-          if (collision) {
+          if (gameStartedRef.current && collision) {
             triggerCrash();
           }
         } else {
