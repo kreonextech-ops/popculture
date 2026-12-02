@@ -285,7 +285,7 @@ export default function MakhanaBenefitsScroll() {
                 </div>
                 <div className="gsap-slide-pop absolute bottom-1 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border-2 border-[#D73B3A] text-[#25100E] text-[10px] sm:text-xs font-black uppercase tracking-wider whitespace-nowrap shadow-sm">
                   <MapPin className="w-3.5 h-3.5 text-[#D73B3A]" />
-                  <span>Hand-Sorted in Khagaria, Bihar</span>
+                  <span>Sourced from Bihar</span>
                 </div>
               </div>
 
@@ -294,7 +294,7 @@ export default function MakhanaBenefitsScroll() {
                   ONLY <span className="text-[#D73B3A]">5-SUTTA JUMBO</span> SEEDS.
                 </h3>
                 <p className="gsap-slide-text mt-3 text-xs sm:text-sm md:text-base text-[#522C28]/85 font-medium max-w-xl leading-relaxed">
-                  Directly sourced from the historic wetlands of Khagaria, Bihar. We pick only the largest, airiest 5-sutta jumbo pops — never small or hard filler seeds — then roast and nitrogen-flush every pouch for lasting crunch.
+                  Directly sourced from Bihar. We pick only the largest, airiest 5-sutta jumbo pops — never small or hard filler seeds — then roast and nitrogen-flush every pouch for lasting crunch.
                 </p>
 
                 <div className="gsap-slide-text mt-4 grid grid-cols-2 gap-2.5 w-full max-w-xl text-left">

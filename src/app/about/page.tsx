@@ -358,7 +358,7 @@ export default function AboutPage() {
                 <div className="flex items-start gap-3">
                   <span className="text-[#D73B3A] font-black text-xs sm:text-sm tracking-wider">01</span>
                   <p className="text-xs sm:text-sm text-[#522C28]/85 font-medium">
-                    <strong className="text-[#25100E] font-bold">Jumbo 5-Sutta Seeds</strong> sourced from Khagaria, Bihar
+                    <strong className="text-[#25100E] font-bold">Jumbo 5-Sutta Seeds</strong> sourced from Bihar
                   </p>
                 </div>
                 <div className="flex items-start gap-3">
@@ -383,7 +383,7 @@ export default function AboutPage() {
               </p>
 
               <p>
-                We believed people shouldn’t have to pick between crunch and conscience. That belief led us straight to Khagaria, Bihar — the heartland of world-class water lily lotus seeds.
+                We believed people shouldn’t have to pick between crunch and conscience. That belief led us straight to Bihar — the heartland of world-class water lily lotus seeds.
               </p>
 
               <p>
@@ -699,7 +699,7 @@ export default function AboutPage() {
               </h2>
             </div>
             <p className="text-xs sm:text-sm text-[#522C28]/70 font-semibold max-w-sm md:text-right leading-relaxed">
-              From wetland harvest in Khagaria to airtight roastery foil — our unbending promise in every bite.
+              From wetland harvest in Bihar to airtight roastery foil — our unbending promise in every bite.
             </p>
           </div>
 
@@ -742,7 +742,7 @@ export default function AboutPage() {
               
               <div className="lg:col-span-5">
                 <span className="hidden lg:block text-[11px] font-mono font-bold uppercase tracking-wider text-[#522C28]/45 mb-1.5">
-                  Khagaria Wetland Origin
+                  Bihar Wetland Origin
                 </span>
                 <h3 className="font-display text-xl sm:text-2xl md:text-3xl font-black uppercase text-[#25100E] tracking-tight leading-snug group-hover:text-[#D73B3A] transition-colors">
                   Genuine 5-Sutta Jumbo Lotus Seeds
@@ -751,7 +751,7 @@ export default function AboutPage() {
               
               <div className="lg:col-span-5 flex flex-col justify-between">
                 <p className="text-xs sm:text-sm text-[#522C28]/85 font-normal leading-relaxed">
-                  Directly hand-sorted from the historic wetlands of Khagaria, Bihar. We strictly reject smaller, dense filler seeds and pick only airy, jumbo pops that deliver that signature acoustic melt-in-mouth crunch.
+                  Directly sourced from Bihar. We strictly reject smaller, dense filler seeds and pick only airy, jumbo pops that deliver that signature acoustic melt-in-mouth crunch.
                 </p>
                 <div className="mt-4 pt-3 border-t border-[#522C28]/10 flex items-center justify-between text-[11px] font-mono font-bold">
                   <span className="text-[#25100E] uppercase tracking-wider">Direct Farmer Sourced</span>

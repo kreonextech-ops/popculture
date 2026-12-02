@@ -73,13 +73,49 @@ export async function POST(req: NextRequest) {
     }
 
     const current = store.users[idx];
-    const isNewBest = distance > current.gameHighScore;
+
+    let existingDbBest = current.gameHighScore || 0;
+    let existingDbRuns = current.totalRuns || 0;
+    let existingDbDistance = current.totalDistance || 0;
+    let existingDbPoints = current.loyaltyPoints || 0;
+    let targetProfileId = current.id;
+
+    const sbAdmin = isSupabaseConfigured() ? getSupabaseAdmin() : null;
+    if (sbAdmin) {
+      const { data: profById } = await sbAdmin
+        .from("profiles")
+        .select("id, game_high_score, total_runs, total_distance, loyalty_points")
+        .eq("id", current.id)
+        .maybeSingle();
+
+      const prof =
+        profById ||
+        (current.email
+          ? (
+              await sbAdmin
+                .from("profiles")
+                .select("id, game_high_score, total_runs, total_distance, loyalty_points")
+                .ilike("email", current.email)
+                .maybeSingle()
+            ).data
+          : null);
+
+      if (prof) {
+        targetProfileId = prof.id;
+        existingDbBest = Math.max(existingDbBest, Number(prof.game_high_score) || 0);
+        existingDbRuns = Math.max(existingDbRuns, Number(prof.total_runs) || 0);
+        existingDbDistance = Math.max(existingDbDistance, Number(prof.total_distance) || 0);
+        existingDbPoints = Math.max(existingDbPoints, Number(prof.loyalty_points) || 0);
+      }
+    }
+
+    const isNewBest = distance > existingDbBest;
     const updatedUser = {
       ...current,
-      gameHighScore: Math.max(current.gameHighScore, distance),
-      totalRuns: current.totalRuns + 1,
-      totalDistance: current.totalDistance + distance,
-      loyaltyPoints: current.loyaltyPoints + pointsEarned,
+      gameHighScore: Math.max(existingDbBest, distance),
+      totalRuns: existingDbRuns + 1,
+      totalDistance: existingDbDistance + distance,
+      loyaltyPoints: existingDbPoints + pointsEarned,
       updatedAt: new Date().toISOString(),
     };
 
@@ -106,26 +142,23 @@ export async function POST(req: NextRequest) {
 
     writeStore(store);
 
-    if (isSupabaseConfigured()) {
-      const sbAdmin = getSupabaseAdmin();
-      if (sbAdmin) {
-        await sbAdmin
-          .from("profiles")
-          .update({
-            game_high_score: updatedUser.gameHighScore,
-            total_runs: updatedUser.totalRuns,
-            total_distance: updatedUser.totalDistance,
-            loyalty_points: updatedUser.loyaltyPoints,
-            updated_at: updatedUser.updatedAt,
-          })
-          .eq("id", updatedUser.id);
+    if (sbAdmin) {
+      await sbAdmin
+        .from("profiles")
+        .update({
+          game_high_score: updatedUser.gameHighScore,
+          total_runs: updatedUser.totalRuns,
+          total_distance: updatedUser.totalDistance,
+          loyalty_points: updatedUser.loyaltyPoints,
+          updated_at: updatedUser.updatedAt,
+        })
+        .eq("id", targetProfileId);
 
-        await sbAdmin.from("game_runs").insert({
-          user_id: updatedUser.id,
-          distance,
-          points_earned: pointsEarned,
-        });
-      }
+      await sbAdmin.from("game_runs").insert({
+        user_id: targetProfileId,
+        distance,
+        points_earned: pointsEarned,
+      });
     }
 
     const leaderboard = await buildLeaderboard(store.users);

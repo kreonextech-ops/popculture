@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Star, Camera, X, Loader2, ShieldCheck, MessageSquarePlus } from "lucide-react";
+import { Camera, X, Loader2, ShieldCheck, MessageSquarePlus } from "lucide-react";
 import { useAuth } from "./AuthContext";
 import AuthModal from "./AuthModal";
 import type { StoreReview } from "@/lib/store";
@@ -15,11 +15,9 @@ export default function ProductReviews({ productSlug, productName }: ProductRevi
   const { user } = useAuth();
   const [reviews, setReviews] = useState<StoreReview[]>([]);
   const [totalCount, setTotalCount] = useState(0);
-  const [averageRating, setAverageRating] = useState(0);
   const [loading, setLoading] = useState(true);
 
   const [showAuthModal, setShowAuthModal] = useState(false);
-  const [rating, setRating] = useState(5);
   const [title, setTitle] = useState("");
   const [comment, setComment] = useState("");
   const [images, setImages] = useState<string[]>([]);
@@ -39,7 +37,6 @@ export default function ProductReviews({ productSlug, productName }: ProductRevi
         if (data.ok) {
           setReviews(Array.isArray(data.reviews) ? data.reviews : []);
           setTotalCount(Number(data.totalCount) || 0);
-          setAverageRating(Number(data.averageRating) || 0);
         }
       })
       .catch(() => {})
@@ -101,7 +98,6 @@ export default function ProductReviews({ productSlug, productName }: ProductRevi
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           slug: productSlug,
-          rating,
           title,
           comment,
           images,
@@ -116,7 +112,6 @@ export default function ProductReviews({ productSlug, productName }: ProductRevi
 
       setReviews(Array.isArray(data.reviews) ? data.reviews : []);
       setTotalCount(Number(data.totalCount) || 0);
-      setAverageRating(Number(data.averageRating) || 0);
       setTitle("");
       setComment("");
       setImages([]);
@@ -146,22 +141,9 @@ export default function ProductReviews({ productSlug, productName }: ProductRevi
           </div>
 
           {totalCount > 0 && (
-            <div className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-white border border-[#522C28]/15 shadow-xs self-start">
-              <div className="flex items-center gap-0.5 text-amber-500">
-                {[1, 2, 3, 4, 5].map((n) => (
-                  <Star
-                    key={n}
-                    className={`w-4 h-4 ${
-                      n <= Math.round(averageRating)
-                        ? "fill-amber-400 text-amber-500"
-                        : "text-[#522C28]/20"
-                    }`}
-                  />
-                ))}
-              </div>
-              <span className="font-black text-sm text-[#25100E]">{averageRating} / 5</span>
-              <span className="text-xs font-bold text-[#522C28]/65">
-                ({totalCount} {totalCount === 1 ? "review" : "reviews"})
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-white border border-[#522C28]/15 shadow-xs self-start">
+              <span className="font-black text-sm text-[#25100E]">
+                {totalCount} {totalCount === 1 ? "Customer Review" : "Customer Reviews"}
               </span>
             </div>
           )}
@@ -176,7 +158,7 @@ export default function ProductReviews({ productSlug, productName }: ProductRevi
                   Tried {productName}?
                 </h4>
                 <p className="text-xs sm:text-sm text-[#522C28]/75 font-medium mt-0.5">
-                  Sign in with Google or Email to leave a rating and upload photos of your pack.
+                  Sign in with Google or Email to write a review and upload photos of your pack.
                 </p>
               </div>
               <button
@@ -190,36 +172,13 @@ export default function ProductReviews({ productSlug, productName }: ProductRevi
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <h4 className="font-display text-lg uppercase text-[#25100E]">
-                    Write a Review as {user.fullName}
-                  </h4>
-                  <p className="text-xs text-[#522C28]/70 font-medium">
-                    Rate your crunch and attach up to 4 product photos.
-                  </p>
-                </div>
-
-                {/* Star Picker */}
-                <div className="flex items-center gap-1 bg-[#FFF8EE] px-3 py-1.5 rounded-full border border-[#522C28]/15">
-                  {[1, 2, 3, 4, 5].map((star) => (
-                    <button
-                      key={star}
-                      type="button"
-                      onClick={() => setRating(star)}
-                      aria-label={`Rate ${star} stars`}
-                      className="p-0.5 cursor-pointer hover:scale-110 transition-transform"
-                    >
-                      <Star
-                        className={`w-5 h-5 ${
-                          star <= rating
-                            ? "fill-amber-400 text-amber-500"
-                            : "text-[#522C28]/25"
-                        }`}
-                      />
-                    </button>
-                  ))}
-                </div>
+              <div>
+                <h4 className="font-display text-lg uppercase text-[#25100E]">
+                  Write a Review as {user.fullName}
+                </h4>
+                <p className="text-xs text-[#522C28]/70 font-medium">
+                  Share your thoughts and attach up to 4 product photos.
+                </p>
               </div>
 
               <input
@@ -318,16 +277,7 @@ export default function ProductReviews({ productSlug, productName }: ProductRevi
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-1 text-amber-500">
-                      {[1, 2, 3, 4, 5].map((n) => (
-                        <Star
-                          key={n}
-                          className={`w-3.5 h-3.5 ${
-                            n <= rev.rating ? "fill-amber-400 text-amber-500" : "text-[#522C28]/20"
-                          }`}
-                        />
-                      ))}
-                    </div>
+                    <span className="font-black text-sm text-[#25100E]">{rev.userName}</span>
                     <span className="text-[11px] font-semibold text-[#522C28]/60">
                       {new Date(rev.createdAt).toLocaleDateString("en-IN", {
                         day: "numeric",
@@ -407,7 +357,7 @@ export default function ProductReviews({ productSlug, productName }: ProductRevi
         onClose={() => setShowAuthModal(false)}
         intent="general"
         title="Sign In to Write a Review"
-        subtitle="Log in with Google or Email to rate this flavour and share your photos."
+        subtitle="Log in with Google or Email to share your review and photos."
       />
     </section>
   );

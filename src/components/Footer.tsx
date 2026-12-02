@@ -76,11 +76,6 @@ export default function Footer() {
                     Build a Bag
                   </Link>
                 </li>
-                <li>
-                  <Link href="/shop#combos" className="hover:text-[#A5151C] transition-colors">
-                    Gift Combos
-                  </Link>
-                </li>
               </ul>
             </div>
 
@@ -335,11 +330,6 @@ export default function Footer() {
                 <li>
                   <Link href="/build-a-box" className="hover:text-[#A5151C] transition-colors">
                     Build a Bag
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/shop#combos" className="hover:text-[#A5151C] transition-colors">
-                    Gift Combos
                   </Link>
                 </li>
               </ul>

@@ -48,7 +48,7 @@ export async function POST(req: NextRequest) {
     };
 
     const slug = (body.slug || "").trim().toLowerCase();
-    const rating = Math.min(5, Math.max(1, Math.round(Number(body.rating) || 0)));
+    const rating = body.rating ? Math.min(5, Math.max(1, Math.round(Number(body.rating)))) : 5;
     const title = (body.title || "").trim().slice(0, 100);
     const comment = (body.comment || "").trim().slice(0, 1000);
     const images = Array.isArray(body.images)
@@ -59,9 +59,6 @@ export async function POST(req: NextRequest) {
 
     if (!slug) {
       return NextResponse.json({ ok: false, error: "Missing product slug." }, { status: 400 });
-    }
-    if (!rating || rating < 1 || rating > 5) {
-      return NextResponse.json({ ok: false, error: "Select a rating between 1 and 5 stars." }, { status: 400 });
     }
     if (comment.length < 3) {
       return NextResponse.json({ ok: false, error: "Please write a short review comment." }, { status: 400 });
@@ -90,7 +87,7 @@ export async function POST(req: NextRequest) {
       userId: user.id,
       userName: user.fullName || user.email.split("@")[0] || "Pop Culture Customer",
       rating,
-      title: title || `${rating}-Star Review`,
+      title: title,
       comment,
       images,
       verifiedPurchase,

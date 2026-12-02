@@ -48,7 +48,7 @@ export default function DiscoverFoxGame() {
   useEffect(() => {
     userRef.current = user;
     if (user) {
-      setHighScore((prev) => Math.max(prev, Number(user.gameHighScore) || 0));
+      setHighScore(Number(user.gameHighScore) || 0);
     } else {
       setHighScore(0);
     }
@@ -67,12 +67,20 @@ export default function DiscoverFoxGame() {
   const [earnedPoints, setEarnedPoints] = useState<number | null>(null);
   const [savingScore, setSavingScore] = useState(false);
   const [showLeaderboard, setShowLeaderboard] = useState(false);
+  const showLeaderboardRef = useRef(false);
+  useEffect(() => {
+    showLeaderboardRef.current = showLeaderboard;
+  }, [showLeaderboard]);
   const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>([]);
 
   // Guest vs Login & Play Mode
   const [isGuestMode, setIsGuestMode] = useState(false);
   const isGuestModeRef = useRef(false);
   const [showAuthModal, setShowAuthModal] = useState(false);
+  const showAuthModalRef = useRef(false);
+  useEffect(() => {
+    showAuthModalRef.current = showAuthModal;
+  }, [showAuthModal]);
 
   const scoreLoadedRef = useRef(false);
 
@@ -83,8 +91,8 @@ export default function DiscoverFoxGame() {
         .then((r) => r.json())
         .then((d) => {
           if (Array.isArray(d.leaderboard)) setLeaderboard(d.leaderboard);
-          if (d.user?.gameHighScore) {
-            setHighScore((prev) => Math.max(prev, Number(d.user.gameHighScore) || 0));
+          if (typeof d.user?.gameHighScore === "number") {
+            setHighScore(d.user.gameHighScore);
           }
         })
         .catch(() => {});
@@ -344,8 +352,7 @@ export default function DiscoverFoxGame() {
   // JUMP MECHANISM
   // =========================================================================
   const triggerJump = useCallback(() => {
-    if (modeRef.current === "crash") return;
-
+    if (modeRef.current === "crash" || showLeaderboardRef.current || showAuthModalRef.current) return;
     if (!gameStartedRef.current) {
       gameStartedRef.current = true;
       setGameStarted(true);
@@ -374,8 +381,7 @@ export default function DiscoverFoxGame() {
   // SLIDE MECHANISM
   // =========================================================================
   const triggerSlide = useCallback(() => {
-    if (modeRef.current === "crash") return;
-
+    if (modeRef.current === "crash" || showLeaderboardRef.current || showAuthModalRef.current) return;
     if (!gameStartedRef.current) {
       gameStartedRef.current = true;
       setGameStarted(true);
@@ -422,6 +428,7 @@ export default function DiscoverFoxGame() {
   }, []);
 
   const handleTouchStart = useCallback((e: React.TouchEvent) => {
+    if (showLeaderboardRef.current || showAuthModalRef.current) return;
     if ((e.target as HTMLElement)?.closest("button, a, input, select")) return;
     if (e.touches.length !== 1) return;
     const t = e.touches[0];
@@ -445,11 +452,13 @@ export default function DiscoverFoxGame() {
   }, [triggerSlide, triggerJump, getGameDelta]);
 
   const handleTouchEnd = useCallback((e: React.TouchEvent) => {
+    if (showLeaderboardRef.current || showAuthModalRef.current) return;
     if ((e.target as HTMLElement)?.closest("button, a, input, select")) return;
     if (!touchStartRef.current) return;
     const start = touchStartRef.current;
     touchStartRef.current = null;
 
+    if (modeRef.current === "crash" || showLeaderboardRef.current || showAuthModalRef.current) return;
     if (!gameStartedRef.current) {
       triggerJump();
       return;
@@ -469,6 +478,7 @@ export default function DiscoverFoxGame() {
   }, [triggerJump, triggerSlide, getGameDelta]);
 
   const handleArenaClick = useCallback((e: React.MouseEvent) => {
+    if (showLeaderboardRef.current || showAuthModalRef.current) return;
     if ((e.target as HTMLElement)?.closest("button, a, input, select")) return;
     triggerJump();
   }, [triggerJump]);
@@ -539,6 +549,16 @@ export default function DiscoverFoxGame() {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.repeat) return;
 
+      if (showLeaderboardRef.current) {
+        if (e.code === "Escape") {
+          setShowLeaderboard(false);
+        }
+        return;
+      }
+      if (showAuthModalRef.current) {
+        return;
+      }
+
       if (e.code === "Space" || e.code === "ArrowUp" || e.code === "KeyW") {
         e.preventDefault();
         if (modeRef.current === "crash") {
@@ -548,7 +568,7 @@ export default function DiscoverFoxGame() {
         }
       } else if (e.code === "ArrowDown" || e.code === "KeyS") {
         e.preventDefault();
-        if (modeRef.current !== "crash") {
+        if (modeRef.current !== "crash" && !showLeaderboardRef.current && !showAuthModalRef.current) {
           triggerSlide();
         }
       } else if (e.code === "KeyC") {
@@ -582,7 +602,7 @@ export default function DiscoverFoxGame() {
         arenaWidthRef.current = arenaW;
         const GRAVITY = isDesktop ? 0.74 : 0.66;
 
-        if (modeRef.current !== "crash") {
+        if (modeRef.current !== "crash" && !showLeaderboardRef.current && !showAuthModalRef.current) {
           // Ground motion
           groundXRef.current = (groundXRef.current + gameSpeedRef.current * timeFactor) % 240;
           if (groundStripRef.current) {
@@ -811,10 +831,9 @@ export default function DiscoverFoxGame() {
             setFinalScore(finalDist);
             setEarnedPoints(null);
             setHighScore((prev) => {
+              // For logged-in ranked runs, wait for server confirmation or update optimistically;
+              // for guest/logged-out runs, only update casual local display.
               const best = Math.max(prev, finalDist);
-              try {
-                localStorage.setItem("bitedash_high_score", best.toString());
-              } catch {}
               if (bestTextRef.current) bestTextRef.current.textContent = `${best}m`;
               return best;
             });
@@ -832,8 +851,9 @@ export default function DiscoverFoxGame() {
                   if (d.ok) {
                     setEarnedPoints(d.pointsEarned ?? 0);
                     if (Array.isArray(d.leaderboard)) setLeaderboard(d.leaderboard);
-                    if (d.user?.gameHighScore) {
-                      setHighScore((p) => Math.max(p, d.user.gameHighScore));
+                    if (typeof d.user?.gameHighScore === "number") {
+                      setHighScore(d.user.gameHighScore);
+                      if (bestTextRef.current) bestTextRef.current.textContent = `${d.user.gameHighScore}m`;
                     }
                     void refreshUser();
                   }
@@ -892,7 +912,9 @@ export default function DiscoverFoxGame() {
     night: "from-[#1B1A47] via-[#482868] to-[#8C3E7B]",
   };
 
-  const loggedInBest = user ? Math.max(highScore, Number(user.gameHighScore) || 0) : null;
+  const loggedInBest = user
+    ? Math.max(highScore, Number(user.gameHighScore) || 0)
+    : null;
   const topScorer = leaderboard[0] || null;
 
   return (
@@ -1432,7 +1454,12 @@ export default function DiscoverFoxGame() {
             GAME OVER MODAL (With Guest vs Ranked Feedback)
             ========================================================================= */}
         {gameOver && (
-          <div className="animate-panel-pop absolute inset-0 bg-black/50 backdrop-blur-[2px] z-40 flex flex-col items-center justify-center p-4">
+          <div
+            onClick={(e) => e.stopPropagation()}
+            onTouchStart={(e) => e.stopPropagation()}
+            onTouchEnd={(e) => e.stopPropagation()}
+            className="animate-panel-pop absolute inset-0 bg-black/50 backdrop-blur-[2px] z-40 flex flex-col items-center justify-center p-4"
+          >
             <div className="bg-white rounded-3xl p-5 sm:p-7 text-center shadow-2xl flex flex-col items-center gap-3 sm:gap-4 border-2 border-[#522C28]/10 max-w-xs sm:max-w-sm w-full mx-auto">
               <span className="text-4xl sm:text-5xl animate-float-gentle">💥</span>
               <div>
@@ -1529,95 +1556,97 @@ export default function DiscoverFoxGame() {
             </div>
           </div>
         )}
-
-        {/* =========================================================================
-            LEADERBOARD MODAL
-            ========================================================================= */}
-        {showLeaderboard && (
-          <div
-            onClick={(e) => {
-              e.stopPropagation();
-              setShowLeaderboard(false);
-            }}
-            className="animate-panel-pop absolute inset-0 bg-black/55 backdrop-blur-xs z-45 flex items-center justify-center p-4"
-          >
-            <div
-              onClick={(e) => e.stopPropagation()}
-              className="bg-white rounded-3xl p-5 sm:p-6 w-full max-w-sm shadow-2xl border-2 border-[#FAC537] text-[#522C28]"
-            >
-              <div className="flex items-center justify-between mb-3">
-                <div>
-                  <h4 className="font-display text-xl uppercase text-[#25100E]">
-                    🏆 Top Scorer (Top 10)
-                  </h4>
-                  <p className="text-[10px] font-bold text-[#D73B3A]">
-                    🎁 Longest runner each month wins a curated Snack Hamper!
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setShowLeaderboard(false)}
-                  className="text-xs font-black px-2 py-1 rounded-full bg-[#FFF8EE] cursor-pointer"
-                >
-                  ✕
-                </button>
-              </div>
-              <div className="grid grid-cols-2 gap-2 mb-3">
-                <div className="p-2.5 rounded-xl bg-[#FFF8EE] border border-[#522C28]/15">
-                  <span className="text-[9px] uppercase font-bold text-[#522C28]/60 block">Your Top Score</span>
-                  <span className="font-mono text-sm font-black text-[#D73B3A]">
-                    {user ? `${loggedInBest}m` : "Sign in to save"}
-                  </span>
-                </div>
-                <div className="p-2.5 rounded-xl bg-[#FFF3DC] border border-[#FAC537]/60">
-                  <span className="text-[9px] uppercase font-bold text-[#522C28]/60 block">👑 #1 Top Scorer</span>
-                  <span className="text-xs font-black text-[#25100E] truncate block">
-                    {topScorer ? `${topScorer.name} (${topScorer.highScore}m)` : "No runs yet"}
-                  </span>
-                </div>
-              </div>
-              {leaderboard.length === 0 ? (
-                <p className="text-xs font-semibold text-[#522C28]/70 py-6 text-center">
-                  No logged-in scores recorded yet. Sign in and set the first record!
-                </p>
-              ) : (
-                <div className="space-y-2 max-h-60 overflow-y-auto">
-                  {leaderboard.map((entry) => (
-                    <div
-                      key={entry.id}
-                      className={`flex items-center justify-between px-3 py-2 rounded-xl border text-xs font-bold ${
-                        user?.id === entry.id
-                          ? "bg-[#FFF8EE] border-[#D73B3A] text-[#D73B3A]"
-                          : "bg-[#FFF8EE]/50 border-[#522C28]/10"
-                      }`}
-                    >
-                      <span>
-                        #{entry.rank} {entry.name}
-                      </span>
-                      <span className="font-mono font-black">{entry.highScore}m</span>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
-        )}
-
-        {/* Game Login Modal */}
-        <AuthModal
-          isOpen={showAuthModal}
-          onClose={() => setShowAuthModal(false)}
-          intent="game"
-          title="Login & Compete For Prizes"
-          subtitle="Sign in with Google or Email to record your run on the Monthly Leaderboard. Top scorers win free snack hampers!"
-          onSuccess={() => {
-            setShowAuthModal(false);
-            isGuestModeRef.current = false;
-            setIsGuestMode(false);
-            resetToRun();
-          }}
-        />
       </div>
+
+      {/* =========================================================================
+          LEADERBOARD MODAL (Root level, z-[80] above HUD, obstacles & Game Over)
+          ========================================================================= */}
+      {showLeaderboard && (
+        <div
+          onClick={(e) => {
+            e.stopPropagation();
+            setShowLeaderboard(false);
+          }}
+          onTouchStart={(e) => e.stopPropagation()}
+          onTouchEnd={(e) => e.stopPropagation()}
+          className="animate-panel-pop absolute inset-0 bg-black/60 backdrop-blur-xs z-[80] flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="bg-white rounded-3xl p-5 sm:p-6 w-full max-w-sm shadow-2xl border-2 border-[#FAC537] text-[#522C28]"
+          >
+            <div className="flex items-center justify-between mb-3">
+              <div>
+                <h4 className="font-display text-xl uppercase text-[#25100E]">
+                  🏆 Top Scorer (Top 10)
+                </h4>
+                <p className="text-[10px] font-bold text-[#D73B3A]">
+                  🎁 Longest runner each month wins a curated Snack Hamper!
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowLeaderboard(false)}
+                className="text-xs font-black px-2 py-1 rounded-full bg-[#FFF8EE] cursor-pointer"
+              >
+                ✕
+              </button>
+            </div>
+            <div className="grid grid-cols-2 gap-2 mb-3">
+              <div className="p-2.5 rounded-xl bg-[#FFF8EE] border border-[#522C28]/15">
+                <span className="text-[9px] uppercase font-bold text-[#522C28]/60 block">Your Top Score</span>
+                <span className="font-mono text-sm font-black text-[#D73B3A]">
+                  {user ? `${loggedInBest}m` : "Sign in to save"}
+                </span>
+              </div>
+              <div className="p-2.5 rounded-xl bg-[#FFF3DC] border border-[#FAC537]/60">
+                <span className="text-[9px] uppercase font-bold text-[#522C28]/60 block">👑 #1 Top Scorer</span>
+                <span className="text-xs font-black text-[#25100E] truncate block">
+                  {topScorer ? `${topScorer.name} (${topScorer.highScore}m)` : "No runs yet"}
+                </span>
+              </div>
+            </div>
+            {leaderboard.length === 0 ? (
+              <p className="text-xs font-semibold text-[#522C28]/70 py-6 text-center">
+                No logged-in scores recorded yet. Sign in and set the first record!
+              </p>
+            ) : (
+              <div className="space-y-2 max-h-60 overflow-y-auto">
+                {leaderboard.map((entry) => (
+                  <div
+                    key={entry.id}
+                    className={`flex items-center justify-between px-3 py-2 rounded-xl border text-xs font-bold ${
+                      user?.id === entry.id
+                        ? "bg-[#FFF8EE] border-[#D73B3A] text-[#D73B3A]"
+                        : "bg-[#FFF8EE]/50 border-[#522C28]/10"
+                    }`}
+                  >
+                    <span>
+                      #{entry.rank} {entry.name}
+                    </span>
+                    <span className="font-mono font-black">{entry.highScore}m</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Game Login Modal */}
+      <AuthModal
+        isOpen={showAuthModal}
+        onClose={() => setShowAuthModal(false)}
+        intent="game"
+        title="Login & Compete For Prizes"
+        subtitle="Sign in with Google or Email to record your run on the Monthly Leaderboard. Top scorers win free snack hampers!"
+        onSuccess={() => {
+          setShowAuthModal(false);
+          isGuestModeRef.current = false;
+          setIsGuestMode(false);
+          resetToRun();
+        }}
+      />
     </div>
   );
 }
