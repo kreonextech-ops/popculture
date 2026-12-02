@@ -698,10 +698,10 @@ export default function AdminPage() {
                   Total Orders
                 </p>
                 <p className="font-display text-3xl text-[#25100E] mt-1">
-                  {data.stats.totalOrders}
+                  {completedOrders.length}
                 </p>
                 <p className="text-[11px] font-bold text-[#522C28]/70 mt-1">
-                  {data.stats.initiatedOrders} Pending / COD checkouts
+                  {data.stats.initiatedOrders} initiated / abandoned checkouts
                 </p>
               </div>
 
