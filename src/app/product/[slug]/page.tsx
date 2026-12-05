@@ -659,7 +659,7 @@ export default function ProductDetailPage() {
               <div className="flex flex-col sm:flex-row items-center gap-3 mb-6">
                 <button
                   onClick={() => handleAddToCart(false)}
-                  className="w-full sm:flex-1 py-3 sm:py-3.5 rounded-full bg-[#25100E] text-[#FFCD3C] font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg hover:bg-[#1A0A09] hover:scale-102 active:scale-98 transition-[transform,background-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] flex items-center justify-center gap-2 cursor-pointer ring-2 ring-[#FFCD3C]/60"
+                  className="btn-tactile btn-tactile-amber w-full sm:flex-1 py-3 sm:py-3.5 text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <ShoppingBag className="w-4 h-4 stroke-[2.5]" />
                   <span>Add to Cart (₹{totalPrice})</span>
@@ -668,7 +668,7 @@ export default function ProductDetailPage() {
                 <button
                   onClick={() => handleAddToCart(true)}
                   style={{ backgroundColor: product.themeColor }}
-                  className="w-full sm:flex-1 py-3 sm:py-3.5 rounded-full text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg hover:scale-102 active:scale-98 transition-[transform,box-shadow,filter] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:brightness-105 flex items-center justify-center gap-2 cursor-pointer"
+                  className="btn-tactile w-full sm:flex-1 py-3 sm:py-3.5 text-white text-xs sm:text-sm hover:brightness-105 flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <span>Buy Now ⚡</span>
                 </button>
@@ -1041,7 +1041,7 @@ export default function ProductDetailPage() {
                   </p>
                   <Link
                     href={`/product/${other.slug}`}
-                    className="mt-3.5 w-full py-2 sm:py-2.5 rounded-full bg-[#25100E] text-[#FFCD3C] font-black text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 hover:bg-[#1A0A09] transition-colors"
+                    className="btn-tactile btn-tactile-amber mt-3.5 w-full py-2 sm:py-2.5 text-xs flex items-center justify-center gap-1.5"
                   >
                     <span>View Flavour</span>
                     <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />

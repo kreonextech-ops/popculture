@@ -782,7 +782,7 @@ export default function BiteJoyPage() {
               >
                 <Link
                   href="/shop"
-                  className="px-6 sm:px-8 py-3 sm:py-3.5 rounded-full bg-[#D73B3A] hover:bg-[#B82928] text-[#FFF8EE] font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_6px_20px_rgba(215,59,58,0.32)] hover:scale-105 active:scale-95 transition-all duration-300 flex items-center gap-1.5 sm:gap-2 cursor-pointer whitespace-nowrap"
+                  className="btn-tactile btn-tactile-amber px-6 sm:px-8 py-3 sm:py-3.5 text-xs sm:text-sm flex items-center gap-1.5 sm:gap-2 cursor-pointer whitespace-nowrap"
                 >
                   <ShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   <span>Shop Now</span>
@@ -791,10 +791,10 @@ export default function BiteJoyPage() {
                 <button
                   type="button"
                   onClick={() => instantJumpTo("#flavours")}
-                  className="group px-6 sm:px-8 py-3 sm:py-3.5 rounded-full bg-white hover:bg-[#FFF5E6] text-[#25100E] hover:text-[#D73B3A] border-2 border-[#25100E]/20 hover:border-[#D73B3A] font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_6px_20px_rgba(37,16,14,0.12)] hover:shadow-[0_8px_24px_rgba(215,59,58,0.2)] hover:scale-105 active:scale-95 transition-all duration-300 flex items-center gap-2 cursor-pointer whitespace-nowrap"
+                  className="btn-tactile btn-tactile-white group px-6 sm:px-8 py-3 sm:py-3.5 text-xs sm:text-sm flex items-center gap-2 cursor-pointer whitespace-nowrap"
                 >
                   <span>Explore Flavours</span>
-                  <ArrowRight className="w-4 h-4 stroke-[2.5] text-[#D73B3A] transition-transform duration-300 group-hover:translate-x-1" />
+                  <ArrowRight className="w-4 h-4 stroke-[2.5] text-[#25100E] transition-transform duration-300 group-hover:translate-x-1" />
                 </button>
               </div>
 
@@ -1107,14 +1107,14 @@ export default function BiteJoyPage() {
           <div className="mt-2.5 sm:mt-3 flex items-center justify-center z-30 relative">
             <Link
               href={`/product/${currentFlavour.slug || "peri-peri"}`}
-              className={`px-6 sm:px-8 py-2.5 sm:py-3 rounded-full font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg hover:scale-105 active:scale-95 transition-[transform,background-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] flex items-center gap-2 cursor-pointer group ${
+              className={`btn-tactile px-6 sm:px-8 py-2.5 sm:py-3 text-xs sm:text-sm flex items-center gap-2 cursor-pointer group ${
                 currentFlavour.id === "plain"
-                  ? "bg-[#D73B3A] text-white hover:bg-[#B71C1C] shadow-[0_6px_20px_rgba(215,59,58,0.35)]"
+                  ? "btn-tactile-red"
                   : currentFlavour.id === "pinksalt"
-                  ? "bg-[#E1366C] text-white hover:bg-[#C22255] shadow-[0_6px_20px_rgba(225,54,108,0.35)] ring-2 ring-white/70"
+                  ? "bg-[#E1366C] text-white hover:bg-[#C22255]"
                   : currentFlavour.id === "cream-onion"
-                  ? "bg-[#8B1E3F] text-white hover:bg-[#701531] shadow-[0_6px_20px_rgba(139,30,63,0.35)] ring-2 ring-[#84CC16]"
-                  : "bg-[#25100E] text-[#FFCD3C] hover:bg-[#1A0A09] shadow-[0_6px_20px_rgba(37,16,14,0.35)] ring-2 ring-[#FFCD3C]/60"
+                  ? "bg-[#8B1E3F] text-white hover:bg-[#701531]"
+                  : "btn-tactile-amber"
               }`}
             >
               <ShoppingBag className="w-4 h-4 transition-transform group-hover:scale-110" />

@@ -403,7 +403,7 @@ export default function CartDrawer() {
               <Link
                 href="/shop"
                 onClick={closeCart}
-                className="mt-5 px-6 py-2.5 rounded-full bg-[#D73B3A] text-white font-black text-xs uppercase tracking-wider shadow-md hover:bg-[#ED0006] transition-colors"
+                className="btn-tactile btn-tactile-amber mt-5 px-6 py-2.5 text-xs"
               >
                 Browse The Shop
               </Link>
@@ -603,12 +603,12 @@ export default function CartDrawer() {
             <button
               onClick={handleShiprocketCheckout}
               disabled={loadingCheckout}
-              className="w-full py-3.5 rounded-full bg-[#25100E] hover:bg-[#1A0A09] text-[#FAC537] font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg flex items-center justify-center gap-2 cursor-pointer ring-2 ring-[#FAC537]/60 transition-[transform,background-color] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-98"
+              className="btn-tactile btn-tactile-amber w-full py-3.5 text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer"
             >
               {loadingCheckout ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
               ) : (
-                <Zap className="w-4 h-4 fill-[#FAC537]" />
+                <Zap className="w-4 h-4 fill-[#25100E]" />
               )}
               <span>
                 {config?.configured

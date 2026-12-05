@@ -813,10 +813,10 @@ export default function BuildABoxPage() {
                       if (el) el.scrollIntoView({ behavior: "smooth" });
                     }
               }
-              className={`w-full sm:w-auto px-6 sm:px-8 py-2.5 sm:py-3 rounded-full font-black text-xs sm:text-sm uppercase tracking-wider transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer shadow-lg active:scale-95 ${
+              className={`btn-tactile w-full sm:w-auto px-6 sm:px-8 py-2.5 sm:py-3 text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer ${
                 isBagReady
-                  ? "bg-[#25100E] text-[#FFCD3C] hover:bg-[#1A0A09] hover:scale-105 ring-2 ring-[#FFCD3C]/70 shadow-[0_6px_20px_rgba(37,16,14,0.35)]"
-                  : "bg-[#E53925] text-white hover:bg-[#C92328] hover:scale-102 shadow-[0_4px_16px_rgba(229,57,37,0.3)]"
+                  ? "btn-tactile-amber"
+                  : "btn-tactile-red"
               }`}
             >
               <ShoppingBag className="w-4 h-4" />

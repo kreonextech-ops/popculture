@@ -531,16 +531,16 @@ export default function ShopPage() {
                               image: product.packImage,
                             });
                           }}
-                          className="flex-1 py-2.5 rounded-full bg-[#25100E] text-[#FAC537] hover:bg-[#1A0A09] font-black text-xs uppercase tracking-wider shadow-sm hover:scale-102 active:scale-98 transition-all flex items-center justify-center gap-1.5 cursor-pointer ring-2 ring-[#FAC537]/50"
+                          className="btn-tactile btn-tactile-amber flex-1 py-2.5 text-xs flex items-center justify-center gap-1.5 cursor-pointer"
                         >
                           <ShoppingBag className="w-3.5 h-3.5" />
-                          <span>Quick Add</span>
+                          <span>Add to Cart</span>
                         </button>
 
                         <Link
                           href={`/product/${product.slug}`}
                           onClick={() => recordFlavourClick(product.slug)}
-                          className="px-4 py-2.5 rounded-full bg-white hover:bg-[#FFF8EE] text-[#25100E] border-2 border-[#25100E]/20 hover:border-[#25100E] font-bold text-xs uppercase tracking-wider transition-colors flex items-center gap-1"
+                          className="btn-tactile btn-tactile-white px-4 py-2.5 text-xs flex items-center gap-1"
                         >
                           <span>Details</span>
                           <ArrowRight className="w-3 h-3" />

@@ -31,6 +31,74 @@
   --foreground: var(--color-espresso);
 }
 
+/* Tactile 3D Snack-Brand Buttons */
+@layer components {
+  .btn-tactile {
+    border: 1.5px solid #25100E;
+    border-radius: 10px;
+    box-shadow: 0 3px 0 #25100E;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1),
+                background-color 150ms ease,
+                color 150ms ease;
+  }
+
+  .btn-tactile:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 0 #25100E;
+  }
+
+  .btn-tactile:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #25100E;
+  }
+
+  .btn-tactile:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    box-shadow: 0 2px 0 #25100E;
+  }
+
+  .btn-tactile-amber {
+    background-color: #F2A922;
+    color: #25100E;
+  }
+
+  .btn-tactile-amber:hover:not(:disabled) {
+    background-color: #F7BA41;
+  }
+
+  .btn-tactile-white {
+    background-color: #FFFFFF;
+    color: #25100E;
+  }
+
+  .btn-tactile-white:hover:not(:disabled) {
+    background-color: #FFF5E6;
+  }
+
+  .btn-tactile-red {
+    background-color: #D73B3A;
+    color: #FFF8EE;
+  }
+
+  .btn-tactile-red:hover:not(:disabled) {
+    background-color: #E04847;
+  }
+
+  .btn-tactile-dark {
+    background-color: #25100E;
+    color: #FAC537;
+  }
+
+  .btn-tactile-dark:hover:not(:disabled) {
+    background-color: #381A17;
+  }
+}
+
 html,
 body {
   color: var(--foreground);
